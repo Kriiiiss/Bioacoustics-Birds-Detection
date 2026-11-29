@@ -31,8 +31,7 @@ def _validate_checkpoint(checkpoint, dataset, path_mappings):
     missing = [key for key in required if key not in checkpoint]
     if missing:
         raise ValueError(f"Missing checkpoint fields: {missing}")
-    allowed = {name for (_, gated), name in MODEL_NAME.items() if gated == (checkpoint.get("variant") == "M5")}
-    if checkpoint["variant"] not in VARIANTS or checkpoint["model_name"] not in allowed:
+    if checkpoint["variant"] not in VARIANTS or checkpoint["model_name"] != MODEL_NAME[checkpoint["variant"] == "M5"]:
         raise ValueError("Only M4 / M4_noctx / M5 checkpoints from train_m4.py are supported")
     if checkpoint["use_context"] != VARIANTS[checkpoint["variant"]]:
         raise ValueError("Checkpoint variant and use_context disagree")
@@ -109,8 +108,7 @@ def main():
     n_real = np.array([sum(clip is not None for clip in data.sequence_ids(i)) for i in range(len(data))])
     result["sequence_padding"] = {"all_four_real": int((n_real == 4).sum()), "at_least_one_padded": int((n_real < 4).sum())}
     if gated:
-        # m5_gated_context_cnn: mean weight on the context correction (0 = M2 only, 1 = full correction);
-        # m5_gated_cnn_lstm: mean weight on the history state (0 = current clip only, 1 = history only)
+        # mean weight on the context correction (0 = the CNN's own logits, 1 = full correction);
         # the gate has no effect without an earlier clip, so with_history averages only where it acts
         gates, cases = np.concatenate(gate_chunks), np.array(groups)
         mean = lambda selected: float(gates[selected].mean()) if selected.any() else None
