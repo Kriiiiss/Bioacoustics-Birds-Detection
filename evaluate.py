@@ -1,4 +1,4 @@
-"""Evaluate one frozen checkpoint on the already-inspected UHH test set.
+"""Evaluate one frozen checkpoint on the test set of a prepared UHH or HSN dataset.
 
 All thresholds must have been chosen on validation data and saved in the
 checkpoint. This script never chooses, refits, or adjusts a threshold.
@@ -115,12 +115,12 @@ def main():
     args = parser.parse_args()
     if args.batch_size <= 0 or args.cpu_threads <= 0:
         parser.error("batch size and cpu threads must be positive")
-    dataset = args.dataset_dir.resolve()
-    output = args.output.resolve()
-    predictions = args.predictions.resolve() if args.predictions else output.with_suffix(".predictions.csv")
+    dataset = args.dataset_dir.expanduser().resolve()
+    output = args.output.expanduser().resolve()
+    predictions = args.predictions.expanduser().resolve() if args.predictions else output.with_suffix(".predictions.csv")
     if output == predictions or output.exists() or predictions.exists():
         raise FileExistsError("Output or predictions already exist; choose new paths")
-    checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
+    checkpoint = torch.load(Path(args.checkpoint).expanduser(), map_location="cpu", weights_only=True)
     _validate_checkpoint(checkpoint, dataset, args.path_map)
     device = choose_device(args.device)
     if device.type == "cpu":
@@ -143,11 +143,14 @@ def main():
     labels = np.concatenate(true_chunks)
     scores = np.concatenate(score_chunks)
     result = evaluate_predictions(labels, scores, checkpoint["thresholds"], groups, checkpoint["known_species"])
-    result.update({"dataset": "UHH", "model_name": checkpoint["model_name"], "variant": checkpoint["variant"],
+    name = json.loads((dataset / "report.json").read_text(encoding="utf-8"))["dataset"]
+    result.update({"dataset": name,
+                   "model_name": checkpoint["model_name"], "variant": checkpoint["variant"],
                    "seed": checkpoint["seed"], "checkpoint_epoch": checkpoint["epoch"],
                    "thresholds_source": "validation; frozen in checkpoint",
                    "test_manifest_sha256": file_sha256(dataset / "shared/test.jsonl"),
-                   "note": "Exploratory comparison: teammate's test results were previously inspected; not a pristine blind final test.",
+                   "note": "Exploratory comparison: teammate's test results were previously inspected; not a pristine blind final test."
+                           if name == "UHH" else "Test set not used for model, epoch or threshold selection.",
                    "empty_note": "No bird annotated at the preprocessing threshold; quiet or bird absence is not guaranteed."})
     output.parent.mkdir(parents=True, exist_ok=True)
     predictions.parent.mkdir(parents=True, exist_ok=True)

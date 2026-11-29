@@ -1,4 +1,4 @@
-"""Train the frequency-aware CNN on a prepared UHH M1 or M2 dataset.
+"""Train the frequency-aware CNN on a prepared UHH or HSN M1 or M2 dataset.
 
 The same model and optimization are used for both variants. The held-out test
 features are not read during training; checkpoint and thresholds use dev only.
@@ -19,6 +19,8 @@ from torch.utils.data import DataLoader, Subset
 from dataset import BirdsetM2Dataset, file_sha256, load_norm_stats, read_manifest, resolve_path
 from metrics import calculate_metrics, select_validation_thresholds
 from model import ImprovedBirdCNN
+
+DATASETS = ("UHH", "HSN")
 
 
 def choose_device(name: str) -> torch.device:
@@ -41,8 +43,9 @@ def verify_dataset(dataset: Path, path_mappings=None):
             raise FileNotFoundError(f"Prepared dataset missing {path}")
     report = json.loads(required["report.json"].read_text(encoding="utf-8"))
     verification = json.loads(required["verification.json"].read_text(encoding="utf-8"))
-    if report.get("dataset") != "UHH" or verification.get("status") != "passed":
-        raise ValueError("A passed UHH dataset verification is required")
+    if report.get("dataset") not in DATASETS or verification.get("dataset") != report["dataset"] \
+            or verification.get("status") != "passed":
+        raise ValueError(f"A passed verification of a prepared {' or '.join(DATASETS)} dataset is required")
     source = Path(resolve_path(report["source"], path_mappings)) / "manifests/audit.json"
     if file_sha256(source) != report["source_audit_sha256"]:
         raise ValueError("Source audit changed since dataset preparation")
@@ -144,7 +147,7 @@ def augment_batch(x, band_std, rng):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset-dir", type=Path, required=True, help="Prepared UHH dataset directory")
+    parser.add_argument("--dataset-dir", type=Path, required=True, help="Prepared UHH or HSN dataset directory")
     parser.add_argument("--variant", choices=["M1", "M2"], required=True)
     parser.add_argument("--output", type=Path, required=True, help="New or empty run directory")
     parser.add_argument("--path-map", action="append", nargs=2, default=[], metavar=("OLD_PREFIX", "NEW_PREFIX"),

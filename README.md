@@ -1,8 +1,8 @@
 # Open-set Bird Detection in Soundscapes
 
-This CS230 project studies multi-label detection of known bird species and the presence of birds outside the known set in real soundscape recordings. A compact CNN receives a five-second log-mel spectrogram and outputs nine independent known-species logits plus an independent Unknown-presence logit. Unknown indicates that at least one species outside the known set is present; it does not identify or count those species.
+This CS230 project studies multi-label detection of known bird species and the presence of birds outside the known set in real soundscape recordings. A compact CNN receives a five-second log-mel spectrogram and outputs one independent logit per known species (nine for UHH, four for HSN) plus an independent Unknown-presence logit. Unknown indicates that at least one species outside the known set is present; it does not identify or count those species.
 
-This repository contains the selected CNN and the training and evaluation code for the UHH M1 and M2 experiments; other team models, including M4, are not included here. M1 and M2 use the **same model** and differ in their training examples:
+This repository contains the selected CNN (M1, M2), the CNN-LSTM M4 and its gated variant M5, with training and evaluation code for the UHH and HSN datasets; other team models are not included here. M1 and M2 use the **same model** and differ in their training examples:
 
 - **M1:** clips annotated with one known species, one auxiliary unknown species, or no qualifying bird annotation.
 - **M2:** the M1 pool plus naturally occurring multi-species clips, including clips with known and auxiliary unknown species.
@@ -15,7 +15,9 @@ The experiments use the UHH soundscapes from [BirdSet](https://arxiv.org/abs/240
 
 **A BirdSet download alone is not enough to run this code.** Training and evaluation require the separately prepared, audited UHH manifests, per-band training normalization, preparation report and source audit, and the corresponding precomputed spectrograms. These large inputs and derived artifacts are not included here. In particular, the teammate's original M1 CSV and normalization are not a replacement for the expanded, cleaned M1/M2 manifests and shared M1-only normalization used by these experiments. The preparation and auditing steps for those expanded artifacts are not currently packaged as a raw-audio-to-training command in this repository.
 
-The selected experiment uses a UHH-specific prepared directory with this layout:
+The experiments also use a second dataset, HSN (BirdSet's High Sierra Nevada test soundscapes, 100 recordings), prepared with the same layout, labeling rules, split procedure and log-mel settings as UHH. It is built only from `HSN_test_shard_000{1,2,3}.tar` and the event annotations in `HSN_metadata_test.parquet`; the known species are `whcspa`, `amepip`, `rocwre` and `gcrfin`, and every other annotated species is an Unknown species assigned to a single split. The HSN package ships its own preparation script (`scripts/prepare_hsn.py`) and checker (`check_dataset.py`). HSN has no site ids, so sessions are whole recording mornings: validation and test are one morning each, and Unknown support is small (28 validation and 45 test Unknown-positive clips).
+
+Each prepared dataset directory has this layout:
 
 ```text
 prepared-uhh/
@@ -28,15 +30,15 @@ prepared-uhh/
   verification.json
 ```
 
-The source audit referenced by `report.json` and all spectrogram files or ZIP archives referenced by the manifests must also be available locally. The stored features are unnormalized log-mel arrays of shape `128 x 500`; the loader applies the M1 training-only per-band normalization when reading individual `.npy` files or `.npy` members of a ZIP archive. The manifest labels must preserve the prepared order of the nine known species, followed by Unknown. That species order is read from the report and checked against the source audit. Each record identifies its clip, split, feature location, labels, and relevant recording/session and test-case metadata.
+The source audit referenced by `report.json` and all spectrogram files or ZIP archives referenced by the manifests must also be available locally. The stored features are unnormalized log-mel arrays of shape `128 x 500`; the loader applies the M1 training-only per-band normalization when reading individual `.npy` files or `.npy` members of a ZIP archive. The manifest labels must preserve the prepared order of the known species, followed by Unknown. That species order is read from the report and checked against the source audit. Each record identifies its clip, split, feature location, labels, and relevant recording/session and test-case metadata.
 
-The prepared experiment contains 18,820 M1 training clips, 26,424 M2 training clips, 3,402 validation clips, and 3,188 test clips. The normalization parameters are computed from M1 training clips only and shared across M1 and M2. Recording sessions are disjoint across splits; locations are shared, so this is **not** an unseen-site evaluation. Empty means no bird annotation met the labeling threshold, not verified silence or verified absence of all birds. Annotation omissions, partial audio duplication, and re-encoding cannot be ruled out solely by the supplied file-hash audit.
+The prepared UHH experiment contains 18,820 M1 training clips, 26,424 M2 training clips, 3,402 validation clips, and 3,188 test clips; HSN contains 7,008, 7,524, 1,886 and 2,200. The normalization parameters are computed from M1 training clips only and shared across M1 and M2. Recording sessions are disjoint across splits; locations are shared, so this is **not** an unseen-site evaluation. Empty means no bird annotation met the labeling threshold, not verified silence or verified absence of all birds. Annotation omissions, partial audio duplication, and re-encoding cannot be ruled out solely by the supplied file-hash audit.
 
 The prepared manifests and normalization files are provenance-bound: normalization records the SHA-256 of the M1 training manifest, and the reports and checkpoints reference manifest and normalization hashes. **Do not edit a manifest merely to move its feature files.** Instead, preserve the prepared manifest and report bytes and provide explicit path-prefix mappings at runtime. A changed manifest requires regeneration and verification of dependent normalization and audit artifacts; an old checkpoint must not be treated as provenance-compatible merely because its paths were rewritten. Prefix mappings can point to an individual ZIP or to its parent directory; the member names inside the ZIP must match the manifest. These metadata checks do **not** verify that each mapped NPY or ZIP has the original contents: check relocated data files against trusted checksums separately.
 
 ## Environment
 
-Python 3.10 or later, NumPy and PyTorch are required. Create an isolated environment and install the requirements:
+Python 3.9 or later, NumPy and PyTorch are required. Create an isolated environment and install the requirements:
 
 ```bash
 python -m venv .venv
@@ -48,7 +50,7 @@ For GPU acceleration, install a PyTorch build appropriate for the platform. The 
 
 ## Train and evaluate
 
-Replace the paths below with your own local paths. `--path-map` maps a prefix recorded in the original prepared metadata to its new location **without rewriting the metadata**. Repeat the option when the feature ZIP, feature directories, and source audit do not share a common relocated root. If the paths in the metadata remain valid, omit `--path-map`.
+Replace the paths below with your own local paths. `--path-map` maps a prefix recorded in the original prepared metadata to its new location **without rewriting the metadata**. Repeat the option when the feature ZIP, feature directories, and source audit do not share a common relocated root. If the paths in the metadata remain valid, omit `--path-map`. The same commands run on HSN by pointing `--dataset-dir` at the prepared HSN directory (`code/data/full/HSN` in its package); the scripts read the dataset name and known species from its `report.json`.
 
 You can check a manifest, its normalization provenance, and two feature files before training:
 
@@ -93,9 +95,9 @@ python evaluate.py \
   --path-map /original/project-root /local/project-root
 ```
 
-Evaluation reports known-species macro average precision, Unknown average precision, and overall Unknown precision across the whole test set, as well as case-specific metrics for E1 (one known species), E2 (multiple known species only), E3 (unknown only), E4 (known and unknown), and Empty. The prediction output is intended for error analysis. Unknown recall alone does not establish correct known-species predictions; E4 joint correctness requires all known labels and Unknown to be correct together.
+Evaluation reports known-species macro average precision, Unknown average precision, and overall Unknown precision and recall across the whole test set, as well as case-specific metrics for E1 (one known species), E2 (multiple known species only), E3 (unknown only), E4 (known and unknown), and Empty. The prediction output is intended for error analysis. Unknown recall alone does not establish correct known-species predictions; E4 joint correctness requires all known labels and Unknown to be correct together.
 
-The current test results were inspected during development and should be described as exploratory, not as a previously unseen blind test. Existing reported results use one seed; validation and test unknown-species support is limited and uneven. Do not use the test set to choose models, epochs, thresholds, or hyperparameters. A fresh held-out dataset would be needed for a genuinely independent final evaluation after development.
+The UHH test results were inspected during development and should be described as exploratory, not as a previously unseen blind test. The HSN test set was not used for any model, epoch or threshold selection; the `note` field of each metrics file states which applies. Existing reported results use one seed; validation and test unknown-species support is limited and uneven. Do not use the test set to choose models, epochs, thresholds, or hyperparameters. A fresh held-out dataset would be needed for a genuinely independent final evaluation after development.
 
 ## M4: CNN-LSTM with earlier-clip context
 
@@ -113,6 +115,19 @@ python evaluate_m4.py --dataset-dir /path/to/prepared-uhh --checkpoint /path/to/
 ```
 
 `evaluate_m4.py` also records how many test sequences have all four clips real versus at least one padded slot.
+
+## M5: M4 with a learned history gate
+
+M5 (`--gate`; `GatedCNNLSTM` in `m4_model.py`) is M4 with an additional learned gate controlling the influence of the earlier clips. The LSTM state over all four clips is the history state; the target clip alone through the same LSTM cell gives the current-clip state. A sigmoid gate computed from both states sets, per hidden unit, how much the history contributes: `h = (1 - g) * h_current + g * h_history`, which feeds the same known and Unknown heads (1.75 M parameters for UHH). Data, training and evaluation are otherwise identical to M4. `--gate` cannot be combined with `--no-context`.
+
+```bash
+python train_m4.py --dataset-dir /path/to/prepared-uhh --output /path/to/output/M5 --gate --device mps \
+  --path-map /original/project-root /local/project-root
+python evaluate_m4.py --dataset-dir /path/to/prepared-uhh --checkpoint /path/to/output/M5/best.pt \
+  --output /path/to/output/M5/test_metrics.json --device mps --path-map /original/project-root /local/project-root
+```
+
+For M5 checkpoints, `evaluate_m4.py` also reports the mean gate value (`history_gate_mean`: 0 uses only the current clip, 1 only the history) overall, for sequences with all four clips real, and per test case.
 
 ## Acknowledgments
 

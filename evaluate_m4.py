@@ -1,4 +1,4 @@
-"""Evaluate one frozen M4 checkpoint on the already-inspected UHH test set.
+"""Evaluate one frozen M4 or M5 checkpoint on the test set of a prepared UHH or HSN dataset.
 
 Same metrics, thresholds and outputs as evaluate.py (it calls evaluate.evaluate_predictions): thresholds were
 chosen on validation data and saved in the checkpoint; this script never chooses, refits, or adjusts one.
@@ -18,10 +18,11 @@ from torch.utils.data import DataLoader
 from dataset import file_sha256
 from evaluate import evaluate_predictions
 from m4_dataset import BirdsetM4Dataset
-from m4_model import CNNLSTM
+from m4_model import CNNLSTM, GatedCNNLSTM
 from train import choose_device, verify_dataset
 
-VARIANTS = {"M4": True, "M4_noctx": False}      # variant -> uses the earlier clips as context
+VARIANTS = {"M4": True, "M4_noctx": False, "M5": True}      # variant -> uses the earlier clips as context
+MODEL_NAMES = {"M4": "m4_cnn_lstm", "M4_noctx": "m4_cnn_lstm", "M5": "m5_gated_cnn_lstm"}
 
 
 def _validate_checkpoint(checkpoint, dataset, path_mappings):
@@ -31,8 +32,8 @@ def _validate_checkpoint(checkpoint, dataset, path_mappings):
     missing = [key for key in required if key not in checkpoint]
     if missing:
         raise ValueError(f"Missing checkpoint fields: {missing}")
-    if checkpoint["model_name"] != "m4_cnn_lstm" or checkpoint["variant"] not in VARIANTS:
-        raise ValueError("Only M4 / M4_noctx checkpoints from train_m4.py are supported")
+    if checkpoint["variant"] not in VARIANTS or checkpoint["model_name"] != MODEL_NAMES[checkpoint["variant"]]:
+        raise ValueError("Only M4 / M4_noctx / M5 checkpoints from train_m4.py are supported")
     if checkpoint["use_context"] != VARIANTS[checkpoint["variant"]]:
         raise ValueError("Checkpoint variant and use_context disagree")
     if checkpoint.get("smoke_batches", 0):
@@ -70,27 +71,32 @@ def main():
     args = parser.parse_args()
     if args.batch_size <= 0 or args.cpu_threads <= 0:
         parser.error("batch size and cpu threads must be positive")
-    dataset = args.dataset_dir.resolve()
-    output = args.output.resolve()
-    predictions = args.predictions.resolve() if args.predictions else output.with_suffix(".predictions.csv")
+    dataset = args.dataset_dir.expanduser().resolve()
+    output = args.output.expanduser().resolve()
+    predictions = args.predictions.expanduser().resolve() if args.predictions else output.with_suffix(".predictions.csv")
     if output == predictions or output.exists() or predictions.exists():
         raise FileExistsError("Output or predictions already exist; choose new paths")
-    checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
+    checkpoint = torch.load(Path(args.checkpoint).expanduser(), map_location="cpu", weights_only=True)
     _validate_checkpoint(checkpoint, dataset, args.path_map)
     device = choose_device(args.device)
     if device.type == "cpu":
         torch.set_num_threads(args.cpu_threads)
-    model = CNNLSTM(checkpoint["n_known"], hidden=checkpoint["hidden"])
+    gated = checkpoint["variant"] == "M5"
+    model = (GatedCNNLSTM if gated else CNNLSTM)(checkpoint["n_known"], hidden=checkpoint["hidden"])
     model.load_state_dict(checkpoint["model_state"])
     model.to(device).eval()
     data = BirdsetM4Dataset(dataset / "shared/test.jsonl", "test", dataset / "shared/train_norm_m1.json",
                             dataset / "M1/train.jsonl", path_mappings=args.path_map,
                             use_context=checkpoint["use_context"], augment=False)
     loader = DataLoader(data, batch_size=args.batch_size, shuffle=False, num_workers=0)
-    true_chunks, score_chunks, groups, clip_ids = [], [], [], []
+    true_chunks, score_chunks, gate_chunks, groups, clip_ids = [], [], [], [], []
     with torch.inference_mode():
         for x, mask, labels, metadata in loader:
-            logits_known, logits_unknown = model(x.to(device), mask.to(device))
+            if gated:
+                logits_known, logits_unknown, gate = model(x.to(device), mask.to(device), return_gate=True)
+                gate_chunks.append(gate.mean(1).cpu().numpy())
+            else:
+                logits_known, logits_unknown = model(x.to(device), mask.to(device))
             logits = torch.cat((logits_known, logits_unknown), dim=1)
             true_chunks.append(labels.cpu().numpy())
             score_chunks.append(torch.sigmoid(logits).cpu().numpy())
@@ -102,12 +108,21 @@ def main():
     # padding breakdown: sequences with all four clips real vs. at least one padded context slot
     n_real = np.array([sum(clip is not None for clip in data.sequence_ids(i)) for i in range(len(data))])
     result["sequence_padding"] = {"all_four_real": int((n_real == 4).sum()), "at_least_one_padded": int((n_real < 4).sum())}
-    result.update({"dataset": "UHH", "model_name": checkpoint["model_name"], "variant": checkpoint["variant"],
+    if gated:
+        # mean weight on the history state (0 = current clip only, 1 = history only)
+        gates, cases = np.concatenate(gate_chunks), np.array(groups)
+        result["history_gate_mean"] = {"overall": float(gates.mean()),
+                                       "all_four_real": float(gates[n_real == 4].mean()),
+                                       **{f"case_{c}": float(gates[cases == c].mean()) for c in sorted(set(groups))}}
+    name = json.loads((dataset / "report.json").read_text(encoding="utf-8"))["dataset"]
+    result.update({"dataset": name,
+                   "model_name": checkpoint["model_name"], "variant": checkpoint["variant"],
                    "use_context": checkpoint["use_context"],
                    "seed": checkpoint["seed"], "checkpoint_epoch": checkpoint["epoch"],
                    "thresholds_source": "validation; frozen in checkpoint",
                    "test_manifest_sha256": file_sha256(dataset / "shared/test.jsonl"),
-                   "note": "Exploratory comparison: teammate's test results were previously inspected; not a pristine blind final test.",
+                   "note": "Exploratory comparison: teammate's test results were previously inspected; not a pristine blind final test."
+                           if name == "UHH" else "Test set not used for model, epoch or threshold selection.",
                    "empty_note": "No bird annotated at the preprocessing threshold; quiet or bird absence is not guaranteed."})
     output.parent.mkdir(parents=True, exist_ok=True)
     predictions.parent.mkdir(parents=True, exist_ok=True)

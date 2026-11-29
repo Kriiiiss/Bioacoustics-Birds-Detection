@@ -1,4 +1,4 @@
-"""Four-clip sequences for M4 on a prepared UHH manifest.
+"""Four-clip sequences for M4 and M5 on a prepared UHH or HSN manifest.
 
 Every manifest row is one target clip. Its sequence is [t-3, t-2, t-1, t]: the three clips that precede it in
 the SAME recording (clip index minus 1, 2, 3) followed by the target. A context clip is looked up in the same
