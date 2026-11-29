@@ -28,12 +28,19 @@ class ImprovedBirdCNN(nn.Module):
         self.attention = nn.Conv1d(128, n_known + 1, 1)
         self.n_known = n_known
 
-    def forward(self, x):
+    def frames(self, x):
+        """(N, 1, 128, 500) -> (N, 128, T) frequency-aware frame features."""
         h = self.features(x)
         if h.shape[2] != 8:
             raise ValueError("expected input with 128 mel bands")
-        h = self.project(h.flatten(1, 2))
+        return self.project(h.flatten(1, 2))
+
+    def classify(self, h):
+        """Frame features -> (known logits, Unknown logit) by class-specific temporal attention."""
         scores = self.frame_scores(h)
         weights = torch.softmax(self.attention(h), dim=-1)
         logits = (scores * weights).sum(dim=-1)
         return logits[:, :self.n_known], logits[:, self.n_known:]
+
+    def forward(self, x):
+        return self.classify(self.frames(x))

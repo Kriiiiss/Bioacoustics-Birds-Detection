@@ -2,7 +2,7 @@
 
 This CS230 project studies multi-label detection of known bird species and the presence of birds outside the known set in real soundscape recordings. A compact CNN receives a five-second log-mel spectrogram and outputs one independent logit per known species (nine for UHH, four for HSN) plus an independent Unknown-presence logit. Unknown indicates that at least one species outside the known set is present; it does not identify or count those species.
 
-This repository contains the selected CNN (M1, M2), the CNN-LSTM M4 and its gated variant M5, with training and evaluation code for the UHH and HSN datasets; other team models are not included here. M1 and M2 use the **same model** and differ in their training examples:
+This repository contains the selected CNN (M1, M2), the context model M4 built on that CNN and its gated variant M5, with training and evaluation code for the UHH and HSN datasets; other team models are not included here. M1 and M2 use the **same model** and differ in their training examples:
 
 - **M1:** clips annotated with one known species, one auxiliary unknown species, or no qualifying bird annotation.
 - **M2:** the M1 pool plus naturally occurring multi-species clips, including clips with known and auxiliary unknown species.
@@ -99,9 +99,9 @@ Evaluation reports known-species macro average precision, Unknown average precis
 
 The UHH test results were inspected during development and should be described as exploratory, not as a previously unseen blind test. The HSN test set was not used for any model, epoch or threshold selection; the `note` field of each metrics file states which applies. Existing reported results use one seed; validation and test unknown-species support is limited and uneven. Do not use the test set to choose models, epochs, thresholds, or hyperparameters. A fresh held-out dataset would be needed for a genuinely independent final evaluation after development.
 
-## M4: CNN-LSTM with earlier-clip context
+## M4: earlier-clip context on the M2 network
 
-M4 predicts the species in a clip from that clip **and the three clips before it in the same recording** (`m4_model.py`: a shared four-block clip CNN, a 256-unit LSTM that skips padded steps, and known and Unknown heads on the last state; 1.61 M parameters). A control with the three earlier clips masked uses the identical pipeline (`--no-context`). M4 uses the same prepared dataset as M1 and M2: it trains on the M2 training manifest (all kept training clips), selects the checkpoint and thresholds on the shared validation manifest, uses the shared training-only M1 normalization, the same loss, optimizer, schedule, augmentation recipe and early stopping, and is evaluated by the same `evaluate.evaluate_predictions` on the same test clips.
+M4 predicts the species in a clip from that clip **and the three clips before it in the same recording**. It uses the M1/M2 network (`ImprovedBirdCNN`) unchanged as both the clip encoder and the classifier of the target clip (`ContextCNN` in `m4_model.py`). Each real clip is encoded once; the target clip is classified exactly as in M2, and the time-averaged frame features of all four clips go through a 256-unit LSTM that skips padded steps. Its final state gives a correction that is added to M2's logits only when at least one earlier clip exists: `logits = M2_logits(t) + has_history * correction(state)`. The correction layer starts at zero, so training starts from the M2 function (1.75 M parameters for UHH). A control with the three earlier clips masked uses the identical pipeline (`--no-context`); without history the correction is zero, so the control is exactly the M2 network, and M2-versus-M4 differences come from context rather than from the encoder. M4 uses the same prepared dataset as M1 and M2: it trains on the M2 training manifest (all kept training clips), selects the checkpoint and thresholds on the shared validation manifest, uses the shared training-only M1 normalization, the same loss, optimizer, schedule, augmentation recipe and early stopping, and is evaluated by the same `evaluate.evaluate_predictions` on the same test clips.
 
 The earlier clips of a target are found in the same manifest by `recording_id` and clip index (`clip_index`/`clip_idx` if present, otherwise the integer after the last underscore of `clip_id`). A slot with no such clip (start of a recording, or an excluded clip) is zero-padded and masked. Augmentation is drawn once per sequence and applied to all real clips.
 
@@ -116,9 +116,11 @@ python evaluate_m4.py --dataset-dir /path/to/prepared-uhh --checkpoint /path/to/
 
 `evaluate_m4.py` also records how many test sequences have all four clips real versus at least one padded slot.
 
+Earlier results used a CNN-LSTM with its own clip encoder (four conv blocks averaged over frequency, then max+mean pooling over time, and heads on the LSTM state; `CNNLSTM`, 1.61 M parameters). Its single-clip control is not the M2 network, so M2-versus-M4 differences mixed encoder and context effects. Reproduce it with `--encoder clip`; `evaluate_m4.py` evaluates checkpoints of either kind.
+
 ## M5: M4 with a learned history gate
 
-M5 (`--gate`; `GatedCNNLSTM` in `m4_model.py`) is M4 with an additional learned gate controlling the influence of the earlier clips. The LSTM state over all four clips is the history state; the target clip alone through the same LSTM cell gives the current-clip state. A sigmoid gate computed from both states sets, per hidden unit, how much the history contributes: `h = (1 - g) * h_current + g * h_history`, which feeds the same known and Unknown heads (1.75 M parameters for UHH). Data, training and evaluation are otherwise identical to M4. `--gate` cannot be combined with `--no-context`.
+M5 (`--gate`; `GatedContextCNN` in `m4_model.py`) is M4 with an additional learned gate controlling the influence of the earlier clips. A sigmoid gate per output, computed from the LSTM history state and the target clip's embedding, scales the context correction: `logits = M2_logits(t) + has_history * g * correction(state)` (1.75 M parameters for UHH). Data, training and evaluation are otherwise identical to M4. `--gate` cannot be combined with `--no-context`. With `--encoder clip`, `--gate` trains the earlier gated CNN-LSTM (`GatedCNNLSTM`), which mixes the current-clip-only and history LSTM states: `h = (1 - g) * h_current + g * h_history`.
 
 ```bash
 python train_m4.py --dataset-dir /path/to/prepared-uhh --output /path/to/output/M5 --gate --device mps \
@@ -127,7 +129,7 @@ python evaluate_m4.py --dataset-dir /path/to/prepared-uhh --checkpoint /path/to/
   --output /path/to/output/M5/test_metrics.json --device mps --path-map /original/project-root /local/project-root
 ```
 
-For M5 checkpoints, `evaluate_m4.py` also reports the mean gate value (`history_gate_mean`: 0 uses only the current clip, 1 only the history) overall, for sequences with all four clips real, and per test case.
+For M5 checkpoints, `evaluate_m4.py` also reports the mean gate value (`history_gate_mean`; for `GatedContextCNN` 0 keeps M2's logits and 1 applies the full correction, for `GatedCNNLSTM` 0 uses only the current clip and 1 only the history) overall, for sequences with at least one earlier clip (the only ones where the gate acts), for sequences with all four clips real, and per test case.
 
 ## Acknowledgments
 

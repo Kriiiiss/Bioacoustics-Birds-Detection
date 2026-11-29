@@ -18,11 +18,10 @@ from torch.utils.data import DataLoader
 from dataset import file_sha256
 from evaluate import evaluate_predictions
 from m4_dataset import BirdsetM4Dataset
-from m4_model import CNNLSTM, GatedCNNLSTM
+from m4_model import MODEL_NAME, MODELS
 from train import choose_device, verify_dataset
 
 VARIANTS = {"M4": True, "M4_noctx": False, "M5": True}      # variant -> uses the earlier clips as context
-MODEL_NAMES = {"M4": "m4_cnn_lstm", "M4_noctx": "m4_cnn_lstm", "M5": "m5_gated_cnn_lstm"}
 
 
 def _validate_checkpoint(checkpoint, dataset, path_mappings):
@@ -32,7 +31,8 @@ def _validate_checkpoint(checkpoint, dataset, path_mappings):
     missing = [key for key in required if key not in checkpoint]
     if missing:
         raise ValueError(f"Missing checkpoint fields: {missing}")
-    if checkpoint["variant"] not in VARIANTS or checkpoint["model_name"] != MODEL_NAMES[checkpoint["variant"]]:
+    allowed = {name for (_, gated), name in MODEL_NAME.items() if gated == (checkpoint.get("variant") == "M5")}
+    if checkpoint["variant"] not in VARIANTS or checkpoint["model_name"] not in allowed:
         raise ValueError("Only M4 / M4_noctx / M5 checkpoints from train_m4.py are supported")
     if checkpoint["use_context"] != VARIANTS[checkpoint["variant"]]:
         raise ValueError("Checkpoint variant and use_context disagree")
@@ -82,7 +82,7 @@ def main():
     if device.type == "cpu":
         torch.set_num_threads(args.cpu_threads)
     gated = checkpoint["variant"] == "M5"
-    model = (GatedCNNLSTM if gated else CNNLSTM)(checkpoint["n_known"], hidden=checkpoint["hidden"])
+    model = MODELS[checkpoint["model_name"]](checkpoint["n_known"], hidden=checkpoint["hidden"])
     model.load_state_dict(checkpoint["model_state"])
     model.to(device).eval()
     data = BirdsetM4Dataset(dataset / "shared/test.jsonl", "test", dataset / "shared/train_norm_m1.json",
@@ -109,10 +109,14 @@ def main():
     n_real = np.array([sum(clip is not None for clip in data.sequence_ids(i)) for i in range(len(data))])
     result["sequence_padding"] = {"all_four_real": int((n_real == 4).sum()), "at_least_one_padded": int((n_real < 4).sum())}
     if gated:
-        # mean weight on the history state (0 = current clip only, 1 = history only)
+        # m5_gated_context_cnn: mean weight on the context correction (0 = M2 only, 1 = full correction);
+        # m5_gated_cnn_lstm: mean weight on the history state (0 = current clip only, 1 = history only)
+        # the gate has no effect without an earlier clip, so with_history averages only where it acts
         gates, cases = np.concatenate(gate_chunks), np.array(groups)
+        mean = lambda selected: float(gates[selected].mean()) if selected.any() else None
         result["history_gate_mean"] = {"overall": float(gates.mean()),
-                                       "all_four_real": float(gates[n_real == 4].mean()),
+                                       "with_history": mean(n_real > 1),
+                                       "all_four_real": mean(n_real == 4),
                                        **{f"case_{c}": float(gates[cases == c].mean()) for c in sorted(set(groups))}}
     name = json.loads((dataset / "report.json").read_text(encoding="utf-8"))["dataset"]
     result.update({"dataset": name,
