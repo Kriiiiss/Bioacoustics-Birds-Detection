@@ -5,7 +5,8 @@ train.py (M2 training manifest, shared validation manifest, shared training-only
 model and the input differ: the three earlier clips of the same recording are given as context, and only the
 last clip is predicted. ``--no-context`` masks the three earlier clips (control with the identical pipeline).
 ``--gate`` trains M5: M4 with a learned gate on the influence of the earlier clips.
-``--encoder m2`` (default) builds on the M1/M2 network, so the no-context control is the M2 network;
+``--encoder m2`` (default) uses the M1/M2 architecture with new random weights, so the no-context control
+has the M2 architecture;
 ``--encoder clip`` trains the earlier CNN-LSTM with its own clip encoder (see m4_model.py).
 The held-out test features are not read during training; checkpoint and thresholds use validation only.
 """
@@ -53,7 +54,8 @@ def main():
     parser.add_argument("--no-context", action="store_true", help="mask the three earlier clips (single-clip control)")
     parser.add_argument("--gate", action="store_true", help="M5: learned gate on the influence of earlier clips")
     parser.add_argument("--encoder", choices=["m2", "clip"], default="m2",
-                        help="m2: the M1/M2 network plus a context correction; clip: the earlier CNN-LSTM")
+                        help="m2: the M1/M2 architecture (new random weights) plus a context correction; "
+                             "clip: the earlier CNN-LSTM")
     parser.add_argument("--path-map", action="append", nargs=2, default=[], metavar=("OLD_PREFIX", "NEW_PREFIX"),
                         help="Relocate a prefix in dataset paths without rewriting manifests; may be repeated")
     parser.add_argument("--epochs", type=int, default=20)

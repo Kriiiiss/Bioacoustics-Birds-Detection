@@ -2,18 +2,20 @@
 
 Shared-encoder models (default, ``--encoder m2``):
 
-ContextCNN (M4) uses the M1/M2 network (model.ImprovedBirdCNN) unchanged as the clip encoder and as the
-classifier of clip t. Each real clip is encoded once into frequency-aware frame features; clip t is classified
-from its frames exactly as in M2, and every clip's frames, averaged over time, go through an LSTM cell (a
-padded step keeps the previous state). The final state gives a correction that is added to M2's logits of
-clip t only when at least one earlier clip is real:
-    logits = M2_logits(t) + has_history * correction(state).
-The correction layer starts at zero, so training starts from the M2 function. With context disabled every
-sequence lacks history and the model is exactly the M2 network: the "no history" control.
+ContextCNN (M4) uses the M1/M2 architecture (model.ImprovedBirdCNN) as the clip encoder and as the classifier
+of clip t. Only the architecture is shared: the CNN starts from new random weights and is trained with the
+context layers; no trained M1/M2 checkpoint is loaded. Each real clip is encoded once into frequency-aware frame
+features; clip t is classified from its frames by the CNN's temporal-attention head, and every clip's frames,
+averaged over time, go through an LSTM cell (a padded step keeps the previous state). The final state gives a
+correction that is added to the CNN's logits of clip t only when at least one earlier clip is real:
+    logits = CNN_logits(t) + has_history * correction(state).
+The correction layer is initialized to zero, so at the start of training the model computes exactly what its
+randomly initialized CNN computes. With context disabled every sequence lacks history and the model has
+exactly the M2 architecture: the "no history" control.
 
 GatedContextCNN (M5) adds a learned per-output gate g in [0, 1], computed from the history state and the
 embedding of clip t, that scales the correction:
-    logits = M2_logits(t) + has_history * g * correction(state).
+    logits = CNN_logits(t) + has_history * g * correction(state).
 
 Earlier models (``--encoder clip``; kept to reproduce earlier results):
 

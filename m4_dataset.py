@@ -78,8 +78,9 @@ class BirdsetM4Dataset(Dataset):
 
     def _generator(self):
         if self._rng is None:       # one generator per process / worker
+            # without workers this is train.py's default_rng(seed), so single-clip draws match M1/M2
             info = get_worker_info()
-            self._rng = np.random.default_rng((torch.initial_seed() + self.seed + (info.id if info else 0)) % (2 ** 32))
+            self._rng = np.random.default_rng(self.seed if info is None else (info.seed + self.seed) % (2 ** 32))
         return self._rng
 
     def sequence_ids(self, index: int) -> list[str | None]:
