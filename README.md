@@ -69,7 +69,7 @@ python train.py --dataset-dir "$DATASET_DIR" --device "$DEVICE" "${PATH_MAP[@]}"
   --variant M3 --pair-mode shuffled --epochs 20 --patience 20 --output "$RUN_DIR/shuffled"
 ```
 
-M4, its no-history control, and M5 use the M2 training set. The LSTM sees earlier clips from the same recording. Missing or excluded history slots are padded and masked. Augmentation draws are shared across the real clips in each sequence.
+M4, its no-history control, and M5 use the M2 training set. The LSTM processes the CNN embeddings of up to three preceding five-second clips from the same recording, followed by the current clip's embedding. Missing or excluded history slots are padded and masked. Augmentation draws are shared across the real clips in each sequence. M4 adds the LSTM's correction to the current clip's CNN logits only when at least one preceding clip is available. M5 uses a learned sigmoid gate for each known-species output and the Unknown output to scale that correction. The no-history control masks all preceding clips, so its predictions come from the current clip's CNN logits.
 
 ```bash
 python train_m4.py --dataset-dir "$DATASET_DIR" --device "$DEVICE" "${PATH_MAP[@]}" \
