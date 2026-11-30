@@ -9,6 +9,7 @@ venv/
 
 # Prepared data, features, checkpoints, and experiment outputs stay local
 data/
+datasets/
 runs/
 results/
 checkpoints/
@@ -23,4 +24,8 @@ checkpoints/
 *.wav
 *.flac
 *.mp3
+*.ogg
+*.parquet
+*.tar
+*.tar.gz
 *.zip

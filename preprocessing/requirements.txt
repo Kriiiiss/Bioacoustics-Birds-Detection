@@ -1,0 +1,5 @@
+-r ../requirements.txt
+imageio-ffmpeg>=0.4.9
+pandas>=1.5
+pyarrow>=11
+soundfile>=0.12

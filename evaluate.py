@@ -77,8 +77,12 @@ def _validate_checkpoint(checkpoint, dataset, path_mappings):
     missing = [key for key in required if key not in checkpoint]
     if missing:
         raise ValueError(f"Missing checkpoint fields: {missing}")
-    if checkpoint["variant"] not in {"M1", "M2"}:
-        raise ValueError("Only M1/M2 checkpoints are supported")
+    variant = checkpoint["variant"]
+    if variant not in {"M1", "M2", "M3"}:
+        raise ValueError("Only M1/M2/M3 checkpoints are supported")
+    training_data_variant = "M2" if variant == "M3" else variant
+    if checkpoint.get("training_data_variant", training_data_variant) != training_data_variant:
+        raise ValueError("Checkpoint training dataset does not match its model variant")
     if checkpoint.get("smoke_batches", 0):
         raise ValueError("Refusing to evaluate a limited smoke-run checkpoint on the test set")
     if checkpoint["n_known"] != len(checkpoint["known_species"]):
@@ -87,7 +91,7 @@ def _validate_checkpoint(checkpoint, dataset, path_mappings):
         "normalization_manifest_sha256": dataset / "M1/train.jsonl",
         "norm_stats_sha256": dataset / "shared/train_norm_m1.json",
         "val_manifest_sha256": dataset / "shared/val.jsonl",
-        "train_manifest_sha256": dataset / checkpoint["variant"] / "train.jsonl",
+        "train_manifest_sha256": dataset / training_data_variant / "train.jsonl",
     }
     for key, path in paths.items():
         if checkpoint[key] != file_sha256(path):
@@ -97,6 +101,9 @@ def _validate_checkpoint(checkpoint, dataset, path_mappings):
     known_species, _ = verify_dataset(dataset, path_mappings)
     if checkpoint["known_species"] != known_species:
         raise ValueError("Checkpoint known-species output order does not match the dataset")
+    dataset_name = json.loads((dataset / "report.json").read_text(encoding="utf-8"))["dataset"]
+    if checkpoint.get("dataset", dataset_name) != dataset_name:
+        raise ValueError("Checkpoint dataset name does not match the dataset")
     test_hash = file_sha256(dataset / "shared/test.jsonl")
     if checkpoint.get("test_manifest_sha256", test_hash) != test_hash:
         raise ValueError("Test manifest differs from the one recorded during training")
@@ -158,6 +165,8 @@ def main():
                             "Exploratory comparison: teammate's test results were previously inspected; not a pristine blind final test."
                             if name == "UHH" else "Test set not used for model, epoch or threshold selection."),
                    "empty_note": "No bird annotated at the preprocessing threshold; quiet or bird absence is not guaranteed."})
+    if "pairing" in checkpoint:
+        result["pairing"] = checkpoint["pairing"]
     output.parent.mkdir(parents=True, exist_ok=True)
     predictions.parent.mkdir(parents=True, exist_ok=True)
     names = checkpoint["known_species"] + ["unknown"]
