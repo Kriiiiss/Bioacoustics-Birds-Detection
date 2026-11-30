@@ -3,6 +3,7 @@
 Same metrics, thresholds and outputs as evaluate.py (it calls evaluate.evaluate_predictions): thresholds were
 chosen on validation data and saved in the checkpoint; this script never chooses, refits, or adjusts one.
 The test targets are the last clip of each four-clip sequence; context comes from the same test manifest.
+``--split val`` scores the validation set instead, e.g. to choose operating points on validation.
 """
 from __future__ import annotations
 
@@ -64,6 +65,7 @@ def main():
                         help="Relocate a prefix in dataset paths; may be repeated")
     parser.add_argument("--output", type=Path, required=True, help="New JSON file for metrics")
     parser.add_argument("--predictions", type=Path, help="New CSV file; defaults to output stem + .predictions.csv")
+    parser.add_argument("--split", choices=("test", "val"), default="test", help="Split to score (default: test)")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--device", default="auto", choices=("auto", "cpu", "mps", "cuda"))
     parser.add_argument("--cpu-threads", type=int, default=2)
@@ -84,7 +86,8 @@ def main():
     model = MODELS[checkpoint["model_name"]](checkpoint["n_known"], hidden=checkpoint["hidden"])
     model.load_state_dict(checkpoint["model_state"])
     model.to(device).eval()
-    data = BirdsetM4Dataset(dataset / "shared/test.jsonl", "test", dataset / "shared/train_norm_m1.json",
+    manifest = dataset / f"shared/{args.split}.jsonl"
+    data = BirdsetM4Dataset(manifest, args.split, dataset / "shared/train_norm_m1.json",
                             dataset / "M1/train.jsonl", path_mappings=args.path_map,
                             use_context=checkpoint["use_context"], augment=False)
     loader = DataLoader(data, batch_size=args.batch_size, shuffle=False, num_workers=0)
@@ -117,14 +120,17 @@ def main():
                                        "all_four_real": mean(n_real == 4),
                                        **{f"case_{c}": float(gates[cases == c].mean()) for c in sorted(set(groups))}}
     name = json.loads((dataset / "report.json").read_text(encoding="utf-8"))["dataset"]
-    result.update({"dataset": name,
+    result.update({"dataset": name, "split": args.split,
                    "model_name": checkpoint["model_name"], "variant": checkpoint["variant"],
                    "use_context": checkpoint["use_context"],
                    "seed": checkpoint["seed"], "checkpoint_epoch": checkpoint["epoch"],
                    "thresholds_source": "validation; frozen in checkpoint",
                    "test_manifest_sha256": file_sha256(dataset / "shared/test.jsonl"),
-                   "note": "Exploratory comparison: teammate's test results were previously inspected; not a pristine blind final test."
-                           if name == "UHH" else "Test set not used for model, epoch or threshold selection.",
+                   "manifest_sha256": file_sha256(manifest),
+                   "note": ("Validation split: used for checkpoint and threshold selection, so these metrics are optimistic."
+                            if args.split == "val" else
+                            "Exploratory comparison: teammate's test results were previously inspected; not a pristine blind final test."
+                            if name == "UHH" else "Test set not used for model, epoch or threshold selection."),
                    "empty_note": "No bird annotated at the preprocessing threshold; quiet or bird absence is not guaranteed."})
     output.parent.mkdir(parents=True, exist_ok=True)
     predictions.parent.mkdir(parents=True, exist_ok=True)
@@ -138,7 +144,7 @@ def main():
     with output.open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=2, allow_nan=False)
         stream.write("\n")
-    print(f"Saved frozen-threshold test metrics: {output}\nSaved predictions: {predictions}")
+    print(f"Saved frozen-threshold {args.split} metrics: {output}\nSaved predictions: {predictions}")
 
 
 if __name__ == "__main__":
