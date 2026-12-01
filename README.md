@@ -11,11 +11,11 @@ Clips are real recordings, not synthetically mixed. Several species annotated wi
 
 ## Data and reproducibility
 
-The experiments use the UHH and HSN soundscapes from [BirdSet](https://arxiv.org/abs/2403.10380). The dataset and its license are not included in this repository; obtain and use the source data under the terms supplied by its provider. The team's [bird soundscape preprocessing repository](https://github.com/wyy1048576/cs230-birdset) describes the UHH source recordings, species codes, label generation, and initial session split.
+The experiments use the UHH and HSN soundscapes from [BirdSet](https://arxiv.org/abs/2403.10380). The dataset and its license are not included in this repository; obtain and use the source data under the terms supplied by its provider.
 
 **A BirdSet download alone is not enough to run this code.** Training and evaluation require the separately prepared, audited UHH manifests, per-band training normalization, preparation report and source audit, and the corresponding precomputed spectrograms. These large inputs and derived artifacts are not included here. In particular, the teammate's original M1 CSV and normalization are not a replacement for the expanded, cleaned M1/M2 manifests and shared M1-only normalization used by these experiments. The preparation and auditing steps for those expanded artifacts are not currently packaged as a raw-audio-to-training command in this repository.
 
-The experiments also use a second dataset, HSN (BirdSet's High Sierra Nevada test soundscapes, 100 recordings), prepared with the same layout, labeling rules, split procedure and log-mel settings as UHH. It is built only from `HSN_test_shard_000{1,2,3}.tar` and the event annotations in `HSN_metadata_test.parquet`; the known species are `whcspa`, `amepip`, `rocwre` and `gcrfin`, and every other annotated species is an Unknown species assigned to a single split. The HSN package ships its own preparation script (`scripts/prepare_hsn.py`) and checker (`check_dataset.py`). HSN has no site ids, so sessions are whole recording mornings: validation and test are one morning each, and Unknown support is small (28 validation and 45 test Unknown-positive clips).
+The experiments also use a second dataset, HSN (BirdSet's High Sierra Nevada test soundscapes, 100 recordings), prepared with the same layout, labeling rules, split procedure and log-mel settings as UHH. It is built only from `HSN_test_shard_000{1,2,3}.tar` and the event annotations in `HSN_metadata_test.parquet`; the known species are `whcspa`, `amepip`, `rocwre` and `gcrfin`, and every other annotated species is an Unknown species assigned to a single split. The HSN package ships its own preparation script (`scripts/prepare_hsn.py`) and checker (`check_dataset.py`). HSN has no site ids, so recordings are grouped into sessions (consecutive recordings with no gap over 30 minutes) and whole sessions are assigned to splits: test is a single morning used by no other split, whereas validation shares a morning with five training recordings, separated by a gap of about 40 minutes. Unknown support is small (28 validation and 45 test Unknown-positive clips).
 
 Each prepared dataset directory has this layout:
 
@@ -129,6 +129,26 @@ python evaluate_m4.py --dataset-dir /path/to/prepared-uhh --checkpoint /path/to/
 
 For M5 checkpoints, `evaluate_m4.py` also reports the mean gate value (`history_gate_mean`; 0 keeps the CNN's own logits and 1 applies the full correction) overall, for sequences with at least one earlier clip (the only ones where the gate acts), for sequences with all four clips real, and per test case.
 
+## Bootstrap intervals and false alarms at 90% Unknown recall
+
+Two scripts analyze the saved per-clip predictions of the evaluated runs (M1, M2, M4_noctx, M4 and M5 by default; `--models` changes the list). Each `--dataset` option gives the dataset name, the prepared dataset directory (for its test manifest's recording ids) and a run-directory pattern containing `{model}`. Datasets are resampled in the order given, from one generator (`--seed`, default 2302026; `--n-boot`, default 2000).
+
+`bootstrap_ci.py` reports paired recording-level bootstrap intervals for known macro-AP and Unknown AP differences between models. It needs each run's `test_metrics.predictions.csv`.
+
+`far_at_90.py` chooses, for the Unknown output and for the `1 - max_k p_k` uncertainty baseline, the highest threshold that flags 90% (`--target-recall`) of validation Unknown-positive clips, applies it unchanged to test, and reports the achieved test recall, false-alarm rates (overall and for E1, E2 and Empty clips) and false alarms per hour, with bootstrap intervals at the fixed threshold. It also reports the test false-positive rate at a threshold tuned on test to the target recall, a retrospective ranking diagnostic rather than a deployable threshold. It needs each run's validation predictions as well, so evaluate every run once more with `--split val`:
+
+```bash
+python evaluate.py --dataset-dir /path/to/prepared-uhh --checkpoint /path/to/output/M2/best.pt \
+  --output /path/to/output/M2/val_metrics.json --split val --device mps --path-map /original/project-root /local/project-root
+python evaluate_m4.py --dataset-dir /path/to/prepared-uhh --checkpoint /path/to/output/M4/best.pt \
+  --output /path/to/output/M4/val_metrics.json --split val --device mps --path-map /original/project-root /local/project-root
+
+python bootstrap_ci.py --dataset UHH /path/to/prepared-uhh '/path/to/output/{model}' \
+  --dataset HSN /path/to/prepared-hsn '/path/to/output/HSN_{model}' --output /path/to/output/analysis/bootstrap_summary.json
+python far_at_90.py --dataset UHH /path/to/prepared-uhh '/path/to/output/{model}' \
+  --dataset HSN /path/to/prepared-hsn '/path/to/output/HSN_{model}' --output /path/to/output/analysis/far_at_90_summary.json
+```
+
 ## Acknowledgments
 
-The project's preprocessing builds on the team's [CS230 bird soundscape repository](https://github.com/wyy1048576/cs230-birdset). The project code organization was informed by the [CS230 code examples](https://github.com/cs230-stanford/cs230-code-examples); the original CS230 examples' MIT notice is retained in `third_party/CS230_LICENSE.txt`. Neither the source dataset nor third-party preprocessing data is included in this repository.
+The project code organization was informed by the [CS230 code examples](https://github.com/cs230-stanford/cs230-code-examples); the original CS230 examples' MIT notice is retained in `third_party/CS230_LICENSE.txt`. Neither the source dataset nor the prepared data is included in this repository.
