@@ -1,12 +1,14 @@
-"""Train the frequency-aware CNN on a prepared UHH or HSN M1 or M2 dataset.
+"""Train the frequency-aware CNN on a prepared UHH or HSN dataset.
 
-The same model and optimization are used for both variants. The held-out test
-features are not read during training; checkpoint and thresholds use dev only.
+M1 and M2 use binary cross-entropy. M3 adds a ranking loss on natural pairs
+from the M2 training clips. The held-out test features are not read during
+training; checkpoint and thresholds use dev only.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 import time
 from pathlib import Path
@@ -17,6 +19,7 @@ from torch import nn
 from torch.utils.data import DataLoader, Subset
 
 from dataset import BirdsetM2Dataset, file_sha256, load_norm_stats, read_manifest, resolve_path
+from m3_ranking import PairBatchSampler, batch_pair_indices, make_pair_blocks, partner_ids, write_pair_manifest
 from metrics import calculate_metrics, select_validation_thresholds
 from model import ImprovedBirdCNN
 
@@ -148,7 +151,11 @@ def augment_batch(x, band_std, rng):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset-dir", type=Path, required=True, help="Prepared UHH or HSN dataset directory")
-    parser.add_argument("--variant", choices=["M1", "M2"], required=True)
+    parser.add_argument("--variant", choices=["M1", "M2", "M3"], required=True)
+    parser.add_argument("--pair-mode", choices=["off", "bce", "matched", "shuffled"],
+                        help="Defaults to matched for M3 and off for M1/M2; bce uses M2 with pair-aware batches")
+    parser.add_argument("--rank-weight", type=float, default=0.25, help="M3 ranking loss weight")
+    parser.add_argument("--rank-margin", type=float, default=1.0, help="M3 Unknown logit margin")
     parser.add_argument("--output", type=Path, required=True, help="New or empty run directory")
     parser.add_argument("--path-map", action="append", nargs=2, default=[], metavar=("OLD_PREFIX", "NEW_PREFIX"),
                         help="Relocate a prefix in dataset paths without rewriting manifests; may be repeated")
@@ -165,24 +172,55 @@ def main():
     args = parser.parse_args()
     if min(args.epochs, args.patience, args.batch_size, args.cpu_threads) <= 0 or args.workers < 0 or args.smoke_batches < 0:
         parser.error("epochs, patience, batch-size and cpu-threads must be positive; workers and smoke-batches nonnegative")
+    pair_mode = args.pair_mode or ("matched" if args.variant == "M3" else "off")
+    valid_modes = {"M1": {"off"}, "M2": {"off", "bce"}, "M3": {"matched", "shuffled"}}
+    if pair_mode not in valid_modes[args.variant]:
+        parser.error(f"{args.variant} requires one of the pair modes: {', '.join(sorted(valid_modes[args.variant]))}")
+    if not all(math.isfinite(v) and v > 0 for v in (args.rank_weight, args.rank_margin)):
+        parser.error("rank weight and margin must be finite and positive")
+    if pair_mode != "off" and args.batch_size < 4:
+        parser.error("pair-aware batches require a batch size of at least four")
     dataset, output = args.dataset_dir.expanduser().resolve(), args.output.expanduser().resolve()
     if output.exists() and any(output.iterdir()):
         raise FileExistsError(f"Refusing to overwrite nonempty directory {output}")
     known, counts = verify_dataset(dataset, args.path_map)
+    report = json.loads((dataset / "report.json").read_text(encoding="utf-8"))
+    dataset_name = report["dataset"]
     output.mkdir(parents=True, exist_ok=True)
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
     torch.set_num_threads(args.cpu_threads)
     device = choose_device(args.device)
-    train_manifest = dataset / args.variant / "train.jsonl"
+    training_data_variant = "M2" if args.variant == "M3" else args.variant
+    train_manifest = dataset / training_data_variant / "train.jsonl"
     m1_manifest = dataset / "M1/train.jsonl"
     val_manifest = dataset / "shared/val.jsonl"
     norm = dataset / "shared/train_norm_m1.json"
     train_ds = BirdsetM2Dataset(train_manifest, "train", norm, m1_manifest, path_mappings=args.path_map)
     val_ds = BirdsetM2Dataset(val_manifest, "val", norm, m1_manifest, path_mappings=args.path_map)
     generator = torch.Generator().manual_seed(args.seed)
-    train_dl = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, num_workers=args.workers, generator=generator)
+    pairing = {"mode": pair_mode, "rank_weight": 0.0}
+    partners = {}
+    if pair_mode == "off":
+        train_dl = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True,
+                              num_workers=args.workers, generator=generator)
+    else:
+        species_split = {"known": known, **{
+            f"{split}_unknown": report["species_splits"][split] for split in ("train", "dev", "test")
+        }}
+        group_field = "session_id" if dataset_name == "HSN" else "site_id"
+        blocks, pair_audit = make_pair_blocks(train_ds.rows, species_split, args.seed, group_field)
+        sampler = PairBatchSampler(len(train_ds), args.batch_size, blocks, args.seed,
+                                   prioritize_pairs=bool(args.smoke_batches))
+        train_dl = DataLoader(train_ds, batch_sampler=sampler, num_workers=args.workers, generator=generator)
+        pair_manifest = output / "pairs.jsonl"
+        write_pair_manifest(pair_manifest, blocks, train_ds.rows, group_field)
+        if pair_mode != "bce":
+            partners = partner_ids(blocks, train_ds.rows, pair_mode)
+        pairing.update(pair_audit, pair_group_field=group_field,
+                       rank_weight=args.rank_weight if partners else 0.0, rank_margin=args.rank_margin,
+                       pair_manifest_sha256=file_sha256(pair_manifest))
     val_dl = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False, num_workers=args.workers)
     model = ImprovedBirdCNN(len(known)).to(device)
     bce = nn.BCEWithLogitsLoss()
@@ -190,7 +228,9 @@ def main():
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs)
     augment_rng = np.random.default_rng(args.seed)
     band_std = torch.from_numpy(train_ds.std).unsqueeze(0)
-    run = {"model_name": "improved", "variant": args.variant, "n_known": len(known), "known_species": known,
+    run = {"dataset": dataset_name, "model_name": "improved", "variant": args.variant,
+           "training_data_variant": training_data_variant, "pairing": pairing,
+           "n_known": len(known), "known_species": known,
            "seed": args.seed, "batch_size": args.batch_size, "learning_rate": args.learning_rate,
            "epochs": args.epochs, "patience": args.patience, "device": str(device), "path_mappings": args.path_map,
            "augmentation": "training only: log-power gain, cyclic time shift, two time and two frequency masks",
@@ -208,13 +248,22 @@ def main():
         start = time.time()
         model.train()
         total, loss_sum = 0, 0.0
-        for batch_index, (x, y, _) in enumerate(train_dl):
+        rank_sum, pairs_seen = 0.0, 0
+        for batch_index, (x, y, meta) in enumerate(train_dl):
             if args.smoke_batches and batch_index >= args.smoke_batches:
                 break
             x = augment_batch(x, band_std, augment_rng)
             x, y = x.to(device), y.to(device)
             known_logits, unknown_logits = model(x)
             loss = bce(known_logits, y[:, :-1]) + bce(unknown_logits, y[:, -1:])
+            if partners:
+                negatives, positives = batch_pair_indices(meta["clip_id"], partners)
+                if negatives:
+                    delta = unknown_logits[negatives, 0] - unknown_logits[positives, 0]
+                    rank_loss = (args.rank_margin + delta).relu().mean()
+                    loss = loss + args.rank_weight * rank_loss
+                    rank_sum += rank_loss.detach().item() * len(negatives)
+                    pairs_seen += len(negatives)
             if not torch.isfinite(loss):
                 raise RuntimeError("Nonfinite loss")
             opt.zero_grad(set_to_none=True)
@@ -223,6 +272,8 @@ def main():
             steps += 1
             total += len(y)
             loss_sum += loss.item() * len(y)
+        if partners and not args.smoke_batches and pairs_seen != pairing["controlled_pairs"]:
+            raise RuntimeError("Training epoch did not include every controlled pair")
         vd = (DataLoader(Subset(val_ds, range(min(len(val_ds), args.batch_size * args.smoke_batches))),
                          batch_size=args.batch_size, shuffle=False, num_workers=args.workers)
               if args.smoke_batches else val_dl)
@@ -235,6 +286,9 @@ def main():
                  "validation_unknown_ap": val_metrics["unknown_average_precision"],
                  "seconds": time.time() - start, "optimizer_steps_total": steps,
                  "next_learning_rate": opt.param_groups[0]["lr"]}
+        if partners:
+            entry.update(train_rank_loss=rank_sum / pairs_seen if pairs_seen else None,
+                         training_pairs_seen=pairs_seen)
         history.append(entry)
         if val_loss < best:
             best, bad = val_loss, 0

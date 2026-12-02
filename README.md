@@ -1,154 +1,106 @@
-# Open-set Bird Detection in Soundscapes
+# Open-Set Bird Detection in Soundscapes
 
-This CS230 project studies multi-label detection of known bird species and the presence of birds outside the known set in real soundscape recordings. A compact CNN receives a five-second log-mel spectrogram and outputs one independent logit per known species (nine for UHH, four for HSN) plus an independent Unknown-presence logit. Unknown indicates that at least one species outside the known set is present; it does not identify or count those species.
+CS230 final project by Jing Chen, Wilson Ying, and Tarun Kumar. We detect known bird species and the presence of out-of-vocabulary birds in five-second BirdSet soundscape clips. The frequency-aware CNN outputs one independent logit per known species and one Unknown-presence logit.
 
-This repository contains the selected CNN (M1, M2), the context model M4 that uses the same CNN architecture (trained from new random weights) and its gated variant M5, with training and evaluation code for the UHH and HSN datasets; other team models are not included here. M1 and M2 use the **same model** and differ in their training examples:
+| Variant | Training experiment |
+| --- | --- |
+| M1 | Train a CNN on single-species and annotation-empty clips. |
+| M2 | Add naturally annotated multi-species clips to the M1 pool. |
+| M3 | Add a matched-pair ranking loss on the Unknown logit while training on the full M2 pool. |
+| M4 | Add a causal correction based on up to three earlier clips in the same recording. |
+| M5 | Add an output-specific gate that scales the M4 correction. |
 
-- **M1:** clips annotated with one known species, one auxiliary unknown species, or no qualifying bird annotation.
-- **M2:** the M1 pool plus naturally occurring multi-species clips, including clips with known and auxiliary unknown species.
-
-Clips are real recordings, not synthetically mixed. Several species annotated within one five-second clip do not necessarily vocalize at exactly the same time. Both settings use the same validation and test clips. Because M2 has more examples and more optimizer updates per epoch, an M1–M2 difference cannot by itself isolate the effect of multi-species examples from the effect of sample count or training budget.
-
-## Data and reproducibility
-
-The experiments use the UHH and HSN soundscapes from [BirdSet](https://arxiv.org/abs/2403.10380). The dataset and its license are not included in this repository; obtain and use the source data under the terms supplied by its provider.
-
-**A BirdSet download alone is not enough to run this code.** Training and evaluation require the separately prepared, audited UHH manifests, per-band training normalization, preparation report and source audit, and the corresponding precomputed spectrograms. These large inputs and derived artifacts are not included here. In particular, the teammate's original M1 CSV and normalization are not a replacement for the expanded, cleaned M1/M2 manifests and shared M1-only normalization used by these experiments. The preparation and auditing steps for those expanded artifacts are not currently packaged as a raw-audio-to-training command in this repository.
-
-The experiments also use a second dataset, HSN (BirdSet's High Sierra Nevada test soundscapes, 100 recordings), prepared with the same layout, labeling rules, split procedure and log-mel settings as UHH. It is built only from `HSN_test_shard_000{1,2,3}.tar` and the event annotations in `HSN_metadata_test.parquet`; the known species are `whcspa`, `amepip`, `rocwre` and `gcrfin`, and every other annotated species is an Unknown species assigned to a single split. The HSN package ships its own preparation script (`scripts/prepare_hsn.py`) and checker (`check_dataset.py`). HSN has no site ids, so recordings are grouped into sessions (consecutive recordings with no gap over 30 minutes) and whole sessions are assigned to splits: test is a single morning used by no other split, whereas validation shares a morning with five training recordings, separated by a gap of about 40 minutes. Unknown support is small (28 validation and 45 test Unknown-positive clips).
-
-Each prepared dataset directory has this layout:
-
-```text
-prepared-uhh/
-  M1/train.jsonl
-  M2/train.jsonl
-  shared/val.jsonl
-  shared/test.jsonl
-  shared/train_norm_m1.json
-  report.json
-  verification.json
-```
-
-The source audit referenced by `report.json` and all spectrogram files or ZIP archives referenced by the manifests must also be available locally. The stored features are unnormalized log-mel arrays of shape `128 x 500`; the loader applies the M1 training-only per-band normalization when reading individual `.npy` files or `.npy` members of a ZIP archive. The manifest labels must preserve the prepared order of the known species, followed by Unknown. That species order is read from the report and checked against the source audit. Each record identifies its clip, split, feature location, labels, and relevant recording/session and test-case metadata.
-
-The prepared UHH experiment contains 18,820 M1 training clips, 26,424 M2 training clips, 3,402 validation clips, and 3,188 test clips; HSN contains 7,008, 7,524, 1,886 and 2,200. The normalization parameters are computed from M1 training clips only and shared across M1 and M2. Recording sessions are disjoint across splits; locations are shared, so this is **not** an unseen-site evaluation. Empty means no bird annotation met the labeling threshold, not verified silence or verified absence of all birds. Annotation omissions, partial audio duplication, and re-encoding cannot be ruled out solely by the supplied file-hash audit.
-
-The prepared manifests and normalization files are provenance-bound: normalization records the SHA-256 of the M1 training manifest, and the reports and checkpoints reference manifest and normalization hashes. **Do not edit a manifest merely to move its feature files.** Instead, preserve the prepared manifest and report bytes and provide explicit path-prefix mappings at runtime. A changed manifest requires regeneration and verification of dependent normalization and audit artifacts; an old checkpoint must not be treated as provenance-compatible merely because its paths were rewritten. Prefix mappings can point to an individual ZIP or to its parent directory; the member names inside the ZIP must match the manifest. These metadata checks do **not** verify that each mapped NPY or ZIP has the original contents: check relocated data files against trusted checksums separately.
+M3 uses a BCE-only control and a shuffled-pair control with the same clips and batches. M4 uses a separate no-history control. Each model starts from a new initialization.
 
 ## Environment
 
-Python 3.9 or later, NumPy and PyTorch are required. Create an isolated environment and install the requirements:
+Use Python 3.11 or later and install [PyTorch](https://pytorch.org/get-started/locally/) for your platform.
 
-```bash
+```sh
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-For GPU acceleration, install a PyTorch build appropriate for the platform. The reported full experiments used PyTorch with Apple Metal (`mps`) on a Mac mini. `cuda` can be selected where a compatible NVIDIA GPU and PyTorch build are available; `auto` lets the code choose an available device.
+The experiment scripts accept `--device mps` for Apple Metal, `--device cuda` for CUDA, or `--device auto` to select an available device. The M3 runs reported in the paper used Apple Metal. Optional dependencies for regenerating features are described in [preprocessing](preprocessing/README.md).
 
-## Train and evaluate
+## Data
 
-Replace the paths below with your own local paths. `--path-map` maps a prefix recorded in the original prepared metadata to its new location **without rewriting the metadata**. Repeat the option when the feature ZIP, feature directories, and source audit do not share a common relocated root. If the paths in the metadata remain valid, omit `--path-map`. The same commands run on HSN by pointing `--dataset-dir` at the prepared HSN directory (`code/data/full/HSN` in its package); the scripts read the dataset name and known species from its `report.json`.
+| Dataset | Known species | M1 train | M2–M5 train | Validation | Test |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| UHH | 9 | 18,820 | 26,424 | 3,402 | 3,188 |
+| HSN | 4 | 7,008 | 7,524 | 1,886 | 2,200 |
 
-You can check a manifest, its normalization provenance, and two feature files before training:
+Get the prepared UHH or HSN package from the project team or follow the [preparation instructions](preprocessing/README.md). The experiments need precomputed spectrograms and verified project-specific splits. A raw BirdSet download alone is insufficient. Keep dataset packages, checkpoints, and generated predictions outside the repository.
 
-```bash
-python inspect_dataset.py \
-  --manifest /path/to/prepared-uhh/M1/train.jsonl \
-  --split train \
-  --norm /path/to/prepared-uhh/shared/train_norm_m1.json \
-  --train-manifest /path/to/prepared-uhh/M1/train.jsonl \
-  --path-map /original/project-root /local/project-root \
-  --check-features 2
-```
+Set `DATASET_DIR` to the directory containing `M1/train.jsonl`, `M2/train.jsonl`, `shared/val.jsonl`, `shared/test.jsonl`, `shared/train_norm_m1.json`, `report.json`, and `verification.json`. The loader also needs the original source audit and feature paths referenced by the metadata. Preserve manifest bytes and use `--path-map OLD_ROOT NEW_ROOT` to relocate the package. This option can be repeated if its files moved to different locations.
 
-This checks the specified manifest and normalization, not the complete train/validation/test audit. Set `--check-features` to `-1` to read every referenced feature in that manifest.
+Each dataset uses its own ordered known-species vocabulary and M1 training-only per-band normalization. Train, validation, and test use disjoint recording sessions. HSN has no true site identifiers. UHH sites occur in each split, and earlier UHH test results were inspected during development. Empty means no qualifying annotation. A five-second window with several annotated species can contain calls at different times.
 
-```bash
-python train.py \
-  --dataset-dir /path/to/prepared-uhh \
-  --variant M1 \
-  --output /path/to/output/M1 \
-  --device mps \
-  --path-map /original/project-root /local/project-root
+## Train
 
-python train.py \
-  --dataset-dir /path/to/prepared-uhh \
-  --variant M2 \
-  --output /path/to/output/M2 \
-  --device mps \
-  --path-map /original/project-root /local/project-root
-```
-
-The selected setup uses Adam, binary cross-entropy for known and Unknown outputs, a 16-clip batch, seed 0, up to 20 epochs, cosine learning-rate scheduling, and validation-loss early stopping. Per-output thresholds are selected on validation data and saved with the best checkpoint. Training does not load test spectrograms or select thresholds on test labels. Use a new or empty output directory for each run.
-
-After the model and thresholds are fixed, run evaluation separately:
+The following Bash example uses the same inputs for training and evaluation. Adjust the paths and device for your machine.
 
 ```bash
-python evaluate.py \
-  --dataset-dir /path/to/prepared-uhh \
-  --checkpoint /path/to/output/M2/best.pt \
-  --output /path/to/output/M2/test_metrics.json \
-  --device mps \
-  --path-map /original/project-root /local/project-root
+DATASET_DIR=/path/to/prepared-dataset
+RUN_DIR=/path/to/new-run-directory
+DEVICE=mps
+PATH_MAP=()
+# If the package was moved, set PATH_MAP=(--path-map /original/root /local/root).
 ```
 
-Evaluation reports known-species macro average precision, Unknown average precision, and overall Unknown precision and recall across the whole test set, as well as case-specific metrics for E1 (one known species), E2 (multiple known species only), E3 (unknown only), E4 (known and unknown), and Empty. The prediction output is intended for error analysis. With `--split val`, `evaluate.py` and `evaluate_m4.py` score the validation set instead (for example, to choose an operating point on validation before applying it to test). Unknown recall alone does not establish correct known-species predictions; E4 joint correctness requires all known labels and Unknown to be correct together.
-
-The UHH test results were inspected during development and should be described as exploratory, not as a previously unseen blind test. The HSN test set was not used for any model, epoch or threshold selection; the `note` field of each metrics file states which applies. Existing reported results use one seed; validation and test unknown-species support is limited and uneven. Do not use the test set to choose models, epochs, thresholds, or hyperparameters. A fresh held-out dataset would be needed for a genuinely independent final evaluation after development.
-
-## M4: earlier-clip context on the M2 architecture
-
-M4 predicts the species in a clip from that clip **and the three clips before it in the same recording**. It uses the M1/M2 architecture (`ImprovedBirdCNN`) as both the clip encoder and the classifier of the target clip (`ContextCNN` in `m4_model.py`). Only the architecture is shared: the CNN starts from new random weights and is trained together with the context layers; no trained M1/M2 checkpoint is loaded. Each real clip is encoded once; the target clip is classified by the CNN's own temporal-attention head, as in M2, and the time-averaged frame features of all four clips go through a 256-unit LSTM that skips padded steps. Its final state gives a correction that is added to the CNN's logits only when at least one earlier clip exists: `logits = CNN_logits(t) + has_history * correction(state)`. The correction layer is initialized to zero, so at the start of training M4 computes exactly what its (randomly initialized) CNN computes (1.75 M parameters for UHH). A control with the three earlier clips masked uses the identical pipeline (`--no-context`); without history the correction is zero, so the control has exactly the M2 architecture and training recipe. The effect of context is measured by M4 against this control; an M2-versus-M4 difference also includes run-to-run variation, which with one seed and validation-loss early stopping can be large. M4 uses the same prepared dataset as M1 and M2: it trains on the M2 training manifest (all kept training clips), selects the checkpoint and thresholds on the shared validation manifest, uses the shared training-only M1 normalization, the same loss, optimizer, schedule, augmentation recipe and early stopping, and is evaluated by the same `evaluate.evaluate_predictions` on the same test clips.
-
-The earlier clips of a target are found in the same manifest by `recording_id` and clip index (`clip_index`/`clip_idx` if present, otherwise the integer after the last underscore of `clip_id`). A slot with no such clip (start of a recording, or an excluded clip) is zero-padded and masked. Augmentation is drawn once per sequence and applied to all real clips. With the default `--workers 0` the draws come from the same seeded generator as in `train.py`, so the no-context control receives the same augmented inputs as M2.
+M1 and M2 use the same CNN, BCE objective, seed 0, Adam at `1e-3`, 16 clips per batch, and cosine decay. They train for up to 20 epochs with validation-loss patience four. The M1–M2 comparison changes the sample count and updates per epoch along with the training composition.
 
 ```bash
-python train_m4.py --dataset-dir /path/to/prepared-uhh --output /path/to/output/M4 --device mps \
-  --path-map /original/project-root /local/project-root
-python train_m4.py --dataset-dir /path/to/prepared-uhh --output /path/to/output/M4_noctx --no-context --device mps \
-  --path-map /original/project-root /local/project-root
-python evaluate_m4.py --dataset-dir /path/to/prepared-uhh --checkpoint /path/to/output/M4/best.pt \
-  --output /path/to/output/M4/test_metrics.json --device mps --path-map /original/project-root /local/project-root
+for variant in M1 M2; do
+  python train.py --dataset-dir "$DATASET_DIR" --device "$DEVICE" "${PATH_MAP[@]}" \
+    --variant "$variant" --output "$RUN_DIR/$variant"
+done
 ```
 
-`evaluate_m4.py` also records how many test sequences have all four clips real versus at least one padded slot.
-
-## M5: M4 with a learned history gate
-
-M5 (`--gate`; `GatedContextCNN` in `m4_model.py`) is M4 with an additional learned gate controlling the influence of the earlier clips. A sigmoid gate per output, computed from the LSTM history state and the target clip's embedding, scales the context correction: `logits = CNN_logits(t) + has_history * g * correction(state)` (1.75 M parameters for UHH). Data, training and evaluation are otherwise identical to M4. `--gate` cannot be combined with `--no-context`.
+For the M3 comparison, fix 20 epochs across all three runs. Each clip contributes to BCE once per epoch. The ranking term uses margin 1 and weight 0.25 on paired batches. UHH pairs match within a real site (362 controlled pairs at seed 0). HSN pairs match within one recording session (14 pairs). Each pair spans distinct recordings.
 
 ```bash
-python train_m4.py --dataset-dir /path/to/prepared-uhh --output /path/to/output/M5 --gate --device mps \
-  --path-map /original/project-root /local/project-root
-python evaluate_m4.py --dataset-dir /path/to/prepared-uhh --checkpoint /path/to/output/M5/best.pt \
-  --output /path/to/output/M5/test_metrics.json --device mps --path-map /original/project-root /local/project-root
+python train.py --dataset-dir "$DATASET_DIR" --device "$DEVICE" "${PATH_MAP[@]}" \
+  --variant M2 --pair-mode bce --epochs 20 --patience 20 --output "$RUN_DIR/paired_bce"
+python train.py --dataset-dir "$DATASET_DIR" --device "$DEVICE" "${PATH_MAP[@]}" \
+  --variant M3 --pair-mode matched --epochs 20 --patience 20 --output "$RUN_DIR/M3"
+python train.py --dataset-dir "$DATASET_DIR" --device "$DEVICE" "${PATH_MAP[@]}" \
+  --variant M3 --pair-mode shuffled --epochs 20 --patience 20 --output "$RUN_DIR/shuffled"
 ```
 
-For M5 checkpoints, `evaluate_m4.py` also reports the mean gate value (`history_gate_mean`; 0 keeps the CNN's own logits and 1 applies the full correction) overall, for sequences with at least one earlier clip (the only ones where the gate acts), for sequences with all four clips real, and per test case.
-
-## Bootstrap intervals and false alarms at 90% Unknown recall
-
-Two scripts analyze the saved per-clip predictions of the evaluated runs (M1, M2, M4_noctx, M4 and M5 by default; `--models` changes the list). Each `--dataset` option gives the dataset name, the prepared dataset directory (for its test manifest's recording ids) and a run-directory pattern containing `{model}`. Datasets are resampled in the order given, from one generator (`--seed`, default 2302026; `--n-boot`, default 2000).
-
-`bootstrap_ci.py` reports paired recording-level bootstrap intervals for known macro-AP and Unknown AP differences between models. It needs each run's `test_metrics.predictions.csv`.
-
-`far_at_90.py` chooses, for the Unknown output and for the `1 - max_k p_k` uncertainty baseline, the highest threshold that flags 90% (`--target-recall`) of validation Unknown-positive clips, applies it unchanged to test, and reports the achieved test recall, false-alarm rates (overall and for E1, E2 and Empty clips) and false alarms per hour, with bootstrap intervals at the fixed threshold. It also reports the test false-positive rate at a threshold tuned on test to the target recall, a retrospective ranking diagnostic rather than a deployable threshold. It needs each run's validation predictions as well, so evaluate every run once more with `--split val`:
+M4, its no-history control, and M5 use the M2 training set. The LSTM processes the CNN embeddings of up to three preceding five-second clips from the same recording, followed by the current clip's embedding. Missing or excluded history slots are padded and masked. Augmentation draws are shared across the real clips in each sequence. M4 adds the LSTM's correction to the current clip's CNN logits only when at least one preceding clip is available. M5 uses a learned sigmoid gate for each known-species output and the Unknown output to scale that correction. The no-history control masks all preceding clips, so its predictions come from the current clip's CNN logits.
 
 ```bash
-python evaluate.py --dataset-dir /path/to/prepared-uhh --checkpoint /path/to/output/M2/best.pt \
-  --output /path/to/output/M2/val_metrics.json --split val --device mps --path-map /original/project-root /local/project-root
-python evaluate_m4.py --dataset-dir /path/to/prepared-uhh --checkpoint /path/to/output/M4/best.pt \
-  --output /path/to/output/M4/val_metrics.json --split val --device mps --path-map /original/project-root /local/project-root
-
-python bootstrap_ci.py --dataset UHH /path/to/prepared-uhh '/path/to/output/{model}' \
-  --dataset HSN /path/to/prepared-hsn '/path/to/output/HSN_{model}' --output /path/to/output/analysis/bootstrap_summary.json
-python far_at_90.py --dataset UHH /path/to/prepared-uhh '/path/to/output/{model}' \
-  --dataset HSN /path/to/prepared-hsn '/path/to/output/HSN_{model}' --output /path/to/output/analysis/far_at_90_summary.json
+python train_m4.py --dataset-dir "$DATASET_DIR" --device "$DEVICE" "${PATH_MAP[@]}" \
+  --output "$RUN_DIR/M4"
+python train_m4.py --dataset-dir "$DATASET_DIR" --device "$DEVICE" "${PATH_MAP[@]}" \
+  --no-context --output "$RUN_DIR/M4_noctx"
+python train_m4.py --dataset-dir "$DATASET_DIR" --device "$DEVICE" "${PATH_MAP[@]}" \
+  --gate --output "$RUN_DIR/M5"
 ```
 
-## Acknowledgments
+Each run saves its configuration, validation history, and best checkpoint. M3 runs also save the matched and shuffled clip IDs. Use a new run directory each time. `--epochs 1 --smoke-batches 2` checks the data and model pipeline. Smoke checkpoints are rejected by the test evaluator.
 
-The project code organization was informed by the [CS230 code examples](https://github.com/cs230-stanford/cs230-code-examples); the original CS230 examples' MIT notice is retained in `third_party/CS230_LICENSE.txt`. Neither the source dataset nor the prepared data is included in this repository.
+## Evaluate
+
+Run the evaluator after fixing the checkpoint and thresholds on validation. Use `evaluate.py` for the current-clip CNN and M3 controls, and `evaluate_m4.py` for M4, `M4_noctx`, and M5.
+
+```bash
+python evaluate.py --dataset-dir "$DATASET_DIR" --device "$DEVICE" "${PATH_MAP[@]}" \
+  --checkpoint "$RUN_DIR/M3/best.pt" --output "$RUN_DIR/M3/test_metrics.json"
+python evaluate_m4.py --dataset-dir "$DATASET_DIR" --device "$DEVICE" "${PATH_MAP[@]}" \
+  --checkpoint "$RUN_DIR/M5/best.pt" --output "$RUN_DIR/M5/test_metrics.json"
+```
+
+Both evaluators support `--split val` with a separate output path. Each writes metric JSON and per-clip scores. Metrics cover known-species macro AP, Unknown AP, and the E1–E4 and Empty cases. AP uses scores before thresholding. The operating thresholds stored in checkpoints maximize validation F1. See [analysis](analysis/README.md) for paired recording bootstrap intervals and the separate validation-targeted 90% Unknown recall analysis.
+
+## Source layout
+
+- `model.py`, `m4_model.py` contain the CNN and temporal architectures.
+- `dataset.py`, `m4_dataset.py` load the shared split manifests and spectrograms.
+- `train.py`, `m3_ranking.py`, `train_m4.py` define training and controls.
+- `evaluate.py`, `evaluate_m4.py`, `metrics.py` score frozen models.
+- `preprocessing/` and `analysis/` contain data preparation and report analysis source.
+
+The project uses [BirdSet](https://huggingface.co/datasets/DBD-research-group/BirdSet) soundscapes and the [team preprocessing project](https://github.com/wyy1048576/cs230-birdset). The organization follows the [CS230 code examples](https://github.com/cs230-stanford/cs230-code-examples). The course example MIT notice is retained in `third_party/CS230_LICENSE.txt`.
