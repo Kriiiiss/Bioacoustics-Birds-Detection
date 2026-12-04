@@ -1,0 +1,9 @@
+# Two runs for Jing (python run_all.py jobs_effnet.txt): M1.5 with an EfficientNet-B0 backbone, on HSN and UHH.
+# Instructions: logger/2026-12-04_wilson_to_jing_effnet.md. Needs torchvision (ImageNet weights, ~21 MB, download once).
+# M1.5 recipe, as in Wilson's SlimCNN M1.5 runs: all train clips (--train_set m2), 40 epochs, warmup over epoch 1
+# then linear decay to 0, Adam 1e-3, batch 16, gradient clip 5, seed 0, std floor 0.45, every epoch saved, no early
+# stopping. Only the backbone changes: --model effb0 (run_replica.py, class EffNetB0).
+# Compare with SlimCNN M1.5 in reference_results/: results_hsn_slim_m2_lin40, results_uhh_slim_allclips_lin40.
+
+run_replica.py results_hsn_effb0_allclips_lin40 --dataset hsn --model effb0 --train_set m2 --schedule warmup_linear --epochs 40 --full_epochs --clip_grad 5
+run_replica.py results_uhh_effb0_allclips_lin40 --dataset uhh --model effb0 --train_set m2 --schedule warmup_linear --epochs 40 --full_epochs --clip_grad 5

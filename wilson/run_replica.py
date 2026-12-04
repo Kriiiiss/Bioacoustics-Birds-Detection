@@ -23,6 +23,9 @@ In wilson/ this runs M1 and M1.5 (SlimCNN):
       max over frames of its Unknown output (frames.py). The clip heads and the clip loss are unchanged. Every
       SlimCNN run also reports both Unknown scores (p_unknown_clip, p_unknown_frame; without a frame head, the
       frame score applies the clip heads to each frame); the main one (p_unknown) is the frame score in frame runs.
+  EfficientNet-B0 M1.5 (--model effb0; jobs_effnet.txt): the M1.5 run with SlimCNN's conv blocks replaced by the
+      EfficientNet-B0 trunk from torchvision with ImageNet weights (class EffNetB0 below); same pooling, heads, data,
+      schedule and checkpoint rules. Needs torchvision; the weights (~21 MB) download on first use.
 Paths as in run_v.py: code from jing_code/ and birdset/models/, data from $BIRDSET_DATA/<DATASET>/ (default
 birdset/ next to this file, or ../Birdset). $TORCH_THREADS sets CPU threads (default 2).
 
@@ -60,8 +63,11 @@ ap.add_argument("--lr", type=float, default=1e-3)
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--limit", type=int, default=None)
 ap.add_argument("--max_batches", type=int, default=None)
-ap.add_argument("--model", choices=["improved", "slim"], default="improved",
-                help="improved = Jing's ImprovedBirdCNN; slim = our SlimCNN (models/common.py)")
+ap.add_argument("--model", choices=["improved", "slim", "effb0"], default="improved",
+                help="improved = Jing's ImprovedBirdCNN; slim = our SlimCNN (models/common.py); effb0 = EfficientNet-B0 "
+                     "trunk (torchvision) with SlimCNN's pooling and heads (class EffNetB0)")
+ap.add_argument("--pretrained", choices=["imagenet", "none"], default="imagenet",
+                help="effb0 only: start the trunk from torchvision's ImageNet weights (IMAGENET1K_V1) or from random init")
 ap.add_argument("--train_set", choices=["m1", "m2"], default="m1",
                 help="m1 = train clips with 0 or 1 species; m2 = all train clips (adds multi-species clips)")
 ap.add_argument("--weighted", action="store_true",
@@ -91,7 +97,7 @@ if FRAME and args.model != "slim":
     raise SystemExit("--frame_w is implemented for --model slim only")
 torch.set_num_threads(int(os.environ.get("TORCH_THREADS", "2")))  # 2 = leave the CPU to other work
 if args.out is None:
-    args.out = os.path.join(HERE, (f"results_{args.dataset}" if args.model == "improved" else f"results_{args.dataset}_slim")
+    args.out = os.path.join(HERE, (f"results_{args.dataset}" if args.model == "improved" else f"results_{args.dataset}_{args.model}")
                             + ("_m2" if args.train_set == "m2" else "") + ("_weighted" if args.weighted else ""))
 
 if args.device == "auto":
@@ -184,9 +190,42 @@ def augment(x, info=False):
     return (x * keep, shift, tkeep) if info else x * keep
 
 
+class EffNetB0(nn.Module):
+    """SlimCNN with its four conv blocks replaced by the EfficientNet-B0 trunk (torchvision `features`, 1280 maps at
+    1/32 resolution: 4 x 16 for a 128 x 500 log-mel). The first convolution takes the sum of its ImageNet RGB filters,
+    which equals feeding the one-channel log-mel to all three channels. Then SlimCNN's pooling and heads: mean over
+    frequency, max + mean over time, dropout 0.3, a known-species head and a separate Unknown head."""
+
+    def __init__(self, n_known, pretrained=True, dropout=0.3):
+        super().__init__()
+        from torchvision.models import EfficientNet_B0_Weights, efficientnet_b0
+        net = efficientnet_b0(weights=EfficientNet_B0_Weights.IMAGENET1K_V1 if pretrained else None)
+        c = net.features[0][0]
+        conv = nn.Conv2d(1, c.out_channels, c.kernel_size, c.stride, c.padding, bias=False)
+        with torch.no_grad():
+            conv.weight.copy_(c.weight.sum(1, keepdim=True))
+        net.features[0][0] = conv
+        self.features = net.features
+        self.dropout = nn.Dropout(dropout)
+        n = net.classifier[-1].in_features  # 1280
+        self.known_head = nn.Linear(n, n_known)
+        self.unknown_head = nn.Linear(n, 1)
+
+    def forward(self, x):
+        h = self.features(x).mean(2)  # mean over frequency -> (B, 1280, T/32)
+        e = self.dropout(h.max(2).values + h.mean(2))
+        return self.known_head(e), self.unknown_head(e)
+
+
 if args.model == "slim":
     from common import SlimCNN  # our model, Birdset/models/common.py
     model = SlimCNN(len(known)).to(dev)
+elif args.model == "effb0":
+    import torchvision
+    model = EffNetB0(len(known), pretrained=args.pretrained == "imagenet").to(dev)
+    log(f"EfficientNet-B0 trunk: torchvision {torchvision.__version__}, "
+        f"{'ImageNet weights IMAGENET1K_V1' if args.pretrained == 'imagenet' else 'random init'}; "
+        f"first conv = sum of the RGB filters")
 else:
     model = ImprovedBirdCNN(len(known)).to(dev)
 frame_head = None
@@ -278,7 +317,7 @@ if last is not None and "optimizer_state" in last:
     if last.get("schedule") != args.schedule or last.get("epochs") != args.epochs:
         raise SystemExit(f"refusing to resume {cks[-1]}: it was written with schedule {last.get('schedule')}, "
                          f"epochs {last.get('epochs')}; this run has schedule {args.schedule}, epochs {args.epochs}")
-    changed = {k: (last[k], getattr(args, k)) for k in ("model", "train_set", "dataset", "clip_grad", "frame_w")
+    changed = {k: (last[k], getattr(args, k)) for k in ("model", "train_set", "dataset", "clip_grad", "frame_w", "pretrained")
                if k in last and last[k] != getattr(args, k)}
     if changed:
         raise SystemExit(f"refusing to resume {cks[-1]}: settings differ (checkpoint, now): {changed}")
@@ -294,6 +333,8 @@ if last is not None and "optimizer_state" in last:
         torch.xpu.set_rng_state(last["xpu_rng_state"])
     if dev.type == "cuda" and last.get("cuda_rng_state") is not None:
         torch.cuda.set_rng_state(last["cuda_rng_state"])
+    if dev.type == "mps" and last.get("mps_rng_state") is not None:
+        torch.mps.set_rng_state(last["mps_rng_state"])
     if last.get("numpy_rng_state") is not None:
         np.random.set_state(last["numpy_rng_state"])
     history, best, bad, steps = last["history"], last["best"], last["bad"], last["steps"]
@@ -420,10 +461,11 @@ for epoch in range(start, args.epochs + 1):
             "shuffle_generator_state": g.get_state(), "torch_rng_state": torch.get_rng_state(),
             "xpu_rng_state": torch.xpu.get_rng_state() if dev.type == "xpu" else None,
             "cuda_rng_state": torch.cuda.get_rng_state() if dev.type == "cuda" else None,
+            "mps_rng_state": torch.mps.get_rng_state() if dev.type == "mps" else None,
             "numpy_rng_state": np.random.get_state(),
             "history": history, "best": best, "bad": bad, "steps": steps,
             "schedule": args.schedule, "epochs": args.epochs, "model": args.model, "train_set": args.train_set,
-            "dataset": args.dataset, "clip_grad": args.clip_grad, "frame_w": args.frame_w,
+            "dataset": args.dataset, "clip_grad": args.clip_grad, "frame_w": args.frame_w, "pretrained": args.pretrained,
             "frame_head_state": frame_head.state_dict() if FRAME else None}
     if args.full_epochs:
         save_atomic(ckpt, os.path.join(args.out, f"ckpt_ep{epoch:02d}.pt"))

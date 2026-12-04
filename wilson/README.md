@@ -5,6 +5,9 @@ data lists, splits) and 16 training runs that need a faster GPU than Wilson's la
 HSN and on UHH, and each of these 8 runs again as a "frame twin". Wilson runs the baselines (M1, M1.5, M2)
 locally. The same instructions are in `logger/2026-12-03_wilson_to_jing.md`.
 
+**Update 2026-12-04: two more runs**, M1.5 with an ImageNet-pretrained EfficientNet-B0 backbone on HSN and UHH
+(`jobs_effnet.txt`, `run_replica.py --model effb0`). Instructions: `logger/2026-12-04_wilson_to_jing_effnet.md`.
+
 **Please run the two smoke tests first** (in "Short version", a minute or two each). The runs without frame loss
 were smoke-tested on Wilson's laptop before the frame code was added. The frame code is new: its frame targets were
 checked against the clip labels on every train clip, but nothing has trained with it yet. If a smoke test fails, a
@@ -169,9 +172,10 @@ are no earlier frame runs.
 | Path | Contents |
 |---|---|
 | `run_v.py` | M3, M3', V1, V2 and their frame twins (also M2, V3 and M5, not in this batch) |
-| `run_replica.py` | M1, M1.5 (SlimCNN), with or without frame loss; Wilson runs these locally |
+| `run_replica.py` | M1, M1.5 (SlimCNN), with or without frame loss; Wilson runs these locally. Also M1.5 with an EfficientNet-B0 backbone (`--model effb0`) |
 | `frames.py` | Frame targets, frame loss and the per-frame Unknown score |
 | `run_all.py`, `jobs.txt` | Job runner and the 16 jobs |
+| `jobs_effnet.txt` | The 2 EfficientNet-B0 M1.5 jobs (2026-12-04) |
 | `report.py` | `report.html`: per-run curves, a test summary table, each run next to its frame twin |
 | `check_data.py` | Checks that the mels are in place |
 | `make_calls.py` | Builds `birdset/<DATASET>/<dataset>_calls.csv` from the raw annotations (already done) |
