@@ -1,0 +1,66 @@
+run_v.py --dataset uhh --variant v1 --out results_uhh_v1_lin40
+loaded train: 26438 clips in 222s
+loaded dev: 3409 clips in 34s
+loaded test: 3188 clips in 34s
+device xpu; variant v1; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; count levels 1, mixing p=0.5 gain +-1.0; 40 epochs warmup+linear, clip_grad 5.0
+epoch  1 train 0.6281 val 0.5469 (known 0.1989) val macro-AP 0.503 val unk AP 0.069 AUROC 0.67 P>=1 empty/E3 0.49/0.82 220s (128 clips/s) gpu mem 1.7GB peak  *best lr 6.05e-07
+epoch  2 train 0.5400 val 0.5091 (known 0.1707) val macro-AP 0.554 val unk AP 0.051 AUROC 0.56 P>=1 empty/E3 0.49/0.80 219s (128 clips/s) gpu mem 1.7GB peak  *best lr 1.00e-03
+epoch  3 train 0.5032 val 0.4716 (known 0.1637) val macro-AP 0.567 val unk AP 0.060 AUROC 0.57 P>=1 empty/E3 0.43/0.75 214s (131 clips/s) gpu mem 1.7GB peak  *best lr 9.74e-04
+epoch  4 train 0.4885 val 0.4969 (known 0.1620) val macro-AP 0.601 val unk AP 0.059 AUROC 0.56 P>=1 empty/E3 0.47/0.73 214s (131 clips/s) gpu mem 1.7GB peak lr 9.49e-04
+epoch  5 train 0.4660 val 0.4729 (known 0.1485) val macro-AP 0.646 val unk AP 0.072 AUROC 0.59 P>=1 empty/E3 0.48/0.78 213s (132 clips/s) gpu mem 1.7GB peak lr 9.23e-04
+epoch  6 train 0.4533 val 0.4986 (known 0.1520) val macro-AP 0.664 val unk AP 0.071 AUROC 0.57 P>=1 empty/E3 0.53/0.81 213s (132 clips/s) gpu mem 1.7GB peak lr 8.97e-04
+epoch  7 train 0.4443 val 0.4746 (known 0.1413) val macro-AP 0.693 val unk AP 0.079 AUROC 0.57 P>=1 empty/E3 0.47/0.82 212s (133 clips/s) gpu mem 1.7GB peak lr 8.72e-04
+epoch  8 train 0.4336 val 0.4547 (known 0.1365) val macro-AP 0.689 val unk AP 0.052 AUROC 0.55 P>=1 empty/E3 0.36/0.78 212s (132 clips/s) gpu mem 1.7GB peak  *best lr 8.46e-04
+epoch  9 train 0.4272 val 0.4413 (known 0.1372) val macro-AP 0.696 val unk AP 0.060 AUROC 0.55 P>=1 empty/E3 0.38/0.79 213s (132 clips/s) gpu mem 1.7GB peak  *best lr 8.21e-04
+epoch 10 train 0.4252 val 0.4809 (known 0.1397) val macro-AP 0.689 val unk AP 0.075 AUROC 0.60 P>=1 empty/E3 0.41/0.88 213s (132 clips/s) gpu mem 1.7GB peak lr 7.95e-04
+epoch 11 train 0.4173 val 0.4404 (known 0.1315) val macro-AP 0.718 val unk AP 0.063 AUROC 0.56 P>=1 empty/E3 0.37/0.77 213s (132 clips/s) gpu mem 1.7GB peak  *best lr 7.69e-04
+epoch 12 train 0.4045 val 0.4741 (known 0.1353) val macro-AP 0.724 val unk AP 0.074 AUROC 0.55 P>=1 empty/E3 0.45/0.82 212s (132 clips/s) gpu mem 1.7GB peak lr 7.44e-04
+epoch 13 train 0.4010 val 0.4427 (known 0.1276) val macro-AP 0.734 val unk AP 0.088 AUROC 0.60 P>=1 empty/E3 0.40/0.85 214s (131 clips/s) gpu mem 1.7GB peak lr 7.18e-04
+epoch 14 train 0.3974 val 0.4466 (known 0.1376) val macro-AP 0.703 val unk AP 0.058 AUROC 0.51 P>=1 empty/E3 0.38/0.86 212s (132 clips/s) gpu mem 1.7GB peak lr 6.92e-04
+epoch 15 train 0.3915 val 0.4623 (known 0.1326) val macro-AP 0.727 val unk AP 0.058 AUROC 0.57 P>=1 empty/E3 0.30/0.77 213s (132 clips/s) gpu mem 1.7GB peak lr 6.67e-04
+epoch 16 train 0.3871 val 0.4173 (known 0.1270) val macro-AP 0.735 val unk AP 0.052 AUROC 0.52 P>=1 empty/E3 0.33/0.78 214s (131 clips/s) gpu mem 1.7GB peak  *best lr 6.41e-04
+epoch 17 train 0.3830 val 0.4270 (known 0.1249) val macro-AP 0.747 val unk AP 0.061 AUROC 0.52 P>=1 empty/E3 0.31/0.81 211s (131 clips/s) gpu mem 1.7GB peak lr 6.15e-04
+epoch 18 train 0.3767 val 0.4474 (known 0.1320) val macro-AP 0.742 val unk AP 0.055 AUROC 0.49 P>=1 empty/E3 0.34/0.86 208s (132 clips/s) gpu mem 1.7GB peak lr 5.90e-04
+epoch 19 train 0.3684 val 0.4528 (known 0.1280) val macro-AP 0.747 val unk AP 0.063 AUROC 0.50 P>=1 empty/E3 0.35/0.88 208s (132 clips/s) gpu mem 1.7GB peak lr 5.64e-04
+epoch 20 train 0.3687 val 0.4338 (known 0.1286) val macro-AP 0.748 val unk AP 0.051 AUROC 0.52 P>=1 empty/E3 0.36/0.84 207s (133 clips/s) gpu mem 1.7GB peak lr 5.38e-04
+epoch 21 train 0.3644 val 0.4576 (known 0.1281) val macro-AP 0.745 val unk AP 0.047 AUROC 0.49 P>=1 empty/E3 0.33/0.79 208s (132 clips/s) gpu mem 1.7GB peak lr 5.13e-04
+epoch 22 train 0.3580 val 0.4433 (known 0.1336) val macro-AP 0.746 val unk AP 0.054 AUROC 0.48 P>=1 empty/E3 0.34/0.89 209s (132 clips/s) gpu mem 1.7GB peak lr 4.87e-04
+epoch 23 train 0.3571 val 0.4687 (known 0.1313) val macro-AP 0.750 val unk AP 0.057 AUROC 0.52 P>=1 empty/E3 0.35/0.82 208s (133 clips/s) gpu mem 1.7GB peak lr 4.62e-04
+epoch 24 train 0.3546 val 0.4484 (known 0.1278) val macro-AP 0.755 val unk AP 0.072 AUROC 0.48 P>=1 empty/E3 0.35/0.88 207s (133 clips/s) gpu mem 1.7GB peak lr 4.36e-04
+epoch 25 train 0.3492 val 0.4624 (known 0.1257) val macro-AP 0.756 val unk AP 0.066 AUROC 0.52 P>=1 empty/E3 0.32/0.86 208s (132 clips/s) gpu mem 1.7GB peak lr 4.10e-04
+epoch 26 train 0.3447 val 0.4502 (known 0.1244) val macro-AP 0.756 val unk AP 0.066 AUROC 0.55 P>=1 empty/E3 0.30/0.80 208s (133 clips/s) gpu mem 1.7GB peak lr 3.85e-04
+epoch 27 train 0.3403 val 0.4558 (known 0.1273) val macro-AP 0.751 val unk AP 0.053 AUROC 0.52 P>=1 empty/E3 0.31/0.83 207s (133 clips/s) gpu mem 1.7GB peak lr 3.59e-04
+epoch 28 train 0.3349 val 0.4409 (known 0.1225) val macro-AP 0.769 val unk AP 0.050 AUROC 0.53 P>=1 empty/E3 0.31/0.85 208s (132 clips/s) gpu mem 1.7GB peak lr 3.33e-04
+epoch 29 train 0.3382 val 0.4431 (known 0.1232) val macro-AP 0.762 val unk AP 0.066 AUROC 0.55 P>=1 empty/E3 0.33/0.86 209s (132 clips/s) gpu mem 1.7GB peak lr 3.08e-04
+epoch 30 train 0.3332 val 0.4574 (known 0.1223) val macro-AP 0.762 val unk AP 0.063 AUROC 0.56 P>=1 empty/E3 0.29/0.82 213s (129 clips/s) gpu mem 1.7GB peak lr 2.82e-04
+epoch 31 train 0.3325 val 0.4488 (known 0.1264) val macro-AP 0.762 val unk AP 0.065 AUROC 0.52 P>=1 empty/E3 0.32/0.86 214s (129 clips/s) gpu mem 1.7GB peak lr 2.56e-04
+epoch 32 train 0.3279 val 0.4667 (known 0.1272) val macro-AP 0.757 val unk AP 0.063 AUROC 0.53 P>=1 empty/E3 0.33/0.87 207s (133 clips/s) gpu mem 1.7GB peak lr 2.31e-04
+epoch 33 train 0.3315 val 0.4686 (known 0.1280) val macro-AP 0.761 val unk AP 0.052 AUROC 0.53 P>=1 empty/E3 0.29/0.82 209s (132 clips/s) gpu mem 1.7GB peak lr 2.05e-04
+epoch 34 train 0.3238 val 0.4731 (known 0.1288) val macro-AP 0.751 val unk AP 0.059 AUROC 0.51 P>=1 empty/E3 0.28/0.87 207s (133 clips/s) gpu mem 1.7GB peak lr 1.79e-04
+epoch 35 train 0.3185 val 0.4725 (known 0.1296) val macro-AP 0.756 val unk AP 0.060 AUROC 0.52 P>=1 empty/E3 0.31/0.87 209s (132 clips/s) gpu mem 1.7GB peak lr 1.54e-04
+epoch 36 train 0.3143 val 0.4896 (known 0.1278) val macro-AP 0.760 val unk AP 0.062 AUROC 0.53 P>=1 empty/E3 0.35/0.87 210s (131 clips/s) gpu mem 1.7GB peak lr 1.28e-04
+epoch 37 train 0.3136 val 0.4715 (known 0.1287) val macro-AP 0.760 val unk AP 0.065 AUROC 0.52 P>=1 empty/E3 0.31/0.87 210s (131 clips/s) gpu mem 1.7GB peak lr 1.03e-04
+epoch 38 train 0.3162 val 0.4796 (known 0.1277) val macro-AP 0.764 val unk AP 0.060 AUROC 0.51 P>=1 empty/E3 0.31/0.86 207s (133 clips/s) gpu mem 1.7GB peak lr 7.69e-05
+epoch 39 train 0.3125 val 0.4800 (known 0.1275) val macro-AP 0.762 val unk AP 0.062 AUROC 0.51 P>=1 empty/E3 0.33/0.87 208s (132 clips/s) gpu mem 1.7GB peak lr 5.13e-05
+epoch 40 train 0.3069 val 0.4858 (known 0.1284) val macro-AP 0.762 val unk AP 0.062 AUROC 0.51 P>=1 empty/E3 0.32/0.87 209s (132 clips/s) gpu mem 1.7GB peak lr 2.56e-05
+val-loss rule (patience 4) picks epoch 3; best val macro-AP is epoch 28
+=== val loss, patience rule: epoch 3 ===
+[Jing metrics] known macro-AP 0.563, unknown AP 0.061, unknown P 0.06321839080459771, R 0.18333333333333332
+  E1    n=1567 known exact 0.599234205488194, joint exact 0.585832801531589, unk recall None, unk FA 0.10465858328015316
+  E2    n= 724 known exact 0.23204419889502761, joint exact 0.2292817679558011, unk recall None, unk FA 0.07320441988950276
+  E3    n=  52 known exact 0.15384615384615385, joint exact 0.057692307692307696, unk recall 0.21153846153846154, unk FA None
+  E4    n=  68 known exact 0.35294117647058826, joint exact 0.029411764705882353, unk recall 0.16176470588235295, unk FA None
+  empty n= 777 known exact 0.6113256113256114, joint exact 0.5225225225225225, unk recall None, unk FA 0.1402831402831403
+[Our metrics] known macro-AP 0.563 (CI 0.422-0.633); unknown AP 0.061, 1-max p 0.034
+[Extras] unknown AUROC 0.5869920686657975 CI [0.3540953149071732, 0.6817480330827244]; unknown AP CI [0.011493970786750698, 0.131408039393173]; E4 vs E2 AUROC 0.5087341566460839; by site {"S01": {"n": 2567, "n_unknown": 111, "unknown_ap": 0.07283370387210612, "unknown_auroc": 0.6038933885025091}, "S02": {"n": 621, "n_unknown": 9, "unknown_ap": 0.04828405674860466, "unknown_auroc": 0.7441902687000727}}
+=== best val macro-AP: epoch 28 ===
+[Jing metrics] known macro-AP 0.694, unknown AP 0.084, unknown P 0.04109014675052411, R 0.8166666666666667
+  E1    n=1567 known exact 0.6528398213146139, joint exact 0.24696873005743458, unk recall None, unk FA 0.6892150606253988
+  E2    n= 724 known exact 0.4419889502762431, joint exact 0.14917127071823205, unk recall None, unk FA 0.7486187845303868
+  E3    n=  52 known exact 0.1346153846153846, joint exact 0.1346153846153846, unk recall 0.9615384615384616, unk FA None
+  E4    n=  68 known exact 0.3235294117647059, joint exact 0.10294117647058823, unk recall 0.7058823529411765, unk FA None
+  empty n= 777 known exact 0.5971685971685972, joint exact 0.1377091377091377, unk recall None, unk FA 0.8558558558558559
+[Our metrics] known macro-AP 0.694 (CI 0.538-0.781); unknown AP 0.084, 1-max p 0.038
+[Extras] unknown AUROC 0.6509588222511952 CI [0.3749088971115474, 0.7230491086168467]; unknown AP CI [0.01282494646865682, 0.16418467104053827]; E4 vs E2 AUROC 0.5694670133246669; by site {"S01": {"n": 2567, "n_unknown": 111, "unknown_ap": 0.10230378330693919, "unknown_auroc": 0.6729245532177128}, "S02": {"n": 621, "n_unknown": 9, "unknown_ap": 0.07333738327148014, "unknown_auroc": 0.7038852578068264}}
+done

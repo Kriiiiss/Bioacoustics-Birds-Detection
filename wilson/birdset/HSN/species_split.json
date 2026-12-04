@@ -1,0 +1,54 @@
+{
+  "seed": 0,
+  "known_rule": "species present in >= 10 of the 100 recordings, so every split can hold several recordings of it",
+  "known": [
+    "whcspa",
+    "amepip",
+    "rocwre",
+    "gcrfin",
+    "clanut",
+    "herthr",
+    "daejun"
+  ],
+  "unknown_pool": [
+    "amerob",
+    "mouchi",
+    "foxspa",
+    "moublu",
+    "sposan",
+    "yerwar",
+    "casfin",
+    "orcwar",
+    "warvir",
+    "norfli",
+    "mallar3",
+    "dusfly",
+    "brebla",
+    "yelwar"
+  ],
+  "ignore": {
+    "????": "unidentified calls; clips containing one are dropped (could be a known species)"
+  },
+  "train_unknown": [
+    "amerob",
+    "brebla",
+    "casfin",
+    "mallar3",
+    "orcwar",
+    "yelwar",
+    "yerwar"
+  ],
+  "dev_unknown": [
+    "foxspa",
+    "sposan",
+    "warvir"
+  ],
+  "test_unknown": [
+    "dusfly",
+    "moublu",
+    "mouchi",
+    "norfli"
+  ],
+  "link_min": 10,
+  "split_unit": "session = same-day recordings with starts <= 10 min apart, linked"
+}

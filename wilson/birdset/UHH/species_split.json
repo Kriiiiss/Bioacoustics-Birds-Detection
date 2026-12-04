@@ -1,0 +1,37 @@
+{
+  "seed": 0,
+  "session_gap_min": 30,
+  "known": [
+    "hawama",
+    "iiwi",
+    "ercfra",
+    "apapan",
+    "houfin",
+    "skylar",
+    "warwhe1",
+    "reblei",
+    "omao"
+  ],
+  "train_unknown": [
+    "akepa1",
+    "chukar",
+    "elepai",
+    "hawcre",
+    "hawgoo",
+    "hawhaw",
+    "norcar",
+    "palila",
+    "wiltur"
+  ],
+  "dev_unknown": [
+    "calqua",
+    "melthr"
+  ],
+  "test_unknown": [
+    "blkfra",
+    "comwax",
+    "jabwar",
+    "kalphe",
+    "yefcan"
+  ]
+}

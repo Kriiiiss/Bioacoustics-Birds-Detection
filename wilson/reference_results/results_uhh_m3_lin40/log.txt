@@ -1,0 +1,427 @@
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40
+loaded train: 26438 clips in 262s
+loaded dev: 3409 clips in 32s
+loaded test: 3188 clips in 30s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+  nonfinite loss at epoch 1 batch 179: skipped (1 this epoch)
+  nonfinite loss at epoch 1 batch 180: skipped (2 this epoch)
+  nonfinite loss at epoch 1 batch 181: skipped (3 this epoch)
+  nonfinite loss at epoch 1 batch 182: skipped (4 this epoch)
+  nonfinite loss at epoch 1 batch 183: skipped (5 this epoch)
+  nonfinite loss at epoch 1 batch 184: skipped (6 this epoch)
+  nonfinite loss at epoch 1 batch 185: skipped (7 this epoch)
+  nonfinite loss at epoch 1 batch 186: skipped (8 this epoch)
+  nonfinite loss at epoch 1 batch 187: skipped (9 this epoch)
+  nonfinite loss at epoch 1 batch 188: skipped (10 this epoch)
+  nonfinite loss at epoch 1 batch 189: skipped (11 this epoch)
+  nonfinite loss at epoch 1 batch 190: skipped (12 this epoch)
+  nonfinite loss at epoch 1 batch 191: skipped (13 this epoch)
+  nonfinite loss at epoch 1 batch 192: skipped (14 this epoch)
+  nonfinite loss at epoch 1 batch 193: skipped (15 this epoch)
+  nonfinite loss at epoch 1 batch 194: skipped (16 this epoch)
+  nonfinite loss at epoch 1 batch 195: skipped (17 this epoch)
+  nonfinite loss at epoch 1 batch 196: skipped (18 this epoch)
+  nonfinite loss at epoch 1 batch 197: skipped (19 this epoch)
+  nonfinite loss at epoch 1 batch 198: skipped (20 this epoch)
+  nonfinite loss at epoch 1 batch 199: skipped (21 this epoch)
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 5s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+--resume: no checkpoint found, starting fresh
+epoch  1 train 0.4498 val 0.5144 (known 0.2129) val macro-AP 0.464 val unk AP 0.033 AUROC 0.38 rank 0.855 (362 pairs) 211s (134 clips/s) gpu mem 1.7GB peak  *best lr 6.05e-07
+epoch  2 train 0.3809 val 0.4537 (known 0.1903) val macro-AP 0.513 val unk AP 0.044 AUROC 0.54 rank 0.798 (362 pairs) 203s (136 clips/s) gpu mem 1.7GB peak  *best lr 1.00e-03
+epoch  3 train 0.3490 val 0.4311 (known 0.1747) val macro-AP 0.546 val unk AP 0.037 AUROC 0.44 rank 0.682 (362 pairs) 205s (136 clips/s) gpu mem 1.7GB peak  *best lr 9.74e-04
+epoch  4 train 0.3321 val 0.4539 (known 0.1668) val macro-AP 0.559 val unk AP 0.041 AUROC 0.50 rank 0.653 (362 pairs) 205s (136 clips/s) gpu mem 1.7GB peak lr 9.49e-04
+epoch  5 train 0.3174 val 0.4108 (known 0.1658) val macro-AP 0.594 val unk AP 0.053 AUROC 0.61 rank 0.583 (362 pairs) 205s (136 clips/s) gpu mem 1.7GB peak  *best lr 9.23e-04
+epoch  6 train 0.3048 val 0.3892 (known 0.1571) val macro-AP 0.623 val unk AP 0.059 AUROC 0.65 rank 0.547 (362 pairs) 204s (136 clips/s) gpu mem 1.7GB peak  *best lr 8.97e-04
+epoch  7 train 0.2909 val 0.4490 (known 0.1558) val macro-AP 0.620 val unk AP 0.047 AUROC 0.56 rank 0.447 (362 pairs) 205s (135 clips/s) gpu mem 1.7GB peak lr 8.72e-04
+epoch  8 train 0.2807 val 0.4149 (known 0.1501) val macro-AP 0.656 val unk AP 0.057 AUROC 0.64 rank 0.408 (362 pairs) 204s (136 clips/s) gpu mem 1.7GB peak lr 8.46e-04
+epoch  9 train 0.2648 val 0.4419 (known 0.1436) val macro-AP 0.663 val unk AP 0.047 AUROC 0.57 rank 0.296 (362 pairs) 205s (136 clips/s) gpu mem 1.7GB peak lr 8.21e-04
+epoch 10 train 0.2572 val 0.4441 (known 0.1454) val macro-AP 0.674 val unk AP 0.043 AUROC 0.52 rank 0.266 (362 pairs) 206s (136 clips/s) gpu mem 1.7GB peak lr 7.95e-04
+epoch 11 train 0.2479 val 0.4805 (known 0.1366) val macro-AP 0.688 val unk AP 0.042 AUROC 0.51 rank 0.235 (362 pairs) 205s (136 clips/s) gpu mem 1.7GB peak lr 7.69e-04
+epoch 12 train 0.2382 val 0.4953 (known 0.1369) val macro-AP 0.701 val unk AP 0.050 AUROC 0.59 rank 0.199 (362 pairs) 206s (135 clips/s) gpu mem 1.7GB peak lr 7.44e-04
+epoch 13 train 0.2319 val 0.4445 (known 0.1354) val macro-AP 0.696 val unk AP 0.047 AUROC 0.57 rank 0.154 (362 pairs) 209s (134 clips/s) gpu mem 1.7GB peak lr 7.18e-04
+  nonfinite loss at epoch 14 batch 168: skipped (1 this epoch)
+  nonfinite loss at epoch 14 batch 169: skipped (2 this epoch)
+  nonfinite loss at epoch 14 batch 170: skipped (3 this epoch)
+  nonfinite loss at epoch 14 batch 171: skipped (4 this epoch)
+  nonfinite loss at epoch 14 batch 172: skipped (5 this epoch)
+  nonfinite loss at epoch 14 batch 173: skipped (6 this epoch)
+  nonfinite loss at epoch 14 batch 174: skipped (7 this epoch)
+  nonfinite loss at epoch 14 batch 175: skipped (8 this epoch)
+  nonfinite loss at epoch 14 batch 176: skipped (9 this epoch)
+  nonfinite loss at epoch 14 batch 177: skipped (10 this epoch)
+  nonfinite loss at epoch 14 batch 178: skipped (11 this epoch)
+  nonfinite loss at epoch 14 batch 179: skipped (12 this epoch)
+  nonfinite loss at epoch 14 batch 180: skipped (13 this epoch)
+  nonfinite loss at epoch 14 batch 181: skipped (14 this epoch)
+  nonfinite loss at epoch 14 batch 182: skipped (15 this epoch)
+  nonfinite loss at epoch 14 batch 183: skipped (16 this epoch)
+  nonfinite loss at epoch 14 batch 184: skipped (17 this epoch)
+  nonfinite loss at epoch 14 batch 185: skipped (18 this epoch)
+  nonfinite loss at epoch 14 batch 186: skipped (19 this epoch)
+  nonfinite loss at epoch 14 batch 187: skipped (20 this epoch)
+  nonfinite loss at epoch 14 batch 188: skipped (21 this epoch)
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 365s
+loaded dev: 3409 clips in 50s
+loaded test: 3188 clips in 46s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep13.pt: continuing at epoch 14
+  nonfinite loss at epoch 14 batch 819: skipped (1 this epoch)
+  nonfinite loss at epoch 14 batch 820: skipped (2 this epoch)
+  nonfinite loss at epoch 14 batch 821: skipped (3 this epoch)
+  nonfinite loss at epoch 14 batch 822: skipped (4 this epoch)
+  nonfinite loss at epoch 14 batch 823: skipped (5 this epoch)
+  nonfinite loss at epoch 14 batch 824: skipped (6 this epoch)
+  nonfinite loss at epoch 14 batch 825: skipped (7 this epoch)
+  nonfinite loss at epoch 14 batch 826: skipped (8 this epoch)
+  nonfinite loss at epoch 14 batch 827: skipped (9 this epoch)
+  nonfinite loss at epoch 14 batch 828: skipped (10 this epoch)
+  nonfinite loss at epoch 14 batch 829: skipped (11 this epoch)
+  nonfinite loss at epoch 14 batch 830: skipped (12 this epoch)
+  nonfinite loss at epoch 14 batch 831: skipped (13 this epoch)
+  nonfinite loss at epoch 14 batch 832: skipped (14 this epoch)
+  nonfinite loss at epoch 14 batch 833: skipped (15 this epoch)
+  nonfinite loss at epoch 14 batch 834: skipped (16 this epoch)
+  nonfinite loss at epoch 14 batch 835: skipped (17 this epoch)
+  nonfinite loss at epoch 14 batch 836: skipped (18 this epoch)
+  nonfinite loss at epoch 14 batch 837: skipped (19 this epoch)
+  nonfinite loss at epoch 14 batch 838: skipped (20 this epoch)
+  nonfinite loss at epoch 14 batch 839: skipped (21 this epoch)
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 9s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep13.pt: continuing at epoch 14
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 9s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep13.pt: continuing at epoch 14
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 9s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep13.pt: continuing at epoch 14
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 10s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep13.pt: continuing at epoch 14
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 10s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 2s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep13.pt: continuing at epoch 14
+epoch 14 train 0.2253 val 0.5071 (known 0.1434) val macro-AP 0.683 val unk AP 0.044 AUROC 0.53 rank 0.159 (362 pairs) 213s (129 clips/s) gpu mem 1.7GB peak lr 6.92e-04
+epoch 15 train 0.2172 val 0.4957 (known 0.1404) val macro-AP 0.684 val unk AP 0.047 AUROC 0.57 rank 0.116 (362 pairs) 210s (131 clips/s) gpu mem 1.7GB peak lr 6.67e-04
+epoch 16 train 0.2130 val 0.5214 (known 0.1355) val macro-AP 0.699 val unk AP 0.040 AUROC 0.49 rank 0.106 (362 pairs) 208s (132 clips/s) gpu mem 1.7GB peak lr 6.41e-04
+epoch 17 train 0.2089 val 0.4974 (known 0.1372) val macro-AP 0.696 val unk AP 0.048 AUROC 0.57 rank 0.104 (362 pairs) 208s (132 clips/s) gpu mem 1.7GB peak lr 6.15e-04
+epoch 18 train 0.2031 val 0.4459 (known 0.1294) val macro-AP 0.727 val unk AP 0.047 AUROC 0.55 rank 0.086 (362 pairs) 210s (131 clips/s) gpu mem 1.7GB peak lr 5.90e-04
+epoch 19 train 0.2003 val 0.4799 (known 0.1310) val macro-AP 0.713 val unk AP 0.042 AUROC 0.50 rank 0.054 (362 pairs) 209s (132 clips/s) gpu mem 1.7GB peak lr 5.64e-04
+epoch 20 train 0.1947 val 0.5355 (known 0.1317) val macro-AP 0.705 val unk AP 0.042 AUROC 0.51 rank 0.084 (362 pairs) 209s (132 clips/s) gpu mem 1.7GB peak lr 5.38e-04
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 11s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep20.pt: continuing at epoch 21
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 9s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep20.pt: continuing at epoch 21
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 9s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep20.pt: continuing at epoch 21
+  nonfinite loss at epoch 21 batch 7: skipped (1 this epoch)
+  nonfinite loss at epoch 21 batch 8: skipped (2 this epoch)
+  nonfinite loss at epoch 21 batch 9: skipped (3 this epoch)
+  nonfinite loss at epoch 21 batch 10: skipped (4 this epoch)
+  nonfinite loss at epoch 21 batch 11: skipped (5 this epoch)
+  nonfinite loss at epoch 21 batch 12: skipped (6 this epoch)
+  nonfinite loss at epoch 21 batch 13: skipped (7 this epoch)
+  nonfinite loss at epoch 21 batch 14: skipped (8 this epoch)
+  nonfinite loss at epoch 21 batch 15: skipped (9 this epoch)
+  nonfinite loss at epoch 21 batch 16: skipped (10 this epoch)
+  nonfinite loss at epoch 21 batch 17: skipped (11 this epoch)
+  nonfinite loss at epoch 21 batch 18: skipped (12 this epoch)
+  nonfinite loss at epoch 21 batch 19: skipped (13 this epoch)
+  nonfinite loss at epoch 21 batch 20: skipped (14 this epoch)
+  nonfinite loss at epoch 21 batch 21: skipped (15 this epoch)
+  nonfinite loss at epoch 21 batch 22: skipped (16 this epoch)
+  nonfinite loss at epoch 21 batch 23: skipped (17 this epoch)
+  nonfinite loss at epoch 21 batch 24: skipped (18 this epoch)
+  nonfinite loss at epoch 21 batch 25: skipped (19 this epoch)
+  nonfinite loss at epoch 21 batch 26: skipped (20 this epoch)
+  nonfinite loss at epoch 21 batch 27: skipped (21 this epoch)
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 9s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep20.pt: continuing at epoch 21
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 9s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep20.pt: continuing at epoch 21
+epoch 21 train 0.1930 val 0.5136 (known 0.1366) val macro-AP 0.696 val unk AP 0.047 AUROC 0.56 rank 0.086 (362 pairs) 213s (129 clips/s) gpu mem 1.7GB peak lr 5.13e-04
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 10s
+loaded dev: 3409 clips in 2s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep21.pt: continuing at epoch 22
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 9s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep21.pt: continuing at epoch 22
+  nonfinite loss at epoch 22 batch 408: skipped (1 this epoch)
+  nonfinite loss at epoch 22 batch 409: skipped (2 this epoch)
+  nonfinite loss at epoch 22 batch 410: skipped (3 this epoch)
+  nonfinite loss at epoch 22 batch 411: skipped (4 this epoch)
+  nonfinite loss at epoch 22 batch 412: skipped (5 this epoch)
+  nonfinite loss at epoch 22 batch 413: skipped (6 this epoch)
+  nonfinite loss at epoch 22 batch 414: skipped (7 this epoch)
+  nonfinite loss at epoch 22 batch 415: skipped (8 this epoch)
+  nonfinite loss at epoch 22 batch 416: skipped (9 this epoch)
+  nonfinite loss at epoch 22 batch 417: skipped (10 this epoch)
+  nonfinite loss at epoch 22 batch 418: skipped (11 this epoch)
+  nonfinite loss at epoch 22 batch 419: skipped (12 this epoch)
+  nonfinite loss at epoch 22 batch 420: skipped (13 this epoch)
+  nonfinite loss at epoch 22 batch 421: skipped (14 this epoch)
+  nonfinite loss at epoch 22 batch 422: skipped (15 this epoch)
+  nonfinite loss at epoch 22 batch 423: skipped (16 this epoch)
+  nonfinite loss at epoch 22 batch 424: skipped (17 this epoch)
+  nonfinite loss at epoch 22 batch 425: skipped (18 this epoch)
+  nonfinite loss at epoch 22 batch 426: skipped (19 this epoch)
+  nonfinite loss at epoch 22 batch 427: skipped (20 this epoch)
+  nonfinite loss at epoch 22 batch 428: skipped (21 this epoch)
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 10s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep21.pt: continuing at epoch 22
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 9s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep21.pt: continuing at epoch 22
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 5s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep21.pt: continuing at epoch 22
+epoch 22 train 0.1895 val 0.5975 (known 0.1321) val macro-AP 0.720 val unk AP 0.037 AUROC 0.45 rank 0.097 (362 pairs) 204s (135 clips/s) gpu mem 1.7GB peak lr 4.87e-04
+epoch 23 train 0.1830 val 0.5508 (known 0.1355) val macro-AP 0.701 val unk AP 0.039 AUROC 0.47 rank 0.063 (362 pairs) 204s (135 clips/s) gpu mem 1.7GB peak lr 4.62e-04
+epoch 24 train 0.1783 val 0.5510 (known 0.1370) val macro-AP 0.701 val unk AP 0.039 AUROC 0.48 rank 0.028 (362 pairs) 205s (134 clips/s) gpu mem 1.7GB peak lr 4.36e-04
+epoch 25 train 0.1741 val 0.5553 (known 0.1373) val macro-AP 0.698 val unk AP 0.040 AUROC 0.47 rank 0.033 (362 pairs) 207s (133 clips/s) gpu mem 1.7GB peak lr 4.10e-04
+epoch 26 train 0.1734 val 0.6073 (known 0.1396) val macro-AP 0.699 val unk AP 0.040 AUROC 0.48 rank 0.069 (362 pairs) 209s (132 clips/s) gpu mem 1.7GB peak lr 3.85e-04
+epoch 27 train 0.1718 val 0.6003 (known 0.1340) val macro-AP 0.716 val unk AP 0.037 AUROC 0.45 rank 0.051 (362 pairs) 208s (132 clips/s) gpu mem 1.7GB peak lr 3.59e-04
+epoch 28 train 0.1666 val 0.5925 (known 0.1321) val macro-AP 0.713 val unk AP 0.038 AUROC 0.46 rank 0.045 (362 pairs) 210s (131 clips/s) gpu mem 1.7GB peak lr 3.33e-04
+epoch 29 train 0.1634 val 0.6185 (known 0.1353) val macro-AP 0.707 val unk AP 0.036 AUROC 0.42 rank 0.024 (362 pairs) 208s (132 clips/s) gpu mem 1.7GB peak lr 3.08e-04
+epoch 30 train 0.1632 val 0.5732 (known 0.1337) val macro-AP 0.705 val unk AP 0.040 AUROC 0.49 rank 0.046 (362 pairs) 209s (132 clips/s) gpu mem 1.7GB peak lr 2.82e-04
+epoch 31 train 0.1586 val 0.5654 (known 0.1364) val macro-AP 0.712 val unk AP 0.038 AUROC 0.45 rank 0.027 (362 pairs) 209s (132 clips/s) gpu mem 1.7GB peak lr 2.56e-04
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 5s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep31.pt: continuing at epoch 32
+  nonfinite loss at epoch 32 batch 3: skipped (1 this epoch)
+  nonfinite loss at epoch 32 batch 4: skipped (2 this epoch)
+  nonfinite loss at epoch 32 batch 5: skipped (3 this epoch)
+  nonfinite loss at epoch 32 batch 6: skipped (4 this epoch)
+  nonfinite loss at epoch 32 batch 7: skipped (5 this epoch)
+  nonfinite loss at epoch 32 batch 8: skipped (6 this epoch)
+  nonfinite loss at epoch 32 batch 9: skipped (7 this epoch)
+  nonfinite loss at epoch 32 batch 10: skipped (8 this epoch)
+  nonfinite loss at epoch 32 batch 11: skipped (9 this epoch)
+  nonfinite loss at epoch 32 batch 12: skipped (10 this epoch)
+  nonfinite loss at epoch 32 batch 13: skipped (11 this epoch)
+  nonfinite loss at epoch 32 batch 14: skipped (12 this epoch)
+  nonfinite loss at epoch 32 batch 15: skipped (13 this epoch)
+  nonfinite loss at epoch 32 batch 16: skipped (14 this epoch)
+  nonfinite loss at epoch 32 batch 17: skipped (15 this epoch)
+  nonfinite loss at epoch 32 batch 18: skipped (16 this epoch)
+  nonfinite loss at epoch 32 batch 19: skipped (17 this epoch)
+  nonfinite loss at epoch 32 batch 20: skipped (18 this epoch)
+  nonfinite loss at epoch 32 batch 21: skipped (19 this epoch)
+  nonfinite loss at epoch 32 batch 22: skipped (20 this epoch)
+  nonfinite loss at epoch 32 batch 23: skipped (21 this epoch)
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 5s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep31.pt: continuing at epoch 32
+  nonfinite loss at epoch 32 batch 13: skipped (1 this epoch)
+  nonfinite loss at epoch 32 batch 14: skipped (2 this epoch)
+  nonfinite loss at epoch 32 batch 15: skipped (3 this epoch)
+  nonfinite loss at epoch 32 batch 16: skipped (4 this epoch)
+  nonfinite loss at epoch 32 batch 17: skipped (5 this epoch)
+  nonfinite loss at epoch 32 batch 18: skipped (6 this epoch)
+  nonfinite loss at epoch 32 batch 19: skipped (7 this epoch)
+  nonfinite loss at epoch 32 batch 20: skipped (8 this epoch)
+  nonfinite loss at epoch 32 batch 21: skipped (9 this epoch)
+  nonfinite loss at epoch 32 batch 22: skipped (10 this epoch)
+  nonfinite loss at epoch 32 batch 23: skipped (11 this epoch)
+  nonfinite loss at epoch 32 batch 24: skipped (12 this epoch)
+  nonfinite loss at epoch 32 batch 25: skipped (13 this epoch)
+  nonfinite loss at epoch 32 batch 26: skipped (14 this epoch)
+  nonfinite loss at epoch 32 batch 27: skipped (15 this epoch)
+  nonfinite loss at epoch 32 batch 28: skipped (16 this epoch)
+  nonfinite loss at epoch 32 batch 29: skipped (17 this epoch)
+  nonfinite loss at epoch 32 batch 30: skipped (18 this epoch)
+  nonfinite loss at epoch 32 batch 31: skipped (19 this epoch)
+  nonfinite loss at epoch 32 batch 32: skipped (20 this epoch)
+  nonfinite loss at epoch 32 batch 33: skipped (21 this epoch)
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 5s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep31.pt: continuing at epoch 32
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 246s
+loaded dev: 3409 clips in 33s
+loaded test: 3188 clips in 30s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep31.pt: continuing at epoch 32
+  nonfinite loss at epoch 32 batch 254: skipped (1 this epoch)
+  nonfinite loss at epoch 32 batch 255: skipped (2 this epoch)
+  nonfinite loss at epoch 32 batch 256: skipped (3 this epoch)
+  nonfinite loss at epoch 32 batch 257: skipped (4 this epoch)
+  nonfinite loss at epoch 32 batch 258: skipped (5 this epoch)
+  nonfinite loss at epoch 32 batch 259: skipped (6 this epoch)
+  nonfinite loss at epoch 32 batch 260: skipped (7 this epoch)
+  nonfinite loss at epoch 32 batch 261: skipped (8 this epoch)
+  nonfinite loss at epoch 32 batch 262: skipped (9 this epoch)
+  nonfinite loss at epoch 32 batch 263: skipped (10 this epoch)
+  nonfinite loss at epoch 32 batch 264: skipped (11 this epoch)
+  nonfinite loss at epoch 32 batch 265: skipped (12 this epoch)
+  nonfinite loss at epoch 32 batch 266: skipped (13 this epoch)
+  nonfinite loss at epoch 32 batch 267: skipped (14 this epoch)
+  nonfinite loss at epoch 32 batch 268: skipped (15 this epoch)
+  nonfinite loss at epoch 32 batch 269: skipped (16 this epoch)
+  nonfinite loss at epoch 32 batch 270: skipped (17 this epoch)
+  nonfinite loss at epoch 32 batch 271: skipped (18 this epoch)
+  nonfinite loss at epoch 32 batch 272: skipped (19 this epoch)
+  nonfinite loss at epoch 32 batch 273: skipped (20 this epoch)
+  nonfinite loss at epoch 32 batch 274: skipped (21 this epoch)
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 5s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep31.pt: continuing at epoch 32
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 12s
+loaded dev: 3409 clips in 2s
+loaded test: 3188 clips in 2s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep31.pt: continuing at epoch 32
+run_v.py --dataset uhh --variant m3 --out results_uhh_m3_lin40 --resume
+loaded train: 26438 clips in 5s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 1s
+device xpu; variant m3; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.350M params; Unknown output; 40 epochs warmup+linear, clip_grad 5.0
+M3 pairs: 362 matched pairs in 181 blocks, within site_id; rank loss 0.25 * relu(1.0 + s_neg - s_pos)
+resumed exactly from ckpt_ep31.pt: continuing at epoch 32
+epoch 32 train 0.1549 val 0.6297 (known 0.1338) val macro-AP 0.720 val unk AP 0.039 AUROC 0.46 rank 0.041 (362 pairs) 226s (124 clips/s) gpu mem 1.7GB peak lr 2.31e-04
+epoch 33 train 0.1498 val 0.5959 (known 0.1332) val macro-AP 0.719 val unk AP 0.038 AUROC 0.44 rank 0.012 (362 pairs) 227s (122 clips/s) gpu mem 1.7GB peak lr 2.05e-04
+epoch 34 train 0.1483 val 0.6394 (known 0.1318) val macro-AP 0.715 val unk AP 0.038 AUROC 0.45 rank 0.013 (362 pairs) 223s (125 clips/s) gpu mem 1.7GB peak lr 1.79e-04
+epoch 35 train 0.1472 val 0.6419 (known 0.1329) val macro-AP 0.716 val unk AP 0.038 AUROC 0.45 rank 0.018 (362 pairs) 227s (123 clips/s) gpu mem 1.7GB peak lr 1.54e-04
+epoch 36 train 0.1454 val 0.6684 (known 0.1355) val macro-AP 0.718 val unk AP 0.037 AUROC 0.44 rank 0.024 (362 pairs) 228s (123 clips/s) gpu mem 1.7GB peak lr 1.28e-04
+epoch 37 train 0.1419 val 0.6716 (known 0.1327) val macro-AP 0.723 val unk AP 0.037 AUROC 0.45 rank 0.020 (362 pairs) 225s (123 clips/s) gpu mem 1.7GB peak lr 1.03e-04
+epoch 38 train 0.1416 val 0.6497 (known 0.1330) val macro-AP 0.722 val unk AP 0.038 AUROC 0.45 rank 0.026 (362 pairs) 223s (125 clips/s) gpu mem 1.7GB peak lr 7.69e-05
+epoch 39 train 0.1399 val 0.6687 (known 0.1347) val macro-AP 0.716 val unk AP 0.037 AUROC 0.44 rank 0.002 (362 pairs) 224s (124 clips/s) gpu mem 1.7GB peak lr 5.13e-05
+epoch 40 train 0.1391 val 0.6520 (known 0.1338) val macro-AP 0.718 val unk AP 0.038 AUROC 0.45 rank 0.003 (362 pairs) 230s (121 clips/s) gpu mem 1.7GB peak lr 2.56e-05
+val-loss rule (patience 4) picks epoch 6; best val macro-AP is epoch 18
+=== val loss, patience rule: epoch 6 ===
+[Jing metrics] known macro-AP 0.617, unknown AP 0.043, unknown P 0.044358727097396335, R 0.38333333333333336
+  E1    n=1567 known exact 0.568602425015954, joint exact 0.419910657306956, unk recall None, unk FA 0.3114231014677728
+  E2    n= 724 known exact 0.26657458563535913, joint exact 0.1781767955801105, unk recall None, unk FA 0.48204419889502764
+  E3    n=  52 known exact 0.07692307692307693, joint exact 0.0, unk recall 0.19230769230769232, unk FA None
+  E4    n=  68 known exact 0.3382352941176471, joint exact 0.16176470588235295, unk recall 0.5294117647058824, unk FA None
+  empty n= 777 known exact 0.5752895752895753, joint exact 0.5212355212355212, unk recall None, unk FA 0.1981981981981982
+[Our metrics] known macro-AP 0.617 (CI 0.474-0.670); unknown AP 0.043, 1-max p 0.035
+[Extras] unknown AUROC 0.554796827466319 CI [0.3128090306931617, 0.7716373940481416]; unknown AP CI [0.013833620176359447, 0.10792519005927032]; E4 vs E2 AUROC 0.5116590835229119; by site {"S01": {"n": 2567, "n_unknown": 111, "unknown_ap": 0.05926804054735167, "unknown_auroc": 0.5843310737447546}, "S02": {"n": 621, "n_unknown": 9, "unknown_ap": 0.035114720038050454, "unknown_auroc": 0.7331154684095861}}
+=== best val macro-AP: epoch 18 ===
+[Jing metrics] known macro-AP 0.684, unknown AP 0.048, unknown P 0.0487225193107546, R 0.6833333333333333
+  E1    n=1567 known exact 0.6419910657306956, joint exact 0.32035737077217613, unk recall None, unk FA 0.5283982131461391
+  E2    n= 724 known exact 0.4185082872928177, joint exact 0.12845303867403315, unk recall None, unk FA 0.7140883977900553
+  E3    n=  52 known exact 0.21153846153846154, joint exact 0.11538461538461539, unk recall 0.5576923076923077, unk FA None
+  E4    n=  68 known exact 0.3235294117647059, joint exact 0.20588235294117646, unk recall 0.7794117647058824, unk FA None
+  empty n= 777 known exact 0.5971685971685972, joint exact 0.49935649935649934, unk recall None, unk FA 0.32947232947232946
+[Our metrics] known macro-AP 0.684 (CI 0.531-0.755); unknown AP 0.048, 1-max p 0.037
+[Extras] unknown AUROC 0.6036886136462407 CI [0.37142977988307696, 0.7465139907904709]; unknown AP CI [0.014536793254691585, 0.11469583662816649]; E4 vs E2 AUROC 0.520210432239194; by site {"S01": {"n": 2567, "n_unknown": 111, "unknown_ap": 0.05838855961829694, "unknown_auroc": 0.6191162661032368}, "S02": {"n": 621, "n_unknown": 9, "unknown_ap": 0.0670497456923894, "unknown_auroc": 0.7267610748002905}}
+done

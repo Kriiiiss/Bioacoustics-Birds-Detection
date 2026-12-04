@@ -1,0 +1,157 @@
+loaded train: 26438 clips in 13s
+loaded dev: 3409 clips in 2s
+loaded test: 3188 clips in 2s
+device xpu; train set m2: 26438 clips (18830 with 0-1 species), dev 3409, test 3188; norm from M1 train: mean of band means -5.052, mean of band stds 1.878, 0 band(s) floored at 0.45
+SlimCNN 1.09M params; loss unweighted BCE; all epochs
+epoch  1 train 0.4681 val 0.4731 val macro-AP 0.382 val unk AP 0.042 223s (125 clips/s) gpu mem 1.7GB peak  *best lr 6.05e-07
+epoch  2 train 0.3775 val 0.4702 val macro-AP 0.450 val unk AP 0.036 223s (124 clips/s) gpu mem 1.7GB peak  *best lr 1.00e-03
+epoch  3 train 0.3577 val 0.4869 val macro-AP 0.504 val unk AP 0.034 224s (123 clips/s) gpu mem 1.7GB peak lr 9.74e-04
+loaded train: 26438 clips in 284s
+loaded dev: 3409 clips in 46s
+loaded test: 3188 clips in 7s
+device xpu; train set m2: 26438 clips (18830 with 0-1 species), dev 3409, test 3188; norm from M1 train: mean of band means -5.052, mean of band stds 1.878, 0 band(s) floored at 0.45
+SlimCNN 1.09M params; loss unweighted BCE; all epochs
+resumed exactly from ckpt_ep03.pt: continuing at epoch 4 (optimizer, scheduler, RNG and history restored)
+loaded train: 26438 clips in 192s
+loaded dev: 3409 clips in 10s
+loaded test: 3188 clips in 2s
+device xpu; train set m2: 26438 clips (18830 with 0-1 species), dev 3409, test 3188; norm from M1 train: mean of band means -5.052, mean of band stds 1.878, 0 band(s) floored at 0.45
+SlimCNN 1.09M params; loss unweighted BCE; all epochs
+resumed exactly from ckpt_ep03.pt: continuing at epoch 4 (optimizer, scheduler, RNG and history restored)
+epoch  4 train 0.3409 val 0.4767 val macro-AP 0.504 val unk AP 0.032 219s (126 clips/s) gpu mem 1.7GB peak lr 9.49e-04
+epoch  5 train 0.3320 val 0.4431 val macro-AP 0.530 val unk AP 0.035 220s (125 clips/s) gpu mem 1.7GB peak  *best lr 9.23e-04
+epoch  6 train 0.3209 val 0.4471 val macro-AP 0.571 val unk AP 0.032 221s (125 clips/s) gpu mem 1.7GB peak lr 8.97e-04
+  nonfinite loss at epoch 7 batch 921: skipped (1 this epoch)
+  nonfinite loss at epoch 7 batch 922: skipped (2 this epoch)
+  nonfinite loss at epoch 7 batch 923: skipped (3 this epoch)
+  nonfinite loss at epoch 7 batch 924: skipped (4 this epoch)
+  nonfinite loss at epoch 7 batch 925: skipped (5 this epoch)
+  nonfinite loss at epoch 7 batch 926: skipped (6 this epoch)
+  nonfinite loss at epoch 7 batch 927: skipped (7 this epoch)
+  nonfinite loss at epoch 7 batch 928: skipped (8 this epoch)
+  nonfinite loss at epoch 7 batch 929: skipped (9 this epoch)
+  nonfinite loss at epoch 7 batch 930: skipped (10 this epoch)
+  nonfinite loss at epoch 7 batch 931: skipped (11 this epoch)
+  nonfinite loss at epoch 7 batch 932: skipped (12 this epoch)
+  nonfinite loss at epoch 7 batch 933: skipped (13 this epoch)
+  nonfinite loss at epoch 7 batch 934: skipped (14 this epoch)
+  nonfinite loss at epoch 7 batch 935: skipped (15 this epoch)
+  nonfinite loss at epoch 7 batch 936: skipped (16 this epoch)
+  nonfinite loss at epoch 7 batch 937: skipped (17 this epoch)
+  nonfinite loss at epoch 7 batch 938: skipped (18 this epoch)
+  nonfinite loss at epoch 7 batch 939: skipped (19 this epoch)
+  nonfinite loss at epoch 7 batch 940: skipped (20 this epoch)
+  nonfinite loss at epoch 7 batch 941: skipped (21 this epoch)
+loaded train: 26438 clips in 15s
+loaded dev: 3409 clips in 2s
+loaded test: 3188 clips in 3s
+device xpu; train set m2: 26438 clips (18830 with 0-1 species), dev 3409, test 3188; norm from M1 train: mean of band means -5.052, mean of band stds 1.878, 0 band(s) floored at 0.45
+SlimCNN 1.09M params; loss unweighted BCE; all epochs
+resumed exactly from ckpt_ep06.pt: continuing at epoch 7 (optimizer, scheduler, RNG and history restored)
+epoch  7 train 0.3114 val 0.4297 val macro-AP 0.573 val unk AP 0.034 225s (123 clips/s) gpu mem 1.7GB peak  *best lr 8.72e-04
+loaded train: 26438 clips in 243s
+loaded dev: 3409 clips in 11s
+loaded test: 3188 clips in 12s
+device xpu; train set m2: 26438 clips (18830 with 0-1 species), dev 3409, test 3188; norm from M1 train: mean of band means -5.052, mean of band stds 1.878, 0 band(s) floored at 0.45
+SlimCNN 1.09M params; loss unweighted BCE; all epochs
+resumed exactly from ckpt_ep07.pt: continuing at epoch 8 (optimizer, scheduler, RNG and history restored)
+loaded train: 26438 clips in 86s
+loaded dev: 3409 clips in 5s
+loaded test: 3188 clips in 2s
+device xpu; train set m2: 26438 clips (18830 with 0-1 species), dev 3409, test 3188; norm from M1 train: mean of band means -5.052, mean of band stds 1.878, 0 band(s) floored at 0.45
+SlimCNN 1.09M params; loss unweighted BCE; all epochs
+resumed exactly from ckpt_ep07.pt: continuing at epoch 8 (optimizer, scheduler, RNG and history restored)
+epoch  8 train 0.2995 val 0.4407 val macro-AP 0.599 val unk AP 0.032 220s (126 clips/s) gpu mem 1.7GB peak lr 8.46e-04
+epoch  9 train 0.2888 val 0.4225 val macro-AP 0.637 val unk AP 0.034 220s (125 clips/s) gpu mem 1.7GB peak  *best lr 8.21e-04
+epoch 10 train 0.2779 val 0.4377 val macro-AP 0.635 val unk AP 0.034 222s (124 clips/s) gpu mem 1.7GB peak lr 7.95e-04
+epoch 11 train 0.2662 val 0.4400 val macro-AP 0.650 val unk AP 0.036 223s (123 clips/s) gpu mem 1.7GB peak lr 7.69e-04
+epoch 12 train 0.2580 val 0.4019 val macro-AP 0.695 val unk AP 0.037 227s (121 clips/s) gpu mem 1.7GB peak  *best lr 7.44e-04
+epoch 13 train 0.2488 val 0.4619 val macro-AP 0.705 val unk AP 0.032 227s (121 clips/s) gpu mem 1.7GB peak lr 7.18e-04
+epoch 14 train 0.2418 val 0.4430 val macro-AP 0.714 val unk AP 0.034 225s (122 clips/s) gpu mem 1.7GB peak lr 6.92e-04
+loaded train: 26438 clips in 176s
+loaded dev: 3409 clips in 18s
+loaded test: 3188 clips in 22s
+device xpu; train set m2: 26438 clips (18830 with 0-1 species), dev 3409, test 3188; norm from M1 train: mean of band means -5.052, mean of band stds 1.878, 0 band(s) floored at 0.45
+SlimCNN 1.09M params; loss unweighted BCE; all epochs
+resumed exactly from ckpt_ep14.pt: continuing at epoch 15 (optimizer, scheduler, RNG and history restored)
+epoch 15 train 0.2359 val 0.4903 val macro-AP 0.709 val unk AP 0.036 221s (125 clips/s) gpu mem 1.7GB peak lr 6.67e-04
+epoch 16 train 0.2286 val 0.4551 val macro-AP 0.733 val unk AP 0.034 223s (124 clips/s) gpu mem 1.7GB peak lr 6.41e-04
+epoch 17 train 0.2234 val 0.4676 val macro-AP 0.728 val unk AP 0.037 220s (125 clips/s) gpu mem 1.7GB peak lr 6.15e-04
+epoch 18 train 0.2192 val 0.4618 val macro-AP 0.720 val unk AP 0.035 220s (125 clips/s) gpu mem 1.7GB peak lr 5.90e-04
+epoch 19 train 0.2126 val 0.4526 val macro-AP 0.741 val unk AP 0.036 224s (123 clips/s) gpu mem 1.7GB peak lr 5.64e-04
+epoch 20 train 0.2058 val 0.4439 val macro-AP 0.727 val unk AP 0.042 221s (124 clips/s) gpu mem 1.7GB peak lr 5.38e-04
+epoch 21 train 0.2022 val 0.4562 val macro-AP 0.739 val unk AP 0.040 221s (125 clips/s) gpu mem 1.7GB peak lr 5.13e-04
+epoch 22 train 0.1979 val 0.4848 val macro-AP 0.747 val unk AP 0.042 222s (124 clips/s) gpu mem 1.7GB peak lr 4.87e-04
+epoch 23 train 0.1933 val 0.4567 val macro-AP 0.735 val unk AP 0.039 221s (124 clips/s) gpu mem 1.7GB peak lr 4.62e-04
+epoch 24 train 0.1884 val 0.4708 val macro-AP 0.754 val unk AP 0.040 223s (123 clips/s) gpu mem 1.7GB peak lr 4.36e-04
+epoch 25 train 0.1867 val 0.4570 val macro-AP 0.755 val unk AP 0.040 224s (123 clips/s) gpu mem 1.7GB peak lr 4.10e-04
+epoch 26 train 0.1832 val 0.4571 val macro-AP 0.758 val unk AP 0.041 223s (123 clips/s) gpu mem 1.7GB peak lr 3.85e-04
+epoch 27 train 0.1773 val 0.4780 val macro-AP 0.766 val unk AP 0.043 223s (123 clips/s) gpu mem 1.7GB peak lr 3.59e-04
+epoch 28 train 0.1728 val 0.4601 val macro-AP 0.760 val unk AP 0.045 225s (123 clips/s) gpu mem 1.7GB peak lr 3.33e-04
+epoch 29 train 0.1699 val 0.4553 val macro-AP 0.768 val unk AP 0.042 223s (123 clips/s) gpu mem 1.7GB peak lr 3.08e-04
+epoch 30 train 0.1639 val 0.4525 val macro-AP 0.759 val unk AP 0.048 227s (121 clips/s) gpu mem 1.7GB peak lr 2.82e-04
+epoch 31 train 0.1626 val 0.4790 val macro-AP 0.758 val unk AP 0.042 225s (122 clips/s) gpu mem 1.7GB peak lr 2.56e-04
+epoch 32 train 0.1570 val 0.4931 val macro-AP 0.758 val unk AP 0.043 224s (123 clips/s) gpu mem 1.7GB peak lr 2.31e-04
+epoch 33 train 0.1536 val 0.5406 val macro-AP 0.761 val unk AP 0.039 222s (124 clips/s) gpu mem 1.7GB peak lr 2.05e-04
+epoch 34 train 0.1542 val 0.4985 val macro-AP 0.757 val unk AP 0.045 223s (123 clips/s) gpu mem 1.7GB peak lr 1.79e-04
+epoch 35 train 0.1488 val 0.5087 val macro-AP 0.762 val unk AP 0.043 222s (124 clips/s) gpu mem 1.7GB peak lr 1.54e-04
+epoch 36 train 0.1458 val 0.5265 val macro-AP 0.767 val unk AP 0.043 222s (124 clips/s) gpu mem 1.7GB peak lr 1.28e-04
+epoch 37 train 0.1439 val 0.5035 val macro-AP 0.763 val unk AP 0.047 219s (126 clips/s) gpu mem 1.7GB peak lr 1.03e-04
+epoch 38 train 0.1400 val 0.5017 val macro-AP 0.762 val unk AP 0.052 222s (124 clips/s) gpu mem 1.7GB peak lr 7.69e-05
+epoch 39 train 0.1416 val 0.5093 val macro-AP 0.763 val unk AP 0.048 222s (124 clips/s) gpu mem 1.7GB peak lr 5.13e-05
+  nonfinite loss at epoch 40 batch 1566: skipped (1 this epoch)
+  nonfinite loss at epoch 40 batch 1567: skipped (2 this epoch)
+  nonfinite loss at epoch 40 batch 1568: skipped (3 this epoch)
+  nonfinite loss at epoch 40 batch 1569: skipped (4 this epoch)
+  nonfinite loss at epoch 40 batch 1570: skipped (5 this epoch)
+  nonfinite loss at epoch 40 batch 1571: skipped (6 this epoch)
+  nonfinite loss at epoch 40 batch 1572: skipped (7 this epoch)
+  nonfinite loss at epoch 40 batch 1573: skipped (8 this epoch)
+  nonfinite loss at epoch 40 batch 1574: skipped (9 this epoch)
+  nonfinite loss at epoch 40 batch 1575: skipped (10 this epoch)
+  nonfinite loss at epoch 40 batch 1576: skipped (11 this epoch)
+  nonfinite loss at epoch 40 batch 1577: skipped (12 this epoch)
+  nonfinite loss at epoch 40 batch 1578: skipped (13 this epoch)
+  nonfinite loss at epoch 40 batch 1579: skipped (14 this epoch)
+  nonfinite loss at epoch 40 batch 1580: skipped (15 this epoch)
+  nonfinite loss at epoch 40 batch 1581: skipped (16 this epoch)
+  nonfinite loss at epoch 40 batch 1582: skipped (17 this epoch)
+  nonfinite loss at epoch 40 batch 1583: skipped (18 this epoch)
+  nonfinite loss at epoch 40 batch 1584: skipped (19 this epoch)
+  nonfinite loss at epoch 40 batch 1585: skipped (20 this epoch)
+  nonfinite loss at epoch 40 batch 1586: skipped (21 this epoch)
+loaded train: 26438 clips in 29s
+loaded dev: 3409 clips in 2s
+loaded test: 3188 clips in 2s
+device xpu; train set m2: 26438 clips (18830 with 0-1 species), dev 3409, test 3188; norm from M1 train: mean of band means -5.052, mean of band stds 1.878, 0 band(s) floored at 0.45
+SlimCNN 1.09M params; loss unweighted BCE; all epochs
+resumed exactly from ckpt_ep39.pt: continuing at epoch 40 (optimizer, scheduler, RNG and history restored)
+epoch 40 train 0.1355 val 0.5116 val macro-AP 0.762 val unk AP 0.048 220s (126 clips/s) gpu mem 1.7GB peak lr 2.56e-05
+val-loss rule (patience 4) picks epoch 12; best val macro-AP is epoch 29
+=== val loss, patience rule: epoch 12 ===
+[Jing metrics] known macro-AP 0.658, unknown AP 0.030, unknown P 0.0379746835443038, R 1.0
+  E1    n=1567 known exact 0.6987874920229739, joint exact 0.012763241863433313, unk recall None, unk FA 0.9859604339502234
+  E2    n= 724 known exact 0.38812154696132595, joint exact 0.0055248618784530384, unk recall None, unk FA 0.9930939226519337
+  E3    n=  52 known exact 0.23076923076923078, joint exact 0.23076923076923078, unk recall 1.0, unk FA None
+  E4    n=  68 known exact 0.36764705882352944, joint exact 0.36764705882352944, unk recall 1.0, unk FA None
+  empty n= 777 known exact 0.646074646074646, joint exact 0.001287001287001287, unk recall None, unk FA 0.9987129987129987
+[Our metrics] known macro-AP 0.658 (CI 0.481-0.736); unknown AP head 0.030, 1-max p 0.038
+  E1    pass 0.013
+  E2    pass 0.006
+  E3    pass 0.231
+  E4    pass 0.368
+  empty pass 0.001
+=== best val macro-AP: epoch 29 ===
+[Jing metrics] known macro-AP 0.695, unknown AP 0.033, unknown P 0.030476190476190476, R 0.5333333333333333
+  E1    n=1567 known exact 0.6687938736439055, joint exact 0.2986598596043395, unk recall None, unk FA 0.5941289087428206
+  E2    n= 724 known exact 0.4198895027624309, joint exact 0.18232044198895028, unk recall None, unk FA 0.6685082872928176
+  E3    n=  52 known exact 0.3269230769230769, joint exact 0.23076923076923078, unk recall 0.5, unk FA None
+  E4    n=  68 known exact 0.3382352941176471, joint exact 0.17647058823529413, unk recall 0.5588235294117647, unk FA None
+  empty n= 777 known exact 0.676962676962677, joint exact 0.11969111969111969, unk recall None, unk FA 0.7992277992277992
+[Our metrics] known macro-AP 0.695 (CI 0.520-0.780); unknown AP head 0.033, 1-max p 0.037
+  E1    pass 0.299
+  E2    pass 0.182
+  E3    pass 0.231
+  E4    pass 0.176
+  empty pass 0.120
+done

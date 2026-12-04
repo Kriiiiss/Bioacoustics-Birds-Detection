@@ -1,0 +1,73 @@
+loaded train: 18830 clips in 224s
+loaded dev: 3409 clips in 40s
+loaded test: 3188 clips in 39s
+device xpu; train set m1: 18830 clips (18830 with 0-1 species), dev 3409, test 3188; norm from M1 train: mean of band means -5.052, mean of band stds 1.878, 0 band(s) floored at 0.45
+SlimCNN 1.09M params; loss unweighted BCE; all epochs
+epoch  1 train 0.2888 val 0.5283 val macro-AP 0.395 val unk AP 0.029 173s (118 clips/s) gpu mem 1.7GB peak  *best lr 8.50e-07
+epoch  2 train 0.1931 val 0.6264 val macro-AP 0.416 val unk AP 0.028 178s (114 clips/s) gpu mem 1.7GB peak lr 1.00e-03
+epoch  3 train 0.1774 val 0.5161 val macro-AP 0.450 val unk AP 0.044 167s (120 clips/s) gpu mem 1.7GB peak  *best lr 9.74e-04
+epoch  4 train 0.1677 val 0.5500 val macro-AP 0.451 val unk AP 0.035 170s (118 clips/s) gpu mem 1.7GB peak lr 9.49e-04
+epoch  5 train 0.1624 val 0.5523 val macro-AP 0.478 val unk AP 0.038 169s (119 clips/s) gpu mem 1.7GB peak lr 9.23e-04
+epoch  6 train 0.1555 val 0.6420 val macro-AP 0.467 val unk AP 0.029 172s (119 clips/s) gpu mem 1.7GB peak lr 8.97e-04
+epoch  7 train 0.1490 val 0.5849 val macro-AP 0.478 val unk AP 0.033 167s (120 clips/s) gpu mem 1.7GB peak lr 8.72e-04
+epoch  8 train 0.1416 val 0.6354 val macro-AP 0.482 val unk AP 0.031 168s (119 clips/s) gpu mem 1.7GB peak lr 8.46e-04
+epoch  9 train 0.1378 val 0.5944 val macro-AP 0.562 val unk AP 0.032 169s (119 clips/s) gpu mem 1.7GB peak lr 8.21e-04
+epoch 10 train 0.1333 val 0.6426 val macro-AP 0.552 val unk AP 0.030 168s (120 clips/s) gpu mem 1.7GB peak lr 7.95e-04
+epoch 11 train 0.1276 val 0.6148 val macro-AP 0.558 val unk AP 0.029 171s (118 clips/s) gpu mem 1.7GB peak lr 7.69e-04
+epoch 12 train 0.1261 val 0.5903 val macro-AP 0.529 val unk AP 0.031 170s (118 clips/s) gpu mem 1.7GB peak lr 7.44e-04
+epoch 13 train 0.1226 val 0.6003 val macro-AP 0.560 val unk AP 0.032 170s (119 clips/s) gpu mem 1.7GB peak lr 7.18e-04
+epoch 14 train 0.1188 val 0.6455 val macro-AP 0.578 val unk AP 0.031 174s (116 clips/s) gpu mem 1.7GB peak lr 6.92e-04
+epoch 15 train 0.1155 val 0.6463 val macro-AP 0.576 val unk AP 0.032 170s (118 clips/s) gpu mem 1.7GB peak lr 6.67e-04
+epoch 16 train 0.1136 val 0.6616 val macro-AP 0.548 val unk AP 0.029 170s (118 clips/s) gpu mem 1.7GB peak lr 6.41e-04
+epoch 17 train 0.1104 val 0.6711 val macro-AP 0.560 val unk AP 0.033 171s (117 clips/s) gpu mem 1.7GB peak lr 6.15e-04
+epoch 18 train 0.1088 val 0.6467 val macro-AP 0.572 val unk AP 0.033 172s (117 clips/s) gpu mem 1.7GB peak lr 5.90e-04
+epoch 19 train 0.1058 val 0.6969 val macro-AP 0.578 val unk AP 0.034 171s (118 clips/s) gpu mem 1.7GB peak lr 5.64e-04
+epoch 20 train 0.1042 val 0.6621 val macro-AP 0.588 val unk AP 0.033 173s (116 clips/s) gpu mem 1.7GB peak lr 5.38e-04
+epoch 21 train 0.0995 val 0.7507 val macro-AP 0.560 val unk AP 0.031 173s (116 clips/s) gpu mem 1.7GB peak lr 5.13e-04
+epoch 22 train 0.0994 val 0.6943 val macro-AP 0.585 val unk AP 0.035 172s (116 clips/s) gpu mem 1.7GB peak lr 4.87e-04
+epoch 23 train 0.0984 val 0.7132 val macro-AP 0.566 val unk AP 0.034 170s (118 clips/s) gpu mem 1.7GB peak lr 4.62e-04
+epoch 24 train 0.0947 val 0.6957 val macro-AP 0.580 val unk AP 0.034 173s (116 clips/s) gpu mem 1.7GB peak lr 4.36e-04
+epoch 25 train 0.0915 val 0.7102 val macro-AP 0.588 val unk AP 0.036 169s (119 clips/s) gpu mem 1.7GB peak lr 4.10e-04
+epoch 26 train 0.0890 val 0.7899 val macro-AP 0.576 val unk AP 0.034 171s (117 clips/s) gpu mem 1.7GB peak lr 3.85e-04
+epoch 27 train 0.0884 val 0.7514 val macro-AP 0.564 val unk AP 0.036 171s (117 clips/s) gpu mem 1.7GB peak lr 3.59e-04
+epoch 28 train 0.0846 val 0.7591 val macro-AP 0.568 val unk AP 0.038 171s (117 clips/s) gpu mem 1.7GB peak lr 3.33e-04
+epoch 29 train 0.0836 val 0.7897 val macro-AP 0.571 val unk AP 0.038 170s (118 clips/s) gpu mem 1.7GB peak lr 3.08e-04
+epoch 30 train 0.0805 val 0.7405 val macro-AP 0.585 val unk AP 0.037 170s (118 clips/s) gpu mem 1.7GB peak lr 2.82e-04
+epoch 31 train 0.0777 val 0.7405 val macro-AP 0.594 val unk AP 0.040 170s (118 clips/s) gpu mem 1.7GB peak lr 2.56e-04
+epoch 32 train 0.0772 val 0.8052 val macro-AP 0.573 val unk AP 0.037 170s (118 clips/s) gpu mem 1.7GB peak lr 2.31e-04
+epoch 33 train 0.0769 val 0.8320 val macro-AP 0.580 val unk AP 0.038 173s (116 clips/s) gpu mem 1.7GB peak lr 2.05e-04
+epoch 34 train 0.0736 val 0.8421 val macro-AP 0.571 val unk AP 0.038 169s (118 clips/s) gpu mem 1.7GB peak lr 1.79e-04
+epoch 35 train 0.0727 val 0.7937 val macro-AP 0.582 val unk AP 0.038 170s (117 clips/s) gpu mem 1.7GB peak lr 1.54e-04
+epoch 36 train 0.0694 val 0.8390 val macro-AP 0.572 val unk AP 0.037 169s (118 clips/s) gpu mem 1.7GB peak lr 1.28e-04
+epoch 37 train 0.0682 val 0.8245 val macro-AP 0.580 val unk AP 0.038 171s (117 clips/s) gpu mem 1.7GB peak lr 1.03e-04
+epoch 38 train 0.0653 val 0.8273 val macro-AP 0.584 val unk AP 0.039 170s (118 clips/s) gpu mem 1.7GB peak lr 7.69e-05
+epoch 39 train 0.0649 val 0.8656 val macro-AP 0.588 val unk AP 0.038 169s (119 clips/s) gpu mem 1.7GB peak lr 5.13e-05
+epoch 40 train 0.0648 val 0.8614 val macro-AP 0.588 val unk AP 0.038 172s (116 clips/s) gpu mem 1.7GB peak lr 2.56e-05
+val-loss rule (patience 4) picks epoch 3; best val macro-AP is epoch 31
+=== val loss, patience rule: epoch 3 ===
+[Jing metrics] known macro-AP 0.444, unknown AP 0.030, unknown P 0.0361952861952862, R 0.7166666666666667
+  E1    n=1567 known exact 0.4805360561582642, joint exact 0.16017868538608807, unk recall None, unk FA 0.7013401403956605
+  E2    n= 724 known exact 0.0787292817679558, joint exact 0.019337016574585635, unk recall None, unk FA 0.738950276243094
+  E3    n=  52 known exact 0.46153846153846156, joint exact 0.3269230769230769, unk recall 0.7307692307692307, unk FA None
+  E4    n=  68 known exact 0.4411764705882353, joint exact 0.29411764705882354, unk recall 0.7058823529411765, unk FA None
+  empty n= 777 known exact 0.555984555984556, joint exact 0.10424710424710425, unk recall None, unk FA 0.8442728442728443
+[Our metrics] known macro-AP 0.444 (CI 0.300-0.477); unknown AP head 0.030, 1-max p 0.031
+  E1    pass 0.160
+  E2    pass 0.019
+  E3    pass 0.327
+  E4    pass 0.294
+  empty pass 0.104
+=== best val macro-AP: epoch 31 ===
+[Jing metrics] known macro-AP 0.561, unknown AP 0.031, unknown P 0.038391224862888484, R 0.7
+  E1    n=1567 known exact 0.7740906190172304, joint exact 0.38481174218251435, unk recall None, unk FA 0.585832801531589
+  E2    n= 724 known exact 0.15469613259668508, joint exact 0.05939226519337017, unk recall None, unk FA 0.6091160220994475
+  E3    n=  52 known exact 0.09615384615384616, joint exact 0.09615384615384616, unk recall 0.9423076923076923, unk FA None
+  E4    n=  68 known exact 0.5, joint exact 0.19117647058823528, unk recall 0.5147058823529411, unk FA None
+  empty n= 777 known exact 0.5418275418275418, joint exact 0.003861003861003861, unk recall None, unk FA 0.9588159588159588
+[Our metrics] known macro-AP 0.561 (CI 0.475-0.599); unknown AP head 0.031, 1-max p 0.036
+  E1    pass 0.385
+  E2    pass 0.059
+  E3    pass 0.096
+  E4    pass 0.191
+  empty pass 0.004
+done

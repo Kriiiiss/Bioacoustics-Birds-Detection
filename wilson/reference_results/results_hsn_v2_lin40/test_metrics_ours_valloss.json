@@ -1,0 +1,74 @@
+{
+  "known_macro_ap": 0.5176052967765208,
+  "known_macro_ap_ci95": [
+    0.4225383747362386,
+    0.6184767409964775
+  ],
+  "per_species_ap": {
+    "whcspa": 0.8034637812318415,
+    "amepip": 0.7413918414991114,
+    "rocwre": 0.5435119113899867,
+    "gcrfin": 0.6466742819747735,
+    "clanut": 0.26633835739511963,
+    "herthr": 0.4885976345922574,
+    "daejun": 0.13325926935255603
+  },
+  "known_macro_ap_by_eval_type": {
+    "E1": 0.6188790132243681,
+    "E2": 0.620377864230376,
+    "E4": 0.5202481806288034
+  },
+  "unknown_ap_head": 0.09474373256900372,
+  "unknown_ap_1_minus_maxp": 0.018795402719911307,
+  "E2_false_alarm_at_90recall_head": 0.9920634920634921,
+  "E2_false_alarm_at_90recall_1_minus_maxp": 1.0,
+  "test_cases": {
+    "E1": {
+      "n": 547,
+      "known_exact_match": 0.3912248628884826,
+      "known_recall": 0.6837294332723949,
+      "false_unknown_rate": 0.23583180987202926,
+      "pass": 0.3546617915904936
+    },
+    "E2": {
+      "n": 126,
+      "known_exact_match": 0.2857142857142857,
+      "known_recall": 0.6387832699619772,
+      "false_unknown_rate": 0.19047619047619047,
+      "pass": 0.2698412698412698
+    },
+    "E3": {
+      "n": 39,
+      "unknown_detected": 0.3333333333333333,
+      "false_known_rate": 0.9743589743589743,
+      "pass": 0.02564102564102564
+    },
+    "E4": {
+      "n": 22,
+      "unknown_detected": 0.18181818181818182,
+      "known_exact_match": 0.045454545454545456,
+      "pass": 0.0
+    },
+    "empty": {
+      "n": 1129,
+      "false_alarm_rate": 0.11603188662533215,
+      "pass": 0.8839681133746679
+    }
+  },
+  "thresholds": {
+    "known": {
+      "whcspa": 0.21248175203800201,
+      "amepip": 0.484125554561615,
+      "rocwre": 0.5822476148605347,
+      "gcrfin": 0.11715443432331085,
+      "clanut": 0.026595929637551308,
+      "herthr": 0.014848966151475906,
+      "daejun": 0.20764049887657166
+    },
+    "unknown": 0.5260249972343445
+  },
+  "best_epoch": 5,
+  "selection_rule": "val loss, patience rule",
+  "test_loss": 0.33113843177070806,
+  "test_loss_known": 0.12593917742094612
+}

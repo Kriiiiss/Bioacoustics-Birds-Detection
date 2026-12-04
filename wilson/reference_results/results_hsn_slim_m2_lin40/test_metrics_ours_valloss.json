@@ -1,0 +1,74 @@
+{
+  "known_macro_ap": 0.14526226188530522,
+  "known_macro_ap_ci95": [
+    0.12182265489179335,
+    0.28506717461250325
+  ],
+  "per_species_ap": {
+    "whcspa": 0.3788592183665456,
+    "amepip": 0.22971377750682298,
+    "rocwre": 0.06312120455157692,
+    "gcrfin": 0.17013478575603921,
+    "clanut": 0.015381756312689778,
+    "herthr": 0.1365787600629984,
+    "daejun": 0.02304633064046379
+  },
+  "known_macro_ap_by_eval_type": {
+    "E1": 0.20015378375557838,
+    "E2": 0.3467570915262663,
+    "E4": 0.5963937791132291
+  },
+  "unknown_ap_head": 0.123307166086026,
+  "unknown_ap_1_minus_maxp": 0.019104273036359434,
+  "E2_false_alarm_at_90recall_head": 0.6984126984126984,
+  "E2_false_alarm_at_90recall_1_minus_maxp": 0.7777777777777778,
+  "test_cases": {
+    "E1": {
+      "n": 547,
+      "known_exact_match": 0.009140767824497258,
+      "known_recall": 0.43327239488117003,
+      "false_unknown_rate": 0.36745886654478976,
+      "pass": 0.009140767824497258
+    },
+    "E2": {
+      "n": 126,
+      "known_exact_match": 0.015873015873015872,
+      "known_recall": 0.6045627376425855,
+      "false_unknown_rate": 0.46825396825396826,
+      "pass": 0.015873015873015872
+    },
+    "E3": {
+      "n": 39,
+      "unknown_detected": 0.8717948717948718,
+      "false_known_rate": 1.0,
+      "pass": 0.0
+    },
+    "E4": {
+      "n": 22,
+      "unknown_detected": 0.7272727272727273,
+      "known_exact_match": 0.0,
+      "pass": 0.0
+    },
+    "empty": {
+      "n": 1129,
+      "false_alarm_rate": 0.9875996457041629,
+      "pass": 0.01240035429583708
+    }
+  },
+  "thresholds": {
+    "known": {
+      "whcspa": 0.2236829698085785,
+      "amepip": 0.17101430892944336,
+      "rocwre": 0.11118915677070618,
+      "gcrfin": 0.06572306901216507,
+      "clanut": 0.03510623052716255,
+      "herthr": 0.020622998476028442,
+      "daejun": 0.01817857101559639
+    },
+    "unknown": 0.011109370738267899
+  },
+  "best_epoch": 2,
+  "selection_rule": "val loss, patience rule",
+  "test_loss": 0.37021878213330234,
+  "test_loss_unweighted": 0.37021878213330234
+}

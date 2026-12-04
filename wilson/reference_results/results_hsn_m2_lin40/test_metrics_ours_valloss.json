@@ -1,0 +1,74 @@
+{
+  "known_macro_ap": 0.6093008600952183,
+  "known_macro_ap_ci95": [
+    0.5486212888278206,
+    0.6596837361253834
+  ],
+  "per_species_ap": {
+    "whcspa": 0.8543640434995511,
+    "amepip": 0.7465644076701504,
+    "rocwre": 0.5837818529448209,
+    "gcrfin": 0.661829464928662,
+    "clanut": 0.49933928029827895,
+    "herthr": 0.7382502632534818,
+    "daejun": 0.18097670807158325
+  },
+  "known_macro_ap_by_eval_type": {
+    "E1": 0.6886037030034292,
+    "E2": 0.7556466404021557,
+    "E4": 0.7127074002506529
+  },
+  "unknown_ap_head": 0.45055509992122905,
+  "unknown_ap_1_minus_maxp": 0.02223641742064763,
+  "E2_false_alarm_at_90recall_head": 0.14285714285714285,
+  "E2_false_alarm_at_90recall_1_minus_maxp": 0.7142857142857143,
+  "test_cases": {
+    "E1": {
+      "n": 547,
+      "known_exact_match": 0.49177330895795246,
+      "known_recall": 0.6453382084095064,
+      "false_unknown_rate": 0.003656307129798903,
+      "pass": 0.49177330895795246
+    },
+    "E2": {
+      "n": 126,
+      "known_exact_match": 0.15079365079365079,
+      "known_recall": 0.5513307984790875,
+      "false_unknown_rate": 0.015873015873015872,
+      "pass": 0.15079365079365079
+    },
+    "E3": {
+      "n": 39,
+      "unknown_detected": 0.2564102564102564,
+      "false_known_rate": 0.9743589743589743,
+      "pass": 0.0
+    },
+    "E4": {
+      "n": 22,
+      "unknown_detected": 0.13636363636363635,
+      "known_exact_match": 0.2727272727272727,
+      "pass": 0.0
+    },
+    "empty": {
+      "n": 1129,
+      "false_alarm_rate": 0.11071744906997343,
+      "pass": 0.8892825509300266
+    }
+  },
+  "thresholds": {
+    "known": {
+      "whcspa": 0.6183968782424927,
+      "amepip": 0.4123692512512207,
+      "rocwre": 0.6169500350952148,
+      "gcrfin": 0.3616850674152374,
+      "clanut": 0.021590398624539375,
+      "herthr": 0.004091262351721525,
+      "daejun": 0.05531882867217064
+    },
+    "unknown": 0.12747572362422943
+  },
+  "best_epoch": 6,
+  "selection_rule": "val loss, patience rule",
+  "test_loss": 0.21043524621914367,
+  "test_loss_known": 0.10699506073498272
+}
