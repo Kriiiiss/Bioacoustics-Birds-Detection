@@ -1,0 +1,74 @@
+{
+  "known_macro_ap": 0.7377002500347185,
+  "known_macro_ap_ci95": [
+    0.7159458523314413,
+    0.8171123672333441
+  ],
+  "per_species_ap": {
+    "whcspa": 0.9145153738329707,
+    "amepip": 0.9604161740197418,
+    "rocwre": 0.5765408253229075,
+    "gcrfin": 0.8624512946003723,
+    "clanut": 0.7748854663238387,
+    "herthr": 0.8488105628151338,
+    "daejun": 0.22628205332806536
+  },
+  "known_macro_ap_by_eval_type": {
+    "E1": 0.8155276887668699,
+    "E2": 0.8042110622476157,
+    "E4": 1.0
+  },
+  "unknown_ap_head": 0.1751244612489476,
+  "unknown_ap_1_minus_maxp": 0.022816604540829795,
+  "E2_false_alarm_at_90recall_head": 0.4523809523809524,
+  "E2_false_alarm_at_90recall_1_minus_maxp": 0.23015873015873015,
+  "test_cases": {
+    "E1": {
+      "n": 547,
+      "known_exact_match": 0.6727605118829981,
+      "known_recall": 0.7989031078610603,
+      "false_unknown_rate": 0.038391224862888484,
+      "pass": 0.6636197440585009
+    },
+    "E2": {
+      "n": 126,
+      "known_exact_match": 0.47619047619047616,
+      "known_recall": 0.7756653992395437,
+      "false_unknown_rate": 0.047619047619047616,
+      "pass": 0.47619047619047616
+    },
+    "E3": {
+      "n": 39,
+      "unknown_detected": 0.28205128205128205,
+      "false_known_rate": 0.8974358974358975,
+      "pass": 0.0
+    },
+    "E4": {
+      "n": 22,
+      "unknown_detected": 0.22727272727272727,
+      "known_exact_match": 0.2727272727272727,
+      "pass": 0.0
+    },
+    "empty": {
+      "n": 1129,
+      "false_alarm_rate": 0.08945969884853854,
+      "pass": 0.9105403011514615
+    }
+  },
+  "thresholds": {
+    "known": {
+      "whcspa": 0.6609137654304504,
+      "amepip": 0.6211698651313782,
+      "rocwre": 0.3839949667453766,
+      "gcrfin": 0.09667158871889114,
+      "clanut": 0.02117999643087387,
+      "herthr": 0.022984832525253296,
+      "daejun": 0.02283608727157116
+    },
+    "unknown": 0.02566646784543991
+  },
+  "best_epoch": 29,
+  "selection_rule": "best val macro-AP",
+  "test_loss": 0.3318052973070889,
+  "test_loss_known": 0.07098806855119805
+}

@@ -1,0 +1,196 @@
+{
+  "epoch": 14,
+  "selection_rule": "val loss, patience rule",
+  "test": {
+    "n": 3188,
+    "n_unknown": 120,
+    "unknown_ap": 0.06237771604909943,
+    "unknown_ap_ci95": [
+      0.01313216096163016,
+      0.14990975960939779
+    ],
+    "unknown_auroc": 0.6118834202520643,
+    "unknown_auroc_ci95": [
+      0.4119476395530122,
+      0.716366058249631
+    ],
+    "unknown_auroc_positives_vs": {
+      "empty": 0.6441977691977692,
+      "E1": 0.608530099978728,
+      "E2": 0.5844613259668509
+    },
+    "unknown_auroc_vs_negatives": {
+      "E3": 0.6595627319225754,
+      "E4": 0.5754227701510852
+    },
+    "unknown_auroc_E4_vs_E2": 0.5487284692882678,
+    "unknown_auroc_E4_vs_E2_ci95": [
+      0.3268979623780264,
+      0.674541883657581
+    ],
+    "unknown_auroc_E3_vs_E1": 0.6592337145942762,
+    "unknown_mean_p_by_type": {
+      "empty": 0.18873295187950134,
+      "E1": 0.2063136249780655,
+      "E2": 0.21720272302627563,
+      "E3": 0.2919405698776245,
+      "E4": 0.2512059509754181
+    },
+    "bootstrap": "1000 resamples of sessions",
+    "unknown_score_main": "clip",
+    "unknown_score_clip": {
+      "ap": 0.06237771604909943,
+      "auroc": 0.6118834202520643,
+      "auroc_E4_vs_E2": 0.5487284692882678,
+      "auroc_E3_vs_E1": 0.6592337145942762,
+      "auroc_E3_vs_empty": 0.6866646866646867
+    },
+    "unknown_score_frame": {
+      "ap": 0.04131081750486918,
+      "auroc": 0.5223978704910909,
+      "auroc_E4_vs_E2": 0.4086975950601235,
+      "auroc_E3_vs_E1": 0.4194443080850228,
+      "auroc_E3_vs_empty": 0.6924561924561925
+    },
+    "by_site": {
+      "S01": {
+        "n": 2567,
+        "n_unknown": 111,
+        "unknown_ap": 0.0752337192425616,
+        "unknown_auroc": 0.6409381694397981
+      },
+      "S02": {
+        "n": 621,
+        "n_unknown": 9,
+        "unknown_ap": 0.07942138603800074,
+        "unknown_auroc": 0.7901234567901234
+      }
+    },
+    "count_levels": {
+      ">=1": {
+        "auroc": 0.884308940094921,
+        "mean_p_by_type": {
+          "empty": 0.41702964901924133,
+          "E1": 0.8945454955101013,
+          "E2": 0.9588577747344971,
+          "E3": 0.7930002808570862,
+          "E4": 0.9412105679512024
+        }
+      },
+      ">=2": {
+        "auroc": 0.8327478668150622,
+        "mean_p_by_type": {
+          "empty": 0.14337733387947083,
+          "E1": 0.2463589310646057,
+          "E2": 0.5969197154045105,
+          "E3": 0.20005664229393005,
+          "E4": 0.36679670214653015
+        }
+      }
+    },
+    "shortcut_check_p_ge2": {
+      "mean_E1": 0.2463589310646057,
+      "mean_E2": 0.5969197154045105,
+      "mean_E4": 0.36679670214653015,
+      "auroc_E4_vs_E1": 0.6450129509365967,
+      "auroc_E2_vs_E4": 0.7196132596685083,
+      "note": "E2 and E4 clips both hold >= 2 species. A count head that only counts known species gives high P(>=2) on E2 and low on E4: auroc_E2_vs_E4 near 1 and auroc_E4_vs_E1 near 0.5."
+    }
+  },
+  "dev": {
+    "n": 3409,
+    "n_unknown": 155,
+    "unknown_ap": 0.06863246553920642,
+    "unknown_ap_ci95": [
+      0.011726328435416973,
+      0.16097248448003815
+    ],
+    "unknown_auroc": 0.6490235343101295,
+    "unknown_auroc_ci95": [
+      0.45519729655662217,
+      0.7647739118872663
+    ],
+    "unknown_auroc_positives_vs": {
+      "empty": 0.7250474383301708,
+      "E1": 0.6669702875780598,
+      "E2": 0.5448349146110056
+    },
+    "unknown_auroc_vs_negatives": {
+      "E3": 0.7510235922651411,
+      "E4": 0.5753568257870655
+    },
+    "unknown_auroc_E4_vs_E2": 0.4692549019607843,
+    "unknown_auroc_E4_vs_E2_ci95": [
+      0.31932016586643386,
+      0.6035144748126313
+    ],
+    "unknown_auroc_E3_vs_E1": 0.7714502513516077,
+    "unknown_mean_p_by_type": {
+      "empty": 0.17481842637062073,
+      "E1": 0.21124903857707977,
+      "E2": 0.2806580066680908,
+      "E3": 0.3701176941394806,
+      "E4": 0.25426191091537476
+    },
+    "bootstrap": "1000 resamples of sessions",
+    "unknown_score_main": "clip",
+    "unknown_score_clip": {
+      "ap": 0.06863246553920642,
+      "auroc": 0.6490235343101295,
+      "auroc_E4_vs_E2": 0.4692549019607843,
+      "auroc_E3_vs_E1": 0.7714502513516077,
+      "auroc_E3_vs_empty": 0.8190241983080858
+    },
+    "unknown_score_frame": {
+      "ap": 0.049450098319549246,
+      "auroc": 0.5716874516723833,
+      "auroc_E4_vs_E2": 0.48294117647058826,
+      "auroc_E3_vs_E1": 0.4547377406810206,
+      "auroc_E3_vs_empty": 0.7660633484162896
+    },
+    "by_site": {
+      "S01": {
+        "n": 2628,
+        "n_unknown": 155,
+        "unknown_ap": 0.15826018837880332,
+        "unknown_auroc": 0.7360891173056102
+      },
+      "S02": {
+        "n": 781,
+        "n_unknown": 0,
+        "unknown_ap": null,
+        "unknown_auroc": null
+      }
+    },
+    "count_levels": {
+      ">=1": {
+        "auroc": 0.9019740896474443,
+        "mean_p_by_type": {
+          "empty": 0.35234853625297546,
+          "E1": 0.8913306593894958,
+          "E2": 0.9348629713058472,
+          "E3": 0.80628502368927,
+          "E4": 0.923875093460083
+        }
+      },
+      ">=2": {
+        "auroc": 0.8641016692088278,
+        "mean_p_by_type": {
+          "empty": 0.0809822827577591,
+          "E1": 0.21707580983638763,
+          "E2": 0.605975866317749,
+          "E3": 0.4150497615337372,
+          "E4": 0.3858262300491333
+        }
+      }
+    },
+    "shortcut_check_p_ge2": {
+      "mean_E1": 0.21707580983638763,
+      "mean_E2": 0.605975866317749,
+      "mean_E4": 0.3858262300491333,
+      "auroc_E4_vs_E1": 0.7191533086724209,
+      "auroc_E2_vs_E4": 0.717202614379085,
+      "note": "E2 and E4 clips both hold >= 2 species. A count head that only counts known species gives high P(>=2) on E2 and low on E4: auroc_E2_vs_E4 near 1 and auroc_E4_vs_E1 near 0.5."
+    }
+  }
+}

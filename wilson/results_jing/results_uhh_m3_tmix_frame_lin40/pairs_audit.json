@@ -1,0 +1,12 @@
+{
+  "group_field": "site_id",
+  "eligible_e2_clips": 5345,
+  "eligible_e4_clips": 459,
+  "one_to_one_matches": 459,
+  "controlled_pairs": 362,
+  "controlled_pairs_by_site": {
+    "S01": 54,
+    "S02": 308
+  },
+  "pair_seed": 0
+}

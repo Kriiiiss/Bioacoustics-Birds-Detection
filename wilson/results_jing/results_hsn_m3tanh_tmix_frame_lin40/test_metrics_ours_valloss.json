@@ -1,0 +1,74 @@
+{
+  "known_macro_ap": 0.6957778436292577,
+  "known_macro_ap_ci95": [
+    0.6747286903296735,
+    0.7436760316495356
+  ],
+  "per_species_ap": {
+    "whcspa": 0.9116739257343232,
+    "amepip": 0.9047635975411829,
+    "rocwre": 0.556246072614755,
+    "gcrfin": 0.829073971099133,
+    "clanut": 0.6203867160631664,
+    "herthr": 0.8356078233441842,
+    "daejun": 0.21269279900805946
+  },
+  "known_macro_ap_by_eval_type": {
+    "E1": 0.7899847582429107,
+    "E2": 0.76638364182337,
+    "E4": 0.7617675725260864
+  },
+  "unknown_ap_head": 0.15591783252571365,
+  "unknown_ap_1_minus_maxp": 0.02304906711348973,
+  "E2_false_alarm_at_90recall_head": 0.5238095238095238,
+  "E2_false_alarm_at_90recall_1_minus_maxp": 0.3333333333333333,
+  "test_cases": {
+    "E1": {
+      "n": 547,
+      "known_exact_match": 0.5868372943327239,
+      "known_recall": 0.8098720292504571,
+      "false_unknown_rate": 0.025594149908592323,
+      "pass": 0.5758683729433273
+    },
+    "E2": {
+      "n": 126,
+      "known_exact_match": 0.38095238095238093,
+      "known_recall": 0.7338403041825095,
+      "false_unknown_rate": 0.031746031746031744,
+      "pass": 0.38095238095238093
+    },
+    "E3": {
+      "n": 39,
+      "unknown_detected": 0.15384615384615385,
+      "false_known_rate": 0.6923076923076923,
+      "pass": 0.10256410256410256
+    },
+    "E4": {
+      "n": 22,
+      "unknown_detected": 0.0,
+      "known_exact_match": 0.2727272727272727,
+      "pass": 0.0
+    },
+    "empty": {
+      "n": 1129,
+      "false_alarm_rate": 0.10451727192205491,
+      "pass": 0.895482728077945
+    }
+  },
+  "thresholds": {
+    "known": {
+      "whcspa": 0.31081080436706543,
+      "amepip": 0.6137794256210327,
+      "rocwre": 0.528249979019165,
+      "gcrfin": 0.23834116756916046,
+      "clanut": 0.3752172589302063,
+      "herthr": 0.02860022895038128,
+      "daejun": 0.01135336235165596
+    },
+    "unknown": 0.42751017212867737
+  },
+  "best_epoch": 17,
+  "selection_rule": "val loss, patience rule",
+  "test_loss": 0.2724892637793919,
+  "test_loss_known": 0.08323325661860378
+}

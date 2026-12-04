@@ -1,0 +1,69 @@
+run_v.py --dataset uhh --variant v2 --epochs 40 --tmix_p 0.25 --device mps --out results_uhh_v2_tmix_lin40
+loaded train: 26438 clips in 9s
+loaded dev: 3409 clips in 0s
+loaded test: 3188 clips in 0s
+device mps; variant v2; train 26438 clips (18830 with 0-1 species for the norm), dev 3409, test 3188; 0 band(s) std-floored
+ImprovedBirdCNN 1.351M params; count levels 2; mixing: random p=0.0, targeted E3 p=0.25, gain +-1.0; 40 epochs warmup+linear, clip_grad 5.0
+targeted mixing p=0.25: 18645 empty/E1 train clips can receive one of 189 E3 train clips
+epoch  1 train 0.6916 val 0.6149 (known 0.2043) val macro-AP 0.499 val unk AP 0.087 AUROC 0.68 P>=2 E1/E2/E4 0.32/0.52/0.38 131s (209 clips/s)  *best lr 6.05e-07
+epoch  2 train 0.5832 val 0.5956 (known 0.1788) val macro-AP 0.537 val unk AP 0.044 AUROC 0.51 P>=2 E1/E2/E4 0.38/0.61/0.45 131s (211 clips/s)  *best lr 1.00e-03
+epoch  3 train 0.5458 val 0.5215 (known 0.1554) val macro-AP 0.594 val unk AP 0.065 AUROC 0.62 P>=2 E1/E2/E4 0.24/0.49/0.36 132s (211 clips/s)  *best lr 9.74e-04
+epoch  4 train 0.5249 val 0.5231 (known 0.1522) val macro-AP 0.635 val unk AP 0.067 AUROC 0.64 P>=2 E1/E2/E4 0.23/0.54/0.33 133s (207 clips/s) lr 9.49e-04
+epoch  5 train 0.5077 val 0.5399 (known 0.1499) val macro-AP 0.654 val unk AP 0.063 AUROC 0.64 P>=2 E1/E2/E4 0.30/0.50/0.44 136s (203 clips/s) lr 9.23e-04
+epoch  6 train 0.4935 val 0.5264 (known 0.1600) val macro-AP 0.673 val unk AP 0.063 AUROC 0.61 P>=2 E1/E2/E4 0.26/0.58/0.45 132s (209 clips/s) lr 8.97e-04
+epoch  7 train 0.4825 val 0.4961 (known 0.1438) val macro-AP 0.681 val unk AP 0.100 AUROC 0.65 P>=2 E1/E2/E4 0.22/0.58/0.38 133s (207 clips/s)  *best lr 8.72e-04
+epoch  8 train 0.4691 val 0.4952 (known 0.1382) val macro-AP 0.708 val unk AP 0.056 AUROC 0.59 P>=2 E1/E2/E4 0.25/0.60/0.41 131s (209 clips/s)  *best lr 8.46e-04
+epoch  9 train 0.4595 val 0.4957 (known 0.1422) val macro-AP 0.706 val unk AP 0.112 AUROC 0.68 P>=2 E1/E2/E4 0.20/0.50/0.39 134s (205 clips/s) lr 8.21e-04
+epoch 10 train 0.4537 val 0.4895 (known 0.1359) val macro-AP 0.708 val unk AP 0.056 AUROC 0.60 P>=2 E1/E2/E4 0.22/0.60/0.38 132s (208 clips/s)  *best lr 7.95e-04
+epoch 11 train 0.4423 val 0.5169 (known 0.1355) val macro-AP 0.708 val unk AP 0.076 AUROC 0.65 P>=2 E1/E2/E4 0.26/0.65/0.43 134s (206 clips/s) lr 7.69e-04
+epoch 12 train 0.4357 val 0.5336 (known 0.1456) val macro-AP 0.707 val unk AP 0.060 AUROC 0.62 P>=2 E1/E2/E4 0.25/0.60/0.45 132s (208 clips/s) lr 7.44e-04
+epoch 13 train 0.4293 val 0.5137 (known 0.1332) val macro-AP 0.718 val unk AP 0.064 AUROC 0.62 P>=2 E1/E2/E4 0.28/0.60/0.41 131s (210 clips/s) lr 7.18e-04
+epoch 14 train 0.4210 val 0.4879 (known 0.1311) val macro-AP 0.711 val unk AP 0.069 AUROC 0.65 P>=2 E1/E2/E4 0.22/0.61/0.39 131s (210 clips/s)  *best lr 6.92e-04
+epoch 15 train 0.4155 val 0.5012 (known 0.1359) val macro-AP 0.706 val unk AP 0.065 AUROC 0.63 P>=2 E1/E2/E4 0.23/0.59/0.41 133s (207 clips/s) lr 6.67e-04
+epoch 16 train 0.4093 val 0.4890 (known 0.1307) val macro-AP 0.725 val unk AP 0.070 AUROC 0.62 P>=2 E1/E2/E4 0.21/0.60/0.36 132s (208 clips/s) lr 6.41e-04
+epoch 17 train 0.4015 val 0.4923 (known 0.1295) val macro-AP 0.737 val unk AP 0.079 AUROC 0.67 P>=2 E1/E2/E4 0.22/0.59/0.40 133s (206 clips/s) lr 6.15e-04
+epoch 18 train 0.4025 val 0.4995 (known 0.1332) val macro-AP 0.728 val unk AP 0.066 AUROC 0.63 P>=2 E1/E2/E4 0.17/0.55/0.32 132s (208 clips/s) lr 5.90e-04
+epoch 19 train 0.3944 val 0.5079 (known 0.1354) val macro-AP 0.734 val unk AP 0.065 AUROC 0.63 P>=2 E1/E2/E4 0.23/0.62/0.42 131s (210 clips/s) lr 5.64e-04
+epoch 20 train 0.3886 val 0.5176 (known 0.1391) val macro-AP 0.724 val unk AP 0.079 AUROC 0.65 P>=2 E1/E2/E4 0.23/0.58/0.41 131s (210 clips/s) lr 5.38e-04
+epoch 21 train 0.3813 val 0.5202 (known 0.1369) val macro-AP 0.719 val unk AP 0.058 AUROC 0.62 P>=2 E1/E2/E4 0.25/0.62/0.44 132s (209 clips/s) lr 5.13e-04
+epoch 22 train 0.3757 val 0.5174 (known 0.1351) val macro-AP 0.712 val unk AP 0.073 AUROC 0.65 P>=2 E1/E2/E4 0.21/0.60/0.41 132s (208 clips/s) lr 4.87e-04
+epoch 23 train 0.3692 val 0.5207 (known 0.1384) val macro-AP 0.722 val unk AP 0.069 AUROC 0.64 P>=2 E1/E2/E4 0.19/0.59/0.36 131s (210 clips/s) lr 4.62e-04
+epoch 24 train 0.3680 val 0.5288 (known 0.1374) val macro-AP 0.722 val unk AP 0.066 AUROC 0.62 P>=2 E1/E2/E4 0.28/0.67/0.48 132s (209 clips/s) lr 4.36e-04
+epoch 25 train 0.3642 val 0.5090 (known 0.1323) val macro-AP 0.732 val unk AP 0.061 AUROC 0.63 P>=2 E1/E2/E4 0.23/0.63/0.45 131s (209 clips/s) lr 4.10e-04
+epoch 26 train 0.3584 val 0.5276 (known 0.1401) val macro-AP 0.728 val unk AP 0.065 AUROC 0.62 P>=2 E1/E2/E4 0.20/0.57/0.39 132s (209 clips/s) lr 3.85e-04
+epoch 27 train 0.3539 val 0.5215 (known 0.1350) val macro-AP 0.739 val unk AP 0.072 AUROC 0.63 P>=2 E1/E2/E4 0.23/0.62/0.43 132s (208 clips/s) lr 3.59e-04
+epoch 28 train 0.3506 val 0.5196 (known 0.1382) val macro-AP 0.721 val unk AP 0.060 AUROC 0.61 P>=2 E1/E2/E4 0.25/0.63/0.45 131s (209 clips/s) lr 3.33e-04
+epoch 29 train 0.3466 val 0.5443 (known 0.1394) val macro-AP 0.722 val unk AP 0.076 AUROC 0.65 P>=2 E1/E2/E4 0.27/0.66/0.48 133s (207 clips/s) lr 3.08e-04
+epoch 30 train 0.3428 val 0.5330 (known 0.1386) val macro-AP 0.729 val unk AP 0.063 AUROC 0.62 P>=2 E1/E2/E4 0.24/0.62/0.45 133s (206 clips/s) lr 2.82e-04
+epoch 31 train 0.3359 val 0.5332 (known 0.1439) val macro-AP 0.725 val unk AP 0.069 AUROC 0.63 P>=2 E1/E2/E4 0.22/0.60/0.44 132s (208 clips/s) lr 2.56e-04
+epoch 32 train 0.3333 val 0.5280 (known 0.1399) val macro-AP 0.726 val unk AP 0.069 AUROC 0.63 P>=2 E1/E2/E4 0.20/0.61/0.40 137s (206 clips/s) lr 2.31e-04
+epoch 33 train 0.3282 val 0.5257 (known 0.1392) val macro-AP 0.725 val unk AP 0.072 AUROC 0.64 P>=2 E1/E2/E4 0.19/0.60/0.38 133s (207 clips/s) lr 2.05e-04
+epoch 34 train 0.3239 val 0.5483 (known 0.1432) val macro-AP 0.719 val unk AP 0.060 AUROC 0.62 P>=2 E1/E2/E4 0.17/0.58/0.36 133s (206 clips/s) lr 1.79e-04
+epoch 35 train 0.3197 val 0.5404 (known 0.1407) val macro-AP 0.719 val unk AP 0.066 AUROC 0.62 P>=2 E1/E2/E4 0.20/0.62/0.42 133s (207 clips/s) lr 1.54e-04
+epoch 36 train 0.3162 val 0.5493 (known 0.1444) val macro-AP 0.717 val unk AP 0.060 AUROC 0.61 P>=2 E1/E2/E4 0.21/0.61/0.42 143s (194 clips/s) lr 1.28e-04
+epoch 37 train 0.3178 val 0.5401 (known 0.1413) val macro-AP 0.726 val unk AP 0.065 AUROC 0.63 P>=2 E1/E2/E4 0.17/0.58/0.37 139s (199 clips/s) lr 1.03e-04
+epoch 38 train 0.3154 val 0.5489 (known 0.1446) val macro-AP 0.719 val unk AP 0.068 AUROC 0.63 P>=2 E1/E2/E4 0.19/0.60/0.39 135s (206 clips/s) lr 7.69e-05
+epoch 39 train 0.3083 val 0.5539 (known 0.1454) val macro-AP 0.718 val unk AP 0.066 AUROC 0.63 P>=2 E1/E2/E4 0.20/0.61/0.42 133s (207 clips/s) lr 5.13e-05
+epoch 40 train 0.3079 val 0.5544 (known 0.1457) val macro-AP 0.719 val unk AP 0.065 AUROC 0.63 P>=2 E1/E2/E4 0.19/0.60/0.41 133s (207 clips/s) lr 2.56e-05
+val-loss rule (patience 4) picks epoch 14; best val macro-AP is epoch 27
+=== val loss, patience rule: epoch 14 ===
+[Jing metrics] known macro-AP 0.684, unknown AP 0.062, unknown P 0.05411499436302142, R 0.4
+  E1    n=1567 known exact 0.6388002552648373, joint exact 0.5181876196553925, unk recall None, unk FA 0.26802807913209953
+  E2    n= 724 known exact 0.42679558011049723, joint exact 0.3660220994475138, unk recall None, unk FA 0.3080110497237569
+  E3    n=  52 known exact 0.15384615384615385, joint exact 0.09615384615384616, unk recall 0.4230769230769231, unk FA None
+  E4    n=  68 known exact 0.39705882352941174, joint exact 0.07352941176470588, unk recall 0.38235294117647056, unk FA None
+  empty n= 777 known exact 0.6074646074646075, joint exact 0.4877734877734878, unk recall None, unk FA 0.25225225225225223
+[Our metrics] known macro-AP 0.684 (CI 0.527-0.774); unknown AP 0.062, 1-max p 0.038
+[Extras] unknown AUROC 0.6118834202520643 CI [0.4119476395530122, 0.716366058249631]; unknown AP CI [0.01313216096163016, 0.14990975960939779]; E4 vs E2 AUROC 0.5487284692882678; by site {"S01": {"n": 2567, "n_unknown": 111, "unknown_ap": 0.0752337192425616, "unknown_auroc": 0.6409381694397981}, "S02": {"n": 621, "n_unknown": 9, "unknown_ap": 0.07942138603800074, "unknown_auroc": 0.7901234567901234}}; P(>=2) shortcut check {"mean_E1": 0.2463589310646057, "mean_E2": 0.5969197154045105, "mean_E4": 0.36679670214653015, "auroc_E4_vs_E1": 0.6450129509365967, "auroc_E2_vs_E4": 0.7196132596685083, "note": "E2 and E4 clips both hold >= 2 species. A count head that only counts known species gives high P(>=2) on E2 and low on E4: auroc_E2_vs_E4 near 1 and auroc_E4_vs_E1 near 0.5."}
+[Unknown scores] main clip; clip: AP 0.06237771604909943, AUROC 0.6118834202520643, E4 vs E2 0.5487284692882678, E3 vs E1 0.6592337145942762; frame: AP 0.04131081750486918, AUROC 0.5223978704910909, E4 vs E2 0.4086975950601235, E3 vs E1 0.4194443080850228
+=== best val macro-AP: epoch 27 ===
+[Jing metrics] known macro-AP 0.687, unknown AP 0.082, unknown P 0.08668730650154799, R 0.4666666666666667
+  E1    n=1567 known exact 0.6770899808551372, joint exact 0.5437141033822591, unk recall None, unk FA 0.21442246330567966
+  E2    n= 724 known exact 0.43646408839779005, joint exact 0.38950276243093923, unk recall None, unk FA 0.20994475138121546
+  E3    n=  52 known exact 0.19230769230769232, joint exact 0.1346153846153846, unk recall 0.4230769230769231, unk FA None
+  E4    n=  68 known exact 0.36764705882352944, joint exact 0.19117647058823528, unk recall 0.5, unk FA None
+  empty n= 777 known exact 0.6383526383526383, joint exact 0.5765765765765766, unk recall None, unk FA 0.13127413127413126
+[Our metrics] known macro-AP 0.687 (CI 0.530-0.775); unknown AP 0.082, 1-max p 0.039
+[Extras] unknown AUROC 0.6943204041720991 CI [0.5387697095754916, 0.7897133257339638]; unknown AP CI [0.03162433467151834, 0.17032429384711886]; E4 vs E2 AUROC 0.6730784855378615; by site {"S01": {"n": 2567, "n_unknown": 111, "unknown_ap": 0.09304048999958178, "unknown_auroc": 0.707166857411157}, "S02": {"n": 621, "n_unknown": 9, "unknown_ap": 0.12727645433438847, "unknown_auroc": 0.8140885984023238}}; P(>=2) shortcut check {"mean_E1": 0.268591970205307, "mean_E2": 0.6452791094779968, "mean_E4": 0.5119986534118652, "auroc_E4_vs_E1": 0.7446507001013551, "auroc_E2_vs_E4": 0.6401933701657458, "note": "E2 and E4 clips both hold >= 2 species. A count head that only counts known species gives high P(>=2) on E2 and low on E4: auroc_E2_vs_E4 near 1 and auroc_E4_vs_E1 near 0.5."}
+[Unknown scores] main clip; clip: AP 0.08246433351011695, AUROC 0.6943204041720991, E4 vs E2 0.6730784855378615, E3 vs E1 0.6809680428059496; frame: AP 0.04059491786813387, AUROC 0.5400423728813559, E4 vs E2 0.46479931751706205, E3 vs E1 0.3638751165873055
+done
