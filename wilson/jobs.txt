@@ -1,46 +1,27 @@
-# Wilson's 32 runs (python run_all.py jobs.txt): 16 runs, then their 16 frame twins. One line per run: <script> <out_dir> <arguments>.
-# Shared: 40 epochs, warmup over epoch 1 then linear decay to 0, Adam 1e-3, batch 16, gradient clip 5, seed 0,
-# no early stopping, every epoch saved. run_v.py defaults already give these; the flags below are explicit anyway.
+# Wilson's 16 runs for Jing (python run_all.py jobs.txt): M3, M3', V1, V2 and their frame twins, on HSN and UHH.
+# One line per run: <script> <out_dir> <arguments>. Shared: 40 epochs, warmup over epoch 1 then linear decay to 0,
+# Adam 1e-3, batch 16, gradient clip 5, seed 0, no early stopping, every epoch saved, targeted E3 mixing (p 0.25).
+# run_v.py defaults already give these; the flags below are explicit anyway. Wilson runs M1, M1.5 and M2 locally.
 
 # ---- HSN (8,313 train clips)
-run_replica.py results_hsn_m1_slim_lin40       --dataset hsn --model slim --train_set m1 --schedule warmup_linear --epochs 40 --full_epochs --clip_grad 5
-run_replica.py results_hsn_m15_slim_lin40      --dataset hsn --model slim --train_set m2 --schedule warmup_linear --epochs 40 --full_epochs --clip_grad 5
-run_v.py       results_hsn_m2_lin40            --dataset hsn --variant m2 --epochs 40 --tmix_p 0
-run_v.py       results_hsn_m3_tmix_lin40       --dataset hsn --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn relu
-run_v.py       results_hsn_m3tanh_tmix_lin40   --dataset hsn --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn tanh
-run_v.py       results_hsn_v1_tmix_lin40       --dataset hsn --variant v1 --epochs 40 --tmix_p 0.25
-run_v.py       results_hsn_v2_tmix_lin40       --dataset hsn --variant v2 --epochs 40 --tmix_p 0.25
-run_v.py       results_hsn_v3_tmix_lin40       --dataset hsn --variant v3 --epochs 40 --tmix_p 0.25
+run_v.py results_hsn_m3_tmix_lin40           --dataset hsn --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn relu
+run_v.py results_hsn_m3tanh_tmix_lin40       --dataset hsn --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn tanh
+run_v.py results_hsn_v1_tmix_lin40           --dataset hsn --variant v1 --epochs 40 --tmix_p 0.25
+run_v.py results_hsn_v2_tmix_lin40           --dataset hsn --variant v2 --epochs 40 --tmix_p 0.25
+# HSN frame twins: the same runs with a frame-level loss on the 31 frames of 160 ms before the pooling over time,
+# and Unknown scored per frame (README.md "Frame runs", frames.py)
+run_v.py results_hsn_m3_tmix_frame_lin40     --dataset hsn --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn relu --frame_w 1
+run_v.py results_hsn_m3tanh_tmix_frame_lin40 --dataset hsn --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn tanh --frame_w 1
+run_v.py results_hsn_v1_tmix_frame_lin40     --dataset hsn --variant v1 --epochs 40 --tmix_p 0.25 --frame_w 1
+run_v.py results_hsn_v2_tmix_frame_lin40     --dataset hsn --variant v2 --epochs 40 --tmix_p 0.25 --frame_w 1
 
 # ---- UHH (26,438 train clips)
-run_replica.py results_uhh_m1_slim_lin40       --dataset uhh --model slim --train_set m1 --schedule warmup_linear --epochs 40 --full_epochs --clip_grad 5
-run_replica.py results_uhh_m15_slim_lin40      --dataset uhh --model slim --train_set m2 --schedule warmup_linear --epochs 40 --full_epochs --clip_grad 5
-run_v.py       results_uhh_m2_lin40            --dataset uhh --variant m2 --epochs 40 --tmix_p 0
-run_v.py       results_uhh_m3_tmix_lin40       --dataset uhh --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn relu
-run_v.py       results_uhh_m3tanh_tmix_lin40   --dataset uhh --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn tanh
-run_v.py       results_uhh_v1_tmix_lin40       --dataset uhh --variant v1 --epochs 40 --tmix_p 0.25
-run_v.py       results_uhh_v2_tmix_lin40       --dataset uhh --variant v2 --epochs 40 --tmix_p 0.25
-run_v.py       results_uhh_v3_tmix_lin40       --dataset uhh --variant v3 --epochs 40 --tmix_p 0.25
-
-# ---- Frame twins: each run above again with --frame_w 1 (frame-level loss on the 31 frames of 160 ms before the
-# pooling over time, and Unknown scored per frame; see README.md "Frame runs" and frames.py). Same order.
-
-# ---- HSN frame twins
-run_replica.py results_hsn_m1_slim_frame_lin40    --dataset hsn --model slim --train_set m1 --schedule warmup_linear --epochs 40 --full_epochs --clip_grad 5 --frame_w 1
-run_replica.py results_hsn_m15_slim_frame_lin40   --dataset hsn --model slim --train_set m2 --schedule warmup_linear --epochs 40 --full_epochs --clip_grad 5 --frame_w 1
-run_v.py       results_hsn_m2_frame_lin40         --dataset hsn --variant m2 --epochs 40 --tmix_p 0 --frame_w 1
-run_v.py       results_hsn_m3_tmix_frame_lin40    --dataset hsn --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn relu --frame_w 1
-run_v.py       results_hsn_m3tanh_tmix_frame_lin40 --dataset hsn --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn tanh --frame_w 1
-run_v.py       results_hsn_v1_tmix_frame_lin40    --dataset hsn --variant v1 --epochs 40 --tmix_p 0.25 --frame_w 1
-run_v.py       results_hsn_v2_tmix_frame_lin40    --dataset hsn --variant v2 --epochs 40 --tmix_p 0.25 --frame_w 1
-run_v.py       results_hsn_v3_tmix_frame_lin40    --dataset hsn --variant v3 --epochs 40 --tmix_p 0.25 --frame_w 1
-
-# ---- UHH frame twins
-run_replica.py results_uhh_m1_slim_frame_lin40    --dataset uhh --model slim --train_set m1 --schedule warmup_linear --epochs 40 --full_epochs --clip_grad 5 --frame_w 1
-run_replica.py results_uhh_m15_slim_frame_lin40   --dataset uhh --model slim --train_set m2 --schedule warmup_linear --epochs 40 --full_epochs --clip_grad 5 --frame_w 1
-run_v.py       results_uhh_m2_frame_lin40         --dataset uhh --variant m2 --epochs 40 --tmix_p 0 --frame_w 1
-run_v.py       results_uhh_m3_tmix_frame_lin40    --dataset uhh --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn relu --frame_w 1
-run_v.py       results_uhh_m3tanh_tmix_frame_lin40 --dataset uhh --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn tanh --frame_w 1
-run_v.py       results_uhh_v1_tmix_frame_lin40    --dataset uhh --variant v1 --epochs 40 --tmix_p 0.25 --frame_w 1
-run_v.py       results_uhh_v2_tmix_frame_lin40    --dataset uhh --variant v2 --epochs 40 --tmix_p 0.25 --frame_w 1
-run_v.py       results_uhh_v3_tmix_frame_lin40    --dataset uhh --variant v3 --epochs 40 --tmix_p 0.25 --frame_w 1
+run_v.py results_uhh_m3_tmix_lin40           --dataset uhh --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn relu
+run_v.py results_uhh_m3tanh_tmix_lin40       --dataset uhh --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn tanh
+run_v.py results_uhh_v1_tmix_lin40           --dataset uhh --variant v1 --epochs 40 --tmix_p 0.25
+run_v.py results_uhh_v2_tmix_lin40           --dataset uhh --variant v2 --epochs 40 --tmix_p 0.25
+# UHH frame twins
+run_v.py results_uhh_m3_tmix_frame_lin40     --dataset uhh --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn relu --frame_w 1
+run_v.py results_uhh_m3tanh_tmix_frame_lin40 --dataset uhh --variant m3 --epochs 40 --tmix_p 0.25 --rank_fn tanh --frame_w 1
+run_v.py results_uhh_v1_tmix_frame_lin40     --dataset uhh --variant v1 --epochs 40 --tmix_p 0.25 --frame_w 1
+run_v.py results_uhh_v2_tmix_frame_lin40     --dataset uhh --variant v2 --epochs 40 --tmix_p 0.25 --frame_w 1
