@@ -1,0 +1,231 @@
+{
+  "num_samples": 3402,
+  "per_class": {
+    "hawama": {
+      "average_precision": 0.931779066587644,
+      "positive_support": 1526,
+      "negative_support": 1876,
+      "true_positive": 1358,
+      "false_positive": 229,
+      "false_negative": 168,
+      "true_negative": 1647
+    },
+    "iiwi": {
+      "average_precision": 0.8149989899780925,
+      "positive_support": 374,
+      "negative_support": 3028,
+      "true_positive": 311,
+      "false_positive": 116,
+      "false_negative": 63,
+      "true_negative": 2912
+    },
+    "ercfra": {
+      "average_precision": 0.7800720775480079,
+      "positive_support": 200,
+      "negative_support": 3202,
+      "true_positive": 125,
+      "false_positive": 33,
+      "false_negative": 75,
+      "true_negative": 3169
+    },
+    "apapan": {
+      "average_precision": 0.6123365658741,
+      "positive_support": 228,
+      "negative_support": 3174,
+      "true_positive": 162,
+      "false_positive": 179,
+      "false_negative": 66,
+      "true_negative": 2995
+    },
+    "houfin": {
+      "average_precision": 0.6291355167162926,
+      "positive_support": 159,
+      "negative_support": 3243,
+      "true_positive": 91,
+      "false_positive": 54,
+      "false_negative": 68,
+      "true_negative": 3189
+    },
+    "skylar": {
+      "average_precision": 0.8935737130991762,
+      "positive_support": 609,
+      "negative_support": 2793,
+      "true_positive": 501,
+      "false_positive": 54,
+      "false_negative": 108,
+      "true_negative": 2739
+    },
+    "warwhe1": {
+      "average_precision": 0.22723323825631098,
+      "positive_support": 123,
+      "negative_support": 3279,
+      "true_positive": 53,
+      "false_positive": 119,
+      "false_negative": 70,
+      "true_negative": 3160
+    },
+    "reblei": {
+      "average_precision": 0.6776811545243266,
+      "positive_support": 264,
+      "negative_support": 3138,
+      "true_positive": 192,
+      "false_positive": 116,
+      "false_negative": 72,
+      "true_negative": 3022
+    },
+    "omao": {
+      "average_precision": 0.4923957224705445,
+      "positive_support": 144,
+      "negative_support": 3258,
+      "true_positive": 80,
+      "false_positive": 53,
+      "false_negative": 64,
+      "true_negative": 3205
+    },
+    "unknown": {
+      "average_precision": 0.062910898584838,
+      "positive_support": 155,
+      "negative_support": 3247,
+      "true_positive": 105,
+      "false_positive": 1257,
+      "false_negative": 50,
+      "true_negative": 1990
+    }
+  },
+  "known_macro_average_precision": 0.6732451161171662,
+  "known_macro_average_precision_classes": 9,
+  "unknown_average_precision": 0.062910898584838,
+  "groups": {
+    "E1": {
+      "num_samples": 1618,
+      "unknown": {
+        "positive_support": 0,
+        "negative_support": 1618,
+        "true_positive": 0,
+        "false_positive": 548,
+        "false_negative": 0,
+        "true_negative": 1070
+      },
+      "unknown_false_alarm_rate": 0.33868974042027195,
+      "known_micro_precision": 0.8237347294938918,
+      "known_micro_recall": 0.8751545117428925,
+      "known_false_positive_labels": 303,
+      "clips_with_any_false_known": 263,
+      "known_exact_match_rate": 0.7515451174289246,
+      "unknown_recall": null,
+      "joint_exact_match_rate": 0.5364647713226205
+    },
+    "E2": {
+      "num_samples": 847,
+      "unknown": {
+        "positive_support": 0,
+        "negative_support": 847,
+        "true_positive": 0,
+        "false_positive": 550,
+        "false_negative": 0,
+        "true_negative": 297
+      },
+      "unknown_false_alarm_rate": 0.6493506493506493,
+      "known_micro_precision": 0.8223289315726291,
+      "known_micro_recall": 0.7206733298264072,
+      "known_false_positive_labels": 296,
+      "clips_with_any_false_known": 243,
+      "known_exact_match_rate": 0.34946871310507677,
+      "unknown_recall": null,
+      "joint_exact_match_rate": 0.17473435655253838
+    },
+    "E3": {
+      "num_samples": 65,
+      "unknown": {
+        "positive_support": 65,
+        "negative_support": 0,
+        "true_positive": 51,
+        "false_positive": 0,
+        "false_negative": 14,
+        "true_negative": 0
+      },
+      "unknown_recall": 0.7846153846153846,
+      "known_micro_precision": 0.0,
+      "known_micro_recall": null,
+      "known_false_positive_labels": 53,
+      "clips_with_any_false_known": 47,
+      "known_exact_match_rate": 0.27692307692307694,
+      "unknown_false_alarm_rate": null,
+      "joint_exact_match_rate": 0.15384615384615385
+    },
+    "E4": {
+      "num_samples": 90,
+      "unknown": {
+        "positive_support": 90,
+        "negative_support": 0,
+        "true_positive": 54,
+        "false_positive": 0,
+        "false_negative": 36,
+        "true_negative": 0
+      },
+      "unknown_recall": 0.6,
+      "joint_exact_correct": 27,
+      "joint_exact_count": 90,
+      "joint_exact_accuracy": 0.3,
+      "known_micro_precision": 0.7372881355932204,
+      "known_micro_recall": 0.8055555555555556,
+      "known_false_positive_labels": 31,
+      "clips_with_any_false_known": 29,
+      "known_exact_match_rate": 0.5555555555555556,
+      "unknown_false_alarm_rate": null,
+      "joint_exact_match_rate": 0.3
+    },
+    "empty": {
+      "num_samples": 782,
+      "unknown": {
+        "positive_support": 0,
+        "negative_support": 782,
+        "true_positive": 0,
+        "false_positive": 159,
+        "false_negative": 0,
+        "true_negative": 623
+      },
+      "unknown_false_alarm_rate": 0.20332480818414322,
+      "known_micro_precision": 0.0,
+      "known_micro_recall": null,
+      "known_false_positive_labels": 270,
+      "clips_with_any_false_known": 196,
+      "known_exact_match_rate": 0.7493606138107417,
+      "unknown_recall": null,
+      "joint_exact_match_rate": 0.6278772378516624,
+      "any_known_false_alarm_rate": 0.2506393861892583,
+      "any_alert_rate": 0.3721227621483376
+    }
+  },
+  "unknown_positive_prevalence": 0.04556143445032334,
+  "unknown_precision": 0.07709251101321586,
+  "unknown_recall": 0.6774193548387096,
+  "thresholds": {
+    "hawama": 0.5234121084213257,
+    "iiwi": 0.3134441375732422,
+    "ercfra": 0.6586078405380249,
+    "apapan": 0.16487427055835724,
+    "houfin": 0.2549269199371338,
+    "skylar": 0.484435498714447,
+    "warwhe1": 0.05366876348853111,
+    "reblei": 0.5088350772857666,
+    "omao": 0.1694156676530838,
+    "unknown": 0.007865486666560173
+  },
+  "sequence_padding": {
+    "all_four_real": 0,
+    "at_least_one_padded": 3402
+  },
+  "dataset": "UHH",
+  "split": "val",
+  "model_name": "m4_context_cnn",
+  "variant": "M4_noctx",
+  "use_context": false,
+  "seed": 0,
+  "checkpoint_epoch": 7,
+  "thresholds_source": "validation; frozen in checkpoint",
+  "test_manifest_sha256": "d79b3a6ba1bef6537a55bbcc397ed87a33fd47be8f8acaa040033be9f63e80ce",
+  "manifest_sha256": "ba94b5a73d79d279a2ae4227d43e372c9000f62da45627a92cc12354a341c950",
+  "note": "Validation split: used for checkpoint and threshold selection, so these metrics are optimistic.",
+  "empty_note": "No bird annotated at the preprocessing threshold; quiet or bird absence is not guaranteed."
+}

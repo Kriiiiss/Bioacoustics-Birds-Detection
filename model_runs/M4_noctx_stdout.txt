@@ -1,0 +1,15 @@
+Verified prepared dataset {'M1': 18820, 'M2': 26424, 'val': 3402, 'test': 3188}; M4_noctx (m4_context_cnn); 1,748,254 parameters; device=mps
+M4_noctx epoch 1 train=0.3835 val=0.4883 steps=1652 seconds=230.5 device=mps
+M4_noctx epoch 2 train=0.3333 val=0.5020 steps=3304 seconds=226.8 device=mps
+M4_noctx epoch 3 train=0.3095 val=0.4111 steps=4956 seconds=227.7 device=mps
+M4_noctx epoch 4 train=0.2919 val=0.4282 steps=6608 seconds=225.2 device=mps
+M4_noctx epoch 5 train=0.2775 val=0.5065 steps=8260 seconds=228.6 device=mps
+M4_noctx epoch 6 train=0.2657 val=0.4942 steps=9912 seconds=232.6 device=mps
+M4_noctx epoch 7 train=0.2555 val=0.3835 steps=11564 seconds=944.8 device=mps
+M4_noctx epoch 8 train=0.2438 val=0.4720 steps=13216 seconds=142.3 device=mps
+M4_noctx epoch 9 train=0.2356 val=0.5477 steps=14868 seconds=615.7 device=mps
+M4_noctx epoch 10 train=0.2265 val=0.4577 steps=16520 seconds=143.5 device=mps
+M4_noctx epoch 11 train=0.2197 val=0.5347 steps=18172 seconds=144.1 device=mps
+Completed 11 epoch(s); test features not loaded. Saved to /Users/tarun/m4_runs/M4_noctx
+Saved frozen-threshold test metrics: /Users/tarun/m4_runs/M4_noctx/test_metrics.json
+Saved predictions: /Users/tarun/m4_runs/M4_noctx/test_metrics.predictions.csv

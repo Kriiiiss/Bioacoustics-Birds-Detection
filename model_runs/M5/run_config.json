@@ -1,0 +1,45 @@
+{
+  "model_name": "m5_gated_context_cnn",
+  "variant": "M5",
+  "encoder": "m2",
+  "use_context": true,
+  "gated": true,
+  "hidden": 256,
+  "n_known": 9,
+  "known_species": [
+    "hawama",
+    "iiwi",
+    "ercfra",
+    "apapan",
+    "houfin",
+    "skylar",
+    "warwhe1",
+    "reblei",
+    "omao"
+  ],
+  "seed": 0,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "epochs": 20,
+  "patience": 4,
+  "device": "mps",
+  "path_mappings": [
+    [
+      "/Users/kris/Desktop/Stanford Courses/CS230/CS230_Project",
+      "/Users/tarun/Downloads/UHH_M1_M2_5s"
+    ]
+  ],
+  "augmentation": "training only, one draw per sequence applied to every real clip: log-power gain, cyclic time shift, two time and two frequency masks",
+  "scheduler": "CosineAnnealingLR(T_max=epochs)",
+  "smoke_batches": 0,
+  "train_manifest_sha256": "ea4e1fd4dfd9c471161a39c03514414e980876699e4d6fe4905ed63243d8d06b",
+  "val_manifest_sha256": "ba94b5a73d79d279a2ae4227d43e372c9000f62da45627a92cc12354a341c950",
+  "norm_stats_sha256": "fa3e30df75f2fb0527cdb5c3a1a1ee9779742e638e8544a580d61049b635662d",
+  "normalization_manifest_sha256": "212c46a396be2f06aefc5d5d9cdd020c3aa311ec8d3ef0af05521b85214b2913",
+  "dataset_report_sha256": "c6b49dc2b0eedc59dca48963f84f3b3700dc88857247edf3034ee6ca7d815ed9",
+  "test_manifest_sha256": "d79b3a6ba1bef6537a55bbcc397ed87a33fd47be8f8acaa040033be9f63e80ce",
+  "n_train": 26424,
+  "n_val": 3402,
+  "params": 1752104,
+  "note": "Shared training-only M1 normalization; split/test manifests may be inspected for integrity, but test features and labels are never used for training or model selection."
+}

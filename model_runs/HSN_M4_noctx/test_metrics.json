@@ -1,0 +1,179 @@
+{
+  "num_samples": 2200,
+  "per_class": {
+    "whcspa": {
+      "average_precision": 0.611865251859471,
+      "positive_support": 409,
+      "negative_support": 1791,
+      "true_positive": 203,
+      "false_positive": 142,
+      "false_negative": 206,
+      "true_negative": 1649
+    },
+    "amepip": {
+      "average_precision": 0.549147279692929,
+      "positive_support": 272,
+      "negative_support": 1928,
+      "true_positive": 79,
+      "false_positive": 70,
+      "false_negative": 193,
+      "true_negative": 1858
+    },
+    "rocwre": {
+      "average_precision": 0.6194901637241927,
+      "positive_support": 148,
+      "negative_support": 2052,
+      "true_positive": 88,
+      "false_positive": 44,
+      "false_negative": 60,
+      "true_negative": 2008
+    },
+    "gcrfin": {
+      "average_precision": 0.3828835429135382,
+      "positive_support": 130,
+      "negative_support": 2070,
+      "true_positive": 63,
+      "false_positive": 129,
+      "false_negative": 67,
+      "true_negative": 1941
+    },
+    "unknown": {
+      "average_precision": 0.45835408123185134,
+      "positive_support": 45,
+      "negative_support": 2155,
+      "true_positive": 11,
+      "false_positive": 0,
+      "false_negative": 34,
+      "true_negative": 2155
+    }
+  },
+  "known_macro_average_precision": 0.5408465595475327,
+  "known_macro_average_precision_classes": 4,
+  "unknown_average_precision": 0.45835408123185134,
+  "groups": {
+    "E1": {
+      "num_samples": 817,
+      "unknown": {
+        "positive_support": 0,
+        "negative_support": 817,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 817
+      },
+      "unknown_false_alarm_rate": 0.0,
+      "known_micro_precision": 0.6086956521739131,
+      "known_micro_recall": 0.4455324357405141,
+      "known_false_positive_labels": 234,
+      "clips_with_any_false_known": 212,
+      "known_exact_match_rate": 0.3635250917992656,
+      "unknown_recall": null,
+      "joint_exact_match_rate": 0.3635250917992656
+    },
+    "E2": {
+      "num_samples": 64,
+      "unknown": {
+        "positive_support": 0,
+        "negative_support": 64,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 64
+      },
+      "unknown_false_alarm_rate": 0.0,
+      "known_micro_precision": 0.8611111111111112,
+      "known_micro_recall": 0.484375,
+      "known_false_positive_labels": 10,
+      "clips_with_any_false_known": 8,
+      "known_exact_match_rate": 0.15625,
+      "unknown_recall": null,
+      "joint_exact_match_rate": 0.15625
+    },
+    "E3": {
+      "num_samples": 32,
+      "unknown": {
+        "positive_support": 32,
+        "negative_support": 0,
+        "true_positive": 10,
+        "false_positive": 0,
+        "false_negative": 22,
+        "true_negative": 0
+      },
+      "unknown_recall": 0.3125,
+      "known_micro_precision": 0.0,
+      "known_micro_recall": null,
+      "known_false_positive_labels": 2,
+      "clips_with_any_false_known": 1,
+      "known_exact_match_rate": 0.96875,
+      "unknown_false_alarm_rate": null,
+      "joint_exact_match_rate": 0.3125
+    },
+    "E4": {
+      "num_samples": 13,
+      "unknown": {
+        "positive_support": 13,
+        "negative_support": 0,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 12,
+        "true_negative": 0
+      },
+      "unknown_recall": 0.07692307692307693,
+      "joint_exact_correct": 0,
+      "joint_exact_count": 13,
+      "joint_exact_accuracy": 0.0,
+      "known_micro_precision": 1.0,
+      "known_micro_recall": 0.5,
+      "known_false_positive_labels": 0,
+      "clips_with_any_false_known": 0,
+      "known_exact_match_rate": 0.46153846153846156,
+      "unknown_false_alarm_rate": null,
+      "joint_exact_match_rate": 0.0
+    },
+    "empty": {
+      "num_samples": 1274,
+      "unknown": {
+        "positive_support": 0,
+        "negative_support": 1274,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 1274
+      },
+      "unknown_false_alarm_rate": 0.0,
+      "known_micro_precision": 0.0,
+      "known_micro_recall": null,
+      "known_false_positive_labels": 139,
+      "clips_with_any_false_known": 124,
+      "known_exact_match_rate": 0.902668759811617,
+      "unknown_recall": null,
+      "joint_exact_match_rate": 0.902668759811617,
+      "any_known_false_alarm_rate": 0.09733124018838304,
+      "any_alert_rate": 0.09733124018838304
+    }
+  },
+  "unknown_positive_prevalence": 0.020454545454545454,
+  "unknown_precision": 1.0,
+  "unknown_recall": 0.24444444444444444,
+  "thresholds": {
+    "whcspa": 0.544086217880249,
+    "amepip": 0.31768110394477844,
+    "rocwre": 0.3458439111709595,
+    "gcrfin": 0.1647515743970871,
+    "unknown": 0.7849958539009094
+  },
+  "sequence_padding": {
+    "all_four_real": 0,
+    "at_least_one_padded": 2200
+  },
+  "dataset": "HSN",
+  "model_name": "m4_context_cnn",
+  "variant": "M4_noctx",
+  "use_context": false,
+  "seed": 0,
+  "checkpoint_epoch": 5,
+  "thresholds_source": "validation; frozen in checkpoint",
+  "test_manifest_sha256": "272b4ef08eb7a60e8149e587188e097c383676364a37f0025702d11529c7e0d8",
+  "note": "Test set not used for model, epoch or threshold selection.",
+  "empty_note": "No bird annotated at the preprocessing threshold; quiet or bird absence is not guaranteed."
+}

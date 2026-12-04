@@ -1,0 +1,22 @@
+Verified prepared dataset {'M1': 7008, 'M2': 7524, 'val': 1886, 'test': 2200}; M4 (m4_context_cnn); 1,745,679 parameters; device=mps
+M4 epoch 1 train=0.5463 val=0.4010 steps=471 seconds=100.1 device=mps
+M4 epoch 2 train=0.4233 val=0.3557 steps=942 seconds=98.6 device=mps
+M4 epoch 3 train=0.3586 val=0.3270 steps=1413 seconds=105.2 device=mps
+M4 epoch 4 train=0.3365 val=0.3278 steps=1884 seconds=104.9 device=mps
+M4 epoch 5 train=0.2979 val=0.3343 steps=2355 seconds=104.4 device=mps
+M4 epoch 6 train=0.2858 val=0.3221 steps=2826 seconds=104.8 device=mps
+M4 epoch 7 train=0.2635 val=0.3036 steps=3297 seconds=100.5 device=mps
+M4 epoch 8 train=0.2505 val=0.3030 steps=3768 seconds=104.2 device=mps
+M4 epoch 9 train=0.2331 val=0.2895 steps=4239 seconds=111.8 device=mps
+M4 epoch 10 train=0.2199 val=0.2895 steps=4710 seconds=103.8 device=mps
+M4 epoch 11 train=0.2157 val=0.2689 steps=5181 seconds=102.1 device=mps
+M4 epoch 12 train=0.1993 val=0.2692 steps=5652 seconds=108.9 device=mps
+M4 epoch 13 train=0.1951 val=0.2780 steps=6123 seconds=110.3 device=mps
+M4 epoch 14 train=0.1870 val=0.2549 steps=6594 seconds=109.5 device=mps
+M4 epoch 15 train=0.1789 val=0.2645 steps=7065 seconds=108.3 device=mps
+M4 epoch 16 train=0.1738 val=0.2639 steps=7536 seconds=109.4 device=mps
+M4 epoch 17 train=0.1686 val=0.2620 steps=8007 seconds=110.7 device=mps
+M4 epoch 18 train=0.1617 val=0.2654 steps=8478 seconds=116.9 device=mps
+Completed 18 epoch(s); test features not loaded. Saved to /Users/tarun/m4_runs/HSN_M4
+Saved frozen-threshold test metrics: /Users/tarun/m4_runs/HSN_M4/test_metrics.json
+Saved predictions: /Users/tarun/m4_runs/HSN_M4/test_metrics.predictions.csv

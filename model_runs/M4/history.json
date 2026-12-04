@@ -1,0 +1,72 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.3756466812070413,
+    "validation_loss": 0.4395643487125898,
+    "validation_known_macro_ap": 0.5144021871254211,
+    "validation_unknown_ap": 0.03839530878274363,
+    "seconds": 804.7586717605591,
+    "optimizer_steps_total": 1652,
+    "next_learning_rate": 0.0009938441702975688
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.31951264783518984,
+    "validation_loss": 0.4652928113455565,
+    "validation_known_macro_ap": 0.5497317465190197,
+    "validation_unknown_ap": 0.040627362773264564,
+    "seconds": 857.306981086731,
+    "optimizer_steps_total": 3304,
+    "next_learning_rate": 0.0009755282581475768
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.29842762691466473,
+    "validation_loss": 0.3757873806863725,
+    "validation_known_macro_ap": 0.5628838117917466,
+    "validation_unknown_ap": 0.05421899508468389,
+    "seconds": 866.964686870575,
+    "optimizer_steps_total": 4956,
+    "next_learning_rate": 0.0009455032620941839
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.2851658888497282,
+    "validation_loss": 0.4245737054040858,
+    "validation_known_macro_ap": 0.6088005943924806,
+    "validation_unknown_ap": 0.04657673270748821,
+    "seconds": 832.8997597694397,
+    "optimizer_steps_total": 6608,
+    "next_learning_rate": 0.0009045084971874737
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.2745757897785134,
+    "validation_loss": 0.46215387282215237,
+    "validation_known_macro_ap": 0.5856704900217825,
+    "validation_unknown_ap": 0.050592267138670315,
+    "seconds": 825.9391877651215,
+    "optimizer_steps_total": 8260,
+    "next_learning_rate": 0.0008535533905932737
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.2623076355262413,
+    "validation_loss": 0.492579278334108,
+    "validation_known_macro_ap": 0.6046865177606434,
+    "validation_unknown_ap": 0.049728954912153796,
+    "seconds": 998.3877050876617,
+    "optimizer_steps_total": 9912,
+    "next_learning_rate": 0.0007938926261462366
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.25199894495184333,
+    "validation_loss": 0.38546711839253694,
+    "validation_known_macro_ap": 0.6573991331439661,
+    "validation_unknown_ap": 0.06221119150432809,
+    "seconds": 853.0420451164246,
+    "optimizer_steps_total": 11564,
+    "next_learning_rate": 0.0007269952498697733
+  }
+]

@@ -1,0 +1,176 @@
+{
+  "entry": {
+    "epoch": 7,
+    "train_loss": 0.2794368806741201,
+    "validation_loss": 0.29628473236635405,
+    "validation_known_macro_ap": 0.6665560902536847,
+    "validation_unknown_ap": 0.017045402424663448,
+    "seconds": 257.2184507846832,
+    "optimizer_steps_total": 3297,
+    "next_learning_rate": 0.0007269952498697733
+  },
+  "metrics": {
+    "num_samples": 1886,
+    "per_class": {
+      "whcspa": {
+        "average_precision": 0.8943722622025138,
+        "positive_support": 501,
+        "negative_support": 1385,
+        "true_positive": 403,
+        "false_positive": 54,
+        "false_negative": 98,
+        "true_negative": 1331
+      },
+      "amepip": {
+        "average_precision": 0.619095884103368,
+        "positive_support": 177,
+        "negative_support": 1709,
+        "true_positive": 88,
+        "false_positive": 42,
+        "false_negative": 89,
+        "true_negative": 1667
+      },
+      "rocwre": {
+        "average_precision": 0.47994150678305025,
+        "positive_support": 124,
+        "negative_support": 1762,
+        "true_positive": 88,
+        "false_positive": 107,
+        "false_negative": 36,
+        "true_negative": 1655
+      },
+      "gcrfin": {
+        "average_precision": 0.6728147079258067,
+        "positive_support": 137,
+        "negative_support": 1749,
+        "true_positive": 91,
+        "false_positive": 57,
+        "false_negative": 46,
+        "true_negative": 1692
+      },
+      "unknown": {
+        "average_precision": 0.017045402424663448,
+        "positive_support": 28,
+        "negative_support": 1858,
+        "true_positive": 2,
+        "false_positive": 40,
+        "false_negative": 26,
+        "true_negative": 1818
+      }
+    },
+    "known_macro_average_precision": 0.6665560902536847,
+    "known_macro_average_precision_classes": 4,
+    "unknown_average_precision": 0.017045402424663448,
+    "groups": {
+      "E1": {
+        "num_samples": 645,
+        "unknown": {
+          "positive_support": 0,
+          "negative_support": 645,
+          "true_positive": 0,
+          "false_positive": 23,
+          "false_negative": 0,
+          "true_negative": 622
+        },
+        "unknown_false_alarm_rate": 0.03565891472868217
+      },
+      "E2": {
+        "num_samples": 134,
+        "unknown": {
+          "positive_support": 0,
+          "negative_support": 134,
+          "true_positive": 0,
+          "false_positive": 4,
+          "false_negative": 0,
+          "true_negative": 130
+        },
+        "unknown_false_alarm_rate": 0.029850746268656716
+      },
+      "E3": {
+        "num_samples": 11,
+        "unknown": {
+          "positive_support": 11,
+          "negative_support": 0,
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 11,
+          "true_negative": 0
+        },
+        "unknown_recall": 0.0
+      },
+      "E4": {
+        "num_samples": 17,
+        "unknown": {
+          "positive_support": 17,
+          "negative_support": 0,
+          "true_positive": 2,
+          "false_positive": 0,
+          "false_negative": 15,
+          "true_negative": 0
+        },
+        "unknown_recall": 0.11764705882352941,
+        "joint_exact_correct": 1,
+        "joint_exact_count": 17,
+        "joint_exact_accuracy": 0.058823529411764705
+      },
+      "empty": {
+        "num_samples": 1079,
+        "unknown": {
+          "positive_support": 0,
+          "negative_support": 1079,
+          "true_positive": 0,
+          "false_positive": 13,
+          "false_negative": 0,
+          "true_negative": 1066
+        },
+        "unknown_false_alarm_rate": 0.012048192771084338
+      }
+    }
+  },
+  "threshold_selection": {
+    "thresholds": [
+      0.6342657208442688,
+      0.43667158484458923,
+      0.3239459693431854,
+      0.19859424233436584,
+      0.2876397967338562
+    ],
+    "per_class": {
+      "whcspa": {
+        "threshold": 0.6342657208442688,
+        "validation_f1": 0.8413361169102297,
+        "positive_support": 501,
+        "negative_support": 1385,
+        "status": "selected"
+      },
+      "amepip": {
+        "threshold": 0.43667158484458923,
+        "validation_f1": 0.5732899022801303,
+        "positive_support": 177,
+        "negative_support": 1709,
+        "status": "selected"
+      },
+      "rocwre": {
+        "threshold": 0.3239459693431854,
+        "validation_f1": 0.5517241379310345,
+        "positive_support": 124,
+        "negative_support": 1762,
+        "status": "selected"
+      },
+      "gcrfin": {
+        "threshold": 0.19859424233436584,
+        "validation_f1": 0.6385964912280702,
+        "positive_support": 137,
+        "negative_support": 1749,
+        "status": "selected"
+      },
+      "unknown": {
+        "threshold": 0.2876397967338562,
+        "validation_f1": 0.05714285714285714,
+        "positive_support": 28,
+        "negative_support": 1858,
+        "status": "selected"
+      }
+    }
+  }
+}

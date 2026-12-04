@@ -1,0 +1,15 @@
+Verified prepared dataset {'M1': 18820, 'M2': 26424, 'val': 3402, 'test': 3188}; M5 (m5_gated_context_cnn); 1,752,104 parameters; device=mps
+M5 epoch 1 train=0.3791 val=0.4580 steps=1652 seconds=588.2 device=mps
+M5 epoch 2 train=0.3315 val=0.4953 steps=3304 seconds=736.2 device=mps
+M5 epoch 3 train=0.3049 val=0.3952 steps=4956 seconds=778.6 device=mps
+M5 epoch 4 train=0.2922 val=0.4127 steps=6608 seconds=794.0 device=mps
+M5 epoch 5 train=0.2814 val=0.4558 steps=8260 seconds=835.3 device=mps
+M5 epoch 6 train=0.2703 val=0.4768 steps=9912 seconds=990.7 device=mps
+M5 epoch 7 train=0.2601 val=0.3833 steps=11564 seconds=877.9 device=mps
+M5 epoch 8 train=0.2501 val=0.4332 steps=13216 seconds=826.8 device=mps
+M5 epoch 9 train=0.2430 val=0.4571 steps=14868 seconds=849.6 device=mps
+M5 epoch 10 train=0.2301 val=0.4277 steps=16520 seconds=1171.2 device=mps
+M5 epoch 11 train=0.2238 val=0.5274 steps=18172 seconds=776.0 device=mps
+Completed 11 epoch(s); test features not loaded. Saved to /Users/tarun/m4_runs/M5
+Saved frozen-threshold test metrics: /Users/tarun/m4_runs/M5/test_metrics.json
+Saved predictions: /Users/tarun/m4_runs/M5/test_metrics.predictions.csv
