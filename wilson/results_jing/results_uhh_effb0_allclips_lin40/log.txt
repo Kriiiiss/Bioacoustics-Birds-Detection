@@ -1,0 +1,74 @@
+loaded train: 26438 clips in 12s
+loaded dev: 3409 clips in 1s
+loaded test: 3188 clips in 0s
+device mps; train set m2: 26438 clips (18830 with 0-1 species), dev 3409, test 3188; norm from M1 train: mean of band means -5.052, mean of band stds 1.878, 0 band(s) floored at 0.45
+EfficientNet-B0 trunk: torchvision 0.26.0, ImageNet weights IMAGENET1K_V1; first conv = sum of the RGB filters
+EffNetB0 4.02M params; loss unweighted BCE; all epochs
+epoch  1 train 0.4241 val 0.4109 val macro-AP 0.538 val unk AP 0.053 301s (91 clips/s)  *best lr 6.05e-07
+epoch  2 train 0.2997 val 0.4207 val macro-AP 0.650 val unk AP 0.054 316s (89 clips/s) lr 1.00e-03
+epoch  3 train 0.2678 val 0.4319 val macro-AP 0.736 val unk AP 0.047 329s (88 clips/s) lr 9.74e-04
+epoch  4 train 0.2447 val 0.3874 val macro-AP 0.740 val unk AP 0.042 336s (87 clips/s)  *best lr 9.49e-04
+epoch  5 train 0.2314 val 0.4162 val macro-AP 0.745 val unk AP 0.036 335s (87 clips/s) lr 9.23e-04
+epoch  6 train 0.2185 val 0.4695 val macro-AP 0.744 val unk AP 0.040 337s (87 clips/s) lr 8.97e-04
+epoch  7 train 0.2078 val 0.4036 val macro-AP 0.752 val unk AP 0.046 335s (87 clips/s) lr 8.72e-04
+epoch  8 train 0.1971 val 0.4501 val macro-AP 0.749 val unk AP 0.043 338s (86 clips/s) lr 8.46e-04
+epoch  9 train 0.1918 val 0.4708 val macro-AP 0.706 val unk AP 0.051 349s (85 clips/s) lr 8.21e-04
+epoch 10 train 0.1832 val 0.4560 val macro-AP 0.756 val unk AP 0.043 337s (87 clips/s) lr 7.95e-04
+epoch 11 train 0.1767 val 0.4678 val macro-AP 0.762 val unk AP 0.056 332s (87 clips/s) lr 7.69e-04
+epoch 12 train 0.1720 val 0.4861 val macro-AP 0.748 val unk AP 0.046 333s (87 clips/s) lr 7.44e-04
+epoch 13 train 0.1651 val 0.4947 val macro-AP 0.755 val unk AP 0.046 336s (87 clips/s) lr 7.18e-04
+epoch 14 train 0.1552 val 0.4900 val macro-AP 0.754 val unk AP 0.040 337s (87 clips/s) lr 6.92e-04
+epoch 15 train 0.1506 val 0.5930 val macro-AP 0.747 val unk AP 0.038 336s (87 clips/s) lr 6.67e-04
+epoch 16 train 0.1444 val 0.5732 val macro-AP 0.749 val unk AP 0.044 341s (86 clips/s) lr 6.41e-04
+epoch 17 train 0.1410 val 0.5569 val macro-AP 0.748 val unk AP 0.053 342s (86 clips/s) lr 6.15e-04
+epoch 18 train 0.1350 val 0.5710 val macro-AP 0.730 val unk AP 0.050 337s (86 clips/s) lr 5.90e-04
+epoch 19 train 0.1297 val 0.5967 val macro-AP 0.756 val unk AP 0.042 332s (87 clips/s) lr 5.64e-04
+epoch 20 train 0.1262 val 0.5131 val macro-AP 0.761 val unk AP 0.052 334s (87 clips/s) lr 5.38e-04
+epoch 21 train 0.1172 val 0.5827 val macro-AP 0.743 val unk AP 0.055 333s (87 clips/s) lr 5.13e-04
+epoch 22 train 0.1168 val 0.5788 val macro-AP 0.734 val unk AP 0.063 330s (87 clips/s) lr 4.87e-04
+epoch 23 train 0.1122 val 0.5737 val macro-AP 0.741 val unk AP 0.062 332s (88 clips/s) lr 4.62e-04
+epoch 24 train 0.1085 val 0.6242 val macro-AP 0.753 val unk AP 0.047 331s (88 clips/s) lr 4.36e-04
+epoch 25 train 0.1072 val 0.6518 val macro-AP 0.753 val unk AP 0.043 327s (88 clips/s) lr 4.10e-04
+epoch 26 train 0.0989 val 0.6357 val macro-AP 0.753 val unk AP 0.060 329s (88 clips/s) lr 3.85e-04
+epoch 27 train 0.1006 val 0.6622 val macro-AP 0.754 val unk AP 0.050 338s (87 clips/s) lr 3.59e-04
+epoch 28 train 0.0945 val 0.6715 val macro-AP 0.739 val unk AP 0.052 338s (86 clips/s) lr 3.33e-04
+epoch 29 train 0.0911 val 0.6373 val macro-AP 0.745 val unk AP 0.062 332s (87 clips/s) lr 3.08e-04
+epoch 30 train 0.0879 val 0.6544 val macro-AP 0.738 val unk AP 0.059 337s (86 clips/s) lr 2.82e-04
+epoch 31 train 0.0863 val 0.6465 val macro-AP 0.734 val unk AP 0.067 343s (86 clips/s) lr 2.56e-04
+epoch 32 train 0.0808 val 0.6415 val macro-AP 0.741 val unk AP 0.063 336s (87 clips/s) lr 2.31e-04
+epoch 33 train 0.0781 val 0.6886 val macro-AP 0.734 val unk AP 0.055 336s (87 clips/s) lr 2.05e-04
+epoch 34 train 0.0773 val 0.6975 val macro-AP 0.734 val unk AP 0.060 336s (87 clips/s) lr 1.79e-04
+epoch 35 train 0.0739 val 0.6864 val macro-AP 0.743 val unk AP 0.066 331s (87 clips/s) lr 1.54e-04
+epoch 36 train 0.0720 val 0.6930 val macro-AP 0.751 val unk AP 0.056 335s (87 clips/s) lr 1.28e-04
+epoch 37 train 0.0687 val 0.7231 val macro-AP 0.741 val unk AP 0.056 336s (87 clips/s) lr 1.03e-04
+epoch 38 train 0.0687 val 0.7025 val macro-AP 0.737 val unk AP 0.060 353s (85 clips/s) lr 7.69e-05
+epoch 39 train 0.0659 val 0.7220 val macro-AP 0.739 val unk AP 0.057 339s (86 clips/s) lr 5.13e-05
+epoch 40 train 0.0635 val 0.7343 val macro-AP 0.739 val unk AP 0.057 334s (87 clips/s) lr 2.56e-05
+val-loss rule (patience 4) picks epoch 4; best val macro-AP is epoch 11
+=== val loss, patience rule: epoch 4 ===
+[Jing metrics] known macro-AP 0.657, unknown AP 0.052, unknown P 0.04184100418410042, R 0.5833333333333334
+  E1    n=1567 known exact 0.6879387364390556, joint exact 0.32354818123803447, unk recall None, unk FA 0.5449904275686024
+  E2    n= 724 known exact 0.39779005524861877, joint exact 0.18093922651933703, unk recall None, unk FA 0.6588397790055248
+  E3    n=  52 known exact 0.15384615384615385, joint exact 0.038461538461538464, unk recall 0.40384615384615385, unk FA None
+  E4    n=  68 known exact 0.3235294117647059, joint exact 0.19117647058823528, unk recall 0.7205882352941176, unk FA None
+  empty n= 777 known exact 0.5933075933075933, joint exact 0.4864864864864865, unk recall None, unk FA 0.35006435006435005
+[Our metrics] known macro-AP 0.657 (CI 0.510-0.745); unknown AP head 0.052, 1-max p 0.041
+  E1    pass 0.324
+  E2    pass 0.181
+  E3    pass 0.038
+  E4    pass 0.191
+  empty pass 0.486
+=== best val macro-AP: epoch 11 ===
+[Jing metrics] known macro-AP 0.712, unknown AP 0.064, unknown P 0.05169340463458111, R 0.725
+  E1    n=1567 known exact 0.6879387364390556, joint exact 0.3573707721761327, unk recall None, unk FA 0.5156349712827059
+  E2    n= 724 known exact 0.4558011049723757, joint exact 0.17541436464088397, unk recall None, unk FA 0.6892265193370166
+  E3    n=  52 known exact 0.1346153846153846, joint exact 0.057692307692307696, unk recall 0.6153846153846154, unk FA None
+  E4    n=  68 known exact 0.3382352941176471, joint exact 0.20588235294117646, unk recall 0.8088235294117647, unk FA None
+  empty n= 777 known exact 0.592020592020592, joint exact 0.46074646074646075, unk recall None, unk FA 0.37194337194337196
+[Our metrics] known macro-AP 0.712 (CI 0.520-0.805); unknown AP head 0.064, 1-max p 0.037
+  E1    pass 0.357
+  E2    pass 0.175
+  E3    pass 0.058
+  E4    pass 0.206
+  empty pass 0.461
+done

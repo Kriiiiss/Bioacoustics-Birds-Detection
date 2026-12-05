@@ -1,0 +1,56 @@
+{
+  "results_hsn_effb0_allclips_lin40": {
+    "script": "run_replica.py",
+    "args": [
+      "--dataset",
+      "hsn",
+      "--model",
+      "effb0",
+      "--train_set",
+      "m2",
+      "--schedule",
+      "warmup_linear",
+      "--epochs",
+      "40",
+      "--full_epochs",
+      "--clip_grad",
+      "5",
+      "--pretrained",
+      "imagenet",
+      "--device",
+      "mps"
+    ],
+    "ok": true,
+    "tries": 1,
+    "returncode": 0,
+    "hours": 1.2,
+    "finished": "2026-12-04 15:17:14"
+  },
+  "results_uhh_effb0_allclips_lin40": {
+    "script": "run_replica.py",
+    "args": [
+      "--dataset",
+      "uhh",
+      "--model",
+      "effb0",
+      "--train_set",
+      "m2",
+      "--schedule",
+      "warmup_linear",
+      "--epochs",
+      "40",
+      "--full_epochs",
+      "--clip_grad",
+      "5",
+      "--pretrained",
+      "imagenet",
+      "--device",
+      "mps"
+    ],
+    "ok": true,
+    "tries": 1,
+    "returncode": 0,
+    "hours": 3.73,
+    "finished": "2026-12-04 19:01:11"
+  }
+}
